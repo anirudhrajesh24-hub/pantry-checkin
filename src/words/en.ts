@@ -505,6 +505,17 @@ export const en = {
           'If it says they already came, press Go back, or ask your coordinator before you choose "Check in anyway".',
         ],
       },
+      {
+        key: 'add',
+        title: 'Add a family',
+        steps: [
+          'Press Coordinator and type the PIN.',
+          'Press "Add a family".',
+          'Type the name, and press the plus buttons for adults, children and seniors. The rest can wait.',
+          'Press "Save this family". They get their number right away.',
+          'Print their card, or write the number down for them.',
+        ],
+      },
     ],
   },
 };
