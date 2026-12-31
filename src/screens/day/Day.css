@@ -1,0 +1,26 @@
+/* The number, and beside it the two buttons that change it. */
+.line {
+  display: grid;
+  grid-template-columns: minmax(9rem, auto) 1fr;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+  padding: 1rem 1.4rem;
+  border: 2px solid var(--green);
+  border-radius: 1.1rem;
+}
+
+.line-people {
+  grid-row: 2 / 4;
+  color: var(--green);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.line :is(h2, p:last-child) {
+  grid-column: 1 / -1;
+}
+
+.line .button {
+  grid-column: 2;
+}

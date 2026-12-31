@@ -570,6 +570,11 @@ export const en = {
       name: 'Volunteer hours',
       about: 'Volunteers sign in and out from Home, and you see their total hours.',
     },
+    day: {
+      name: 'Distribution day',
+      about:
+        'Count the people in line, and see how many families came each hour. No names, so volunteers can use it too.',
+    },
   },
 
   hours: {
@@ -608,6 +613,23 @@ export const en = {
     hours: 'Hours',
     none: 'Nobody signed out in these dates.',
     fileName: (from: string, to: string) => `volunteer hours ${from} to ${to}`,
+  },
+
+  day: {
+    homeAbout: 'The line, and families each hour',
+    inLine: 'In line now',
+    joined: 'One more in line',
+    left: 'One fewer',
+    lineExplained: 'Each check-in takes one off by itself.',
+    byHour: 'Families each hour',
+    chartLabel: 'Bar chart of families. The same numbers are in the table below.',
+    showTable: 'Show these hours as a table',
+    hour: 'Hour',
+    families: 'Families',
+    nobodyYet: 'Nobody has checked in yet today.',
+    average: 'Average check-in',
+    averageMeaning: 'From the first digit typed to pressing Check in',
+    seconds: (seconds: number) => count(seconds, 'second', 'seconds'),
   },
 };
 

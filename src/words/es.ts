@@ -576,6 +576,11 @@ export const es = {
       about:
         'Los voluntarios anotan su entrada y salida desde Inicio, y usted ve el total de horas.',
     },
+    day: {
+      name: 'Día de reparto',
+      about:
+        'Cuente las personas en la fila y vea cuántas familias vinieron cada hora. No muestra nombres, así que los voluntarios también pueden usarla.',
+    },
   },
 
   hours: {
@@ -614,5 +619,23 @@ export const es = {
     hours: 'Horas',
     none: 'Nadie anotó su salida en estas fechas.',
     fileName: (from: string, to: string) => `horas de voluntarios ${from} a ${to}`,
+  },
+
+  day: {
+    homeAbout: 'La fila y las familias por hora',
+    inLine: 'En la fila ahora',
+    joined: 'Uno más en la fila',
+    left: 'Uno menos',
+    lineExplained: 'Cada registro quita uno automáticamente.',
+    byHour: 'Familias por hora',
+    chartLabel:
+      'Gráfica de barras de las familias. La tabla de abajo tiene los mismos números.',
+    showTable: 'Mostrar estas horas en una tabla',
+    hour: 'Hora',
+    families: 'Familias',
+    nobodyYet: 'Todavía no se ha registrado nadie hoy.',
+    average: 'Registro promedio',
+    averageMeaning: 'Desde el primer número hasta presionar Registrar',
+    seconds: (seconds: number) => count(seconds, 'segundo', 'segundos'),
   },
 } satisfies Words;
