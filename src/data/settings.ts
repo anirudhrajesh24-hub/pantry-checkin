@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS, type Settings } from '../rules/settings.ts';
 import type { PantryDatabase } from './database.ts';
 
 const KEY = 'settings';
+export const SET_UP_AT = 'setUpAt';
 
 export function settingsActions(db: PantryDatabase) {
   return {
@@ -13,6 +14,9 @@ export function settingsActions(db: PantryDatabase) {
     },
 
     saveSettings: async (settings: Settings) => {
+      if (!(await db.saved.get(KEY))) {
+        await db.saved.put({ key: SET_UP_AT, value: new Date().toISOString() });
+      }
       await db.saved.put({ key: KEY, value: settings });
     },
   };

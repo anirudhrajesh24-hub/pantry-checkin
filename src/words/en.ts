@@ -447,6 +447,10 @@ export const en = {
     replace: 'Replace what is here with this copy',
     replaced: 'The copy is back',
     replaceFailed: 'The copy could not be brought back. Nothing was changed.',
+    reminder:
+      'It has been a week or more since you saved a copy of your families and visits.',
+    reminderOpen: 'Save a copy now',
+    nothingHere: 'There are no families on this device yet, so nothing will be lost.',
   },
 };
 

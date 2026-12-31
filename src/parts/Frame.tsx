@@ -9,12 +9,14 @@ import './Frame.css';
 interface Props {
   /** Sits at the top right, across from the pantry name. */
   corner?: ReactNode;
+  /** Runs across the page under the top line. */
+  notice?: ReactNode;
   /** Read aloud by screen readers whenever it changes. */
   spoken?: string;
   children: ReactNode;
 }
 
-export function Frame({ corner, spoken, children }: Props) {
+export function Frame({ corner, notice, spoken, children }: Props) {
   const words = useWords();
   const pantry = use(PantryContext);
   const { pantryName } = useSettings();
@@ -30,6 +32,7 @@ export function Frame({ corner, spoken, children }: Props) {
         <p className="frame-name">{pantryName || words.siteName}</p>
         {corner}
       </header>
+      {notice}
       <p className="unseen" role="status">
         {spoken}
       </p>

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isCopyContents } from './copy.ts';
+import { copyIsDue, isCopyContents } from './copy.ts';
 import { DEFAULT_SETTINGS } from './settings.ts';
 import { makeFamily, makeVisit } from './testData.ts';
 
@@ -29,4 +29,9 @@ test('a copy with anything wrong in it is refused', () => {
     { ...good, visits: [{ ...visit, at: 'yesterday' }] },
   ];
   for (const contents of bad) expect(isCopyContents(contents)).toBe(false);
+});
+
+test('a reminder comes when a week has passed', () => {
+  expect(copyIsDue('2026-12-30', '2027-01-05')).toBe(false);
+  expect(copyIsDue('2026-12-30', '2027-01-06')).toBe(true);
 });

@@ -1,7 +1,10 @@
-import type { CopyContents } from '../rules/copy.ts';
+import { type CopyContents, copyIsDue } from '../rules/copy.ts';
+import { toLocalDate } from '../rules/dates.ts';
+import type { LocalDate } from '../rules/types.ts';
 import { DEFAULT_SETTINGS, type Settings } from '../rules/settings.ts';
 import { openCopy, writeCopy } from './copyFile.ts';
 import type { PantryDatabase, WhichPantry } from './database.ts';
+import { SET_UP_AT } from './settings.ts';
 
 const LAST_COPY = 'lastCopy';
 
@@ -25,6 +28,13 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
     getLastCopy: async (): Promise<Date | null> => {
       const saved = await db.saved.get(LAST_COPY);
       return saved ? new Date(saved.value as string) : null;
+    },
+
+    /** Practice families are invented, so losing them doesn't matter. */
+    copyIsDue: async (today: LocalDate): Promise<boolean> => {
+      if (which === 'practice' || (await db.families.count()) === 0) return false;
+      const since = (await db.saved.get(LAST_COPY)) ?? (await db.saved.get(SET_UP_AT));
+      return !since || copyIsDue(toLocalDate(new Date(since.value as string)), today);
     },
 
     openCopy,

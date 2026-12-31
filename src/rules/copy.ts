@@ -1,7 +1,7 @@
-import { isLocalDate } from './dates.ts';
+import { addDays, isLocalDate } from './dates.ts';
 import { isFamilyId } from './familyId.ts';
 import type { Settings } from './settings.ts';
-import type { Family, Household, Visit } from './types.ts';
+import type { Family, Household, LocalDate, Visit } from './types.ts';
 import { VISIT_LIMITS } from './visitLimit.ts';
 
 /** Everything in a saved copy. The PIN is left out on purpose. */
@@ -77,4 +77,11 @@ export function isCopyContents(value: unknown): value is CopyContents {
     visits.every(isVisit) &&
     areDifferent(visits.map(({ id }) => id))
   );
+}
+
+const REMIND_AFTER_DAYS = 7;
+
+/** `since` is the last copy, or the day the pantry was set up if there never was one. */
+export function copyIsDue(since: LocalDate, today: LocalDate): boolean {
+  return addDays(since, REMIND_AFTER_DAYS) <= today;
 }
