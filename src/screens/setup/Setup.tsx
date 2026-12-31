@@ -4,16 +4,28 @@ import { DEFAULT_SETTINGS, type Settings } from '../../rules/settings.ts';
 import { NameStep } from './NameStep.tsx';
 import { LimitStep } from './LimitStep.tsx';
 import { NewPin } from '../pin/NewPin.tsx';
+import { RecoveryCode } from '../pin/RecoveryCode.tsx';
 
 interface Props {
-  onDone: (settings: Settings, pin: string) => void;
+  /** Saves the pantry and gives back its recovery code. */
+  onSave: (settings: Settings, pin: string) => Promise<string>;
+  onDone: () => void;
   onBack: () => void;
 }
 
 /** Asks one thing at a time. Nothing is saved until the end. */
-export function Setup({ onDone, onBack }: Props) {
+export function Setup({ onSave, onDone, onBack }: Props) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [step, setStep] = useState<'name' | 'limit' | 'pin'>('name');
+  const [code, setCode] = useState<string | null>(null);
+
+  if (code) {
+    return (
+      <Frame>
+        <RecoveryCode code={code} pantryName={settings.pantryName} onDone={onDone} />
+      </Frame>
+    );
+  }
   return (
     <Frame>
       {step !== 'pin' && (
@@ -41,7 +53,10 @@ export function Setup({ onDone, onBack }: Props) {
         </div>
       )}
       {step === 'pin' && (
-        <NewPin onDone={(pin) => onDone(settings, pin)} onBack={() => setStep('limit')} />
+        <NewPin
+          onDone={(pin) => void onSave(settings, pin).then(setCode)}
+          onBack={() => setStep('limit')}
+        />
       )}
     </Frame>
   );

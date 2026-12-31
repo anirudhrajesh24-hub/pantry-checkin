@@ -281,6 +281,19 @@ export const en = {
     wrong: 'That is not the PIN. Try again.',
     practicePin: (pin: string) => `The practice PIN is ${pin}.`,
     wait: (time: string) => `Too many wrong tries. Try again at ${time}.`,
+    forgot: 'Forgot the PIN?',
+  },
+
+  recovery: {
+    title: 'Print your recovery code',
+    explained: 'If the coordinator PIN is ever forgotten, this code sets a new one.',
+    once: 'Keep it somewhere safe, away from this device. It is only shown now.',
+    print: 'Print the code',
+    done: 'I have a copy',
+    forgotTitle: 'Set a new PIN',
+    type: 'Type your recovery code',
+    typeHint: 'It has 12 letters and numbers, and was printed when the PIN was made.',
+    wrong: 'That is not the recovery code. Check it and try again.',
   },
 };
 

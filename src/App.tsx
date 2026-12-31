@@ -43,10 +43,9 @@ export function App() {
 
   const finishSetup = async (settings: Settings, pin: string) => {
     const real = openPantry('real');
-    await real.setLock(pin);
+    const code = await real.setLock(pin);
     await real.saveSettings(settings);
-    go('');
-    setPlace(real);
+    return code;
   };
 
   const door = {
@@ -82,7 +81,11 @@ export function App() {
   if (place === 'setup') {
     return (
       <Setup
-        onDone={(settings, pin) => void finishSetup(settings, pin)}
+        onSave={finishSetup}
+        onDone={() => {
+          go('');
+          void findPlace().then(setPlace);
+        }}
         onBack={() => setPlace('welcome')}
       />
     );
