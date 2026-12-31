@@ -1,6 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type Page, test } from '@playwright/test';
-import { button, openCoordinator, openPractice, prints, stubPrint } from './helpers.ts';
+import {
+  button,
+  expectOnePage,
+  openCoordinator,
+  openPractice,
+  prints,
+  stubPrint,
+} from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await stubPrint(page);
@@ -68,14 +75,5 @@ test('the printed page has totals and no family names', async ({ page }) => {
   const paper = page.getByRole('article');
   await expect(paper).toContainText('Practice pantry. These families are not real.');
   await expect(paper).toContainText('Totals only.');
-  // Everything has to fit, because what is cut off would be lost without a word.
-  // Measured part by part, because Safari's own total is sometimes a pixel off.
-  const roomLeft = await paper.evaluate((sheet) => {
-    const margin = Number.parseFloat(getComputedStyle(sheet).paddingBottom);
-    const ends = [...sheet.querySelectorAll('*')].map(
-      (part) => part.getBoundingClientRect().bottom,
-    );
-    return sheet.getBoundingClientRect().bottom - margin - Math.max(...ends);
-  });
-  expect(roomLeft).toBeGreaterThan(-1);
+  await expectOnePage(paper);
 });

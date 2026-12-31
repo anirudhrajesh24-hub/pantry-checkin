@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** A Thursday morning while the practice pantry is open. */
 export const THURSDAY = new Date('2027-01-07T11:00:00-05:00');
@@ -72,4 +72,19 @@ export async function typePin(page: Page, title: string, pin: string, action: st
 export async function fromHome(page: Page, place: string) {
   await button(page, 'Home').click();
   await page.getByRole('link', { name: new RegExp(`^${place}`) }).click();
+}
+
+/**
+ * Everything has to fit, because what is cut off would be lost without a word. Measured
+ * part by part, because Safari's own total is sometimes a pixel off.
+ */
+export async function expectOnePage(paper: Locator) {
+  const roomLeft = await paper.evaluate((sheet) => {
+    const margin = Number.parseFloat(getComputedStyle(sheet).paddingBottom);
+    const ends = [...sheet.querySelectorAll('*')].map(
+      (part) => part.getBoundingClientRect().bottom,
+    );
+    return sheet.getBoundingClientRect().bottom - margin - Math.max(...ends);
+  });
+  expect(roomLeft).toBeGreaterThan(-1);
 }
