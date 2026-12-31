@@ -6,10 +6,11 @@ import { useRoute } from './route.ts';
 import { CheckIn } from './screens/checkin/CheckIn.tsx';
 import { Families } from './screens/families/Families.tsx';
 import { useWords } from './words/index.ts';
+import { AddFamily } from './screens/families/AddFamily.tsx';
 
 export function App() {
   const words = useWords();
-  const { screen } = useRoute();
+  const { screen, detail } = useRoute();
   const [pantry, setPantry] = useState<Pantry | null>(null);
 
   // Until there is a setup screen, the site always opens the practice pantry.
@@ -27,7 +28,9 @@ export function App() {
 
   return (
     <PantryContext value={pantry}>
-      {screen === 'families' ? <Families /> : <CheckIn />}
+      {screen === 'families' && detail === 'new' && <AddFamily />}
+      {screen === 'families' && !detail && <Families />}
+      {!screen && <CheckIn />}
     </PantryContext>
   );
 }

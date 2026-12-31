@@ -88,6 +88,12 @@ export const en = {
 
   familyList: {
     title: 'Families',
+    add: 'Add a family',
+  },
+
+  familyForm: {
+    addTitle: 'Add a family',
+    name: 'Name',
   },
 };
 
