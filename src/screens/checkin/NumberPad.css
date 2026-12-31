@@ -6,12 +6,13 @@
 
 .key {
   min-height: var(--key);
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
+  border: 2px solid var(--green);
+  border-bottom-width: 7px;
+  border-radius: 0.9rem;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
@@ -19,7 +20,7 @@
 }
 
 .key:active {
-  background: var(--ink);
+  background: var(--green);
   color: var(--paper);
 }
 
