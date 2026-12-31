@@ -5,6 +5,9 @@
 - A new look: color, drawings of food, and the family's card on the check-in screen
 - A small figure for each person in a family
 - A Home page, one tap from check-in
+- Spanish, as a draft, with a button on the check-in screen
+- Extra tools, all off until a coordinator turns them on: volunteer hours, distribution day,
+  flyer, inventory and scanning with the camera
 - "Go back" on the "already came" warning no longer looks like "Check in"
 
 ## 0.1.0

@@ -29,6 +29,17 @@ pantries.
   family names on it. Saves as Excel or CSV.
 - **Brings in a list** a pantry already has, from Excel or CSV.
 - **Works without internet** after the first visit.
+- **Speaks English and Spanish.** The Spanish is a draft that no fluent speaker has checked
+  yet, and the site says so on every screen.
+
+A coordinator can turn on extra tools in Settings. They are all off to begin with, so the
+site stays simple:
+
+- **Volunteer hours:** sign in, sign out, total hours, and an Excel file.
+- **Distribution day:** people in line, families each hour, and the average check-in time.
+- **Flyer:** the next days the pantry is open, to print or to copy into a text message.
+- **Inventory:** what came in, what went out, and what is running low.
+- **Scan with the camera:** for a device without a USB scanner.
 
 ## Try it with made-up families
 
@@ -53,8 +64,9 @@ and how a pantry gets its own web address.
 - Data stays on one device. Two tables at once would each have their own list.
 - Clearing the browser's data erases the families, so saved copies matter.
 - The PIN is not encryption.
-- We have not tested it on a real iPad, with a real printer or with a real scanner yet. Our
-  tests use the browser engines behind Chrome and Safari, and imitate a scanner.
+- We have not tested it on a real iPad, with a real printer, with a real scanner or
+  with a real camera yet. Our tests use the browser engines behind Chrome and Safari, and
+  imitate a scanner and a camera.
 
 ## Results so far
 
