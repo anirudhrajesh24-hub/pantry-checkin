@@ -7,6 +7,7 @@ import { toLocalDate } from '../../rules/dates.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
 import { SaveCopy } from './SaveCopy.tsx';
+import { BringBack } from './BringBack.tsx';
 
 export function Copies() {
   const words = useWords();
@@ -26,6 +27,8 @@ export function Copies() {
           </p>
         )}
         <SaveCopy />
+        <hr />
+        <BringBack />
       </div>
     </Frame>
   );

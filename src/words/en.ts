@@ -423,6 +423,25 @@ export const en = {
     password: 'Password for this copy',
     passwordHint: 'Write it down. If it is lost, nobody can open this copy, not even us.',
     passwordShort: 'Use at least 8 letters or numbers.',
+    bringBackTitle: 'Bring a copy back',
+    bringBackExplained: 'You will see what is in the copy before anything changes.',
+    chooseCopy: 'Choose a saved copy',
+    typePassword: (file: string) => `Password for ${file}`,
+    openCopy: 'Open the copy',
+    stop: 'Stop',
+    problems: {
+      notACopy: 'This is not a saved copy from Pantry Check-In. Nothing was changed.',
+      damaged:
+        'This copy is damaged, so it was not used. Nothing was changed. Try an older copy.',
+      tooNew:
+        'This copy is from a newer version of this site. Open Settings, update the site, and try again. Nothing was changed.',
+      wrongPassword: 'That password does not open this copy. Check it and try again.',
+      otherPantry:
+        'Practice copies only work in the practice pantry, and real copies only in a real one. Nothing was changed.',
+    },
+    insideTitle: 'What is in this copy',
+    savedOn: (day: string, year: number) => `Saved on ${day}, ${year}`,
+    visits: (number: number) => count(number, 'visit', 'visits'),
   },
 };
 

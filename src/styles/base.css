@@ -111,3 +111,10 @@ h2 {
   display: grid;
   gap: 1.4rem;
 }
+
+hr {
+  width: 100%;
+  margin: 0.8rem 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+}
