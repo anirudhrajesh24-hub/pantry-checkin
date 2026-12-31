@@ -61,7 +61,7 @@
   text-align: right;
 }
 
-.report-paper .age .household {
+.report-paper .age :is(.household, .age-share) {
   display: none;
 }
 

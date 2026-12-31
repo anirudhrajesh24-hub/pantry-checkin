@@ -19,6 +19,8 @@ export function ReportBody({ report }: { report: Report }) {
     { number: countPeople(report.differentPeople), ...words.differentPeople },
     { number: report.newFamilies, ...words.newFamilies },
   ];
+  // At least 1, so an empty report doesn't divide by 0.
+  const everyone = Math.max(countPeople(report.peopleServed), 1);
   return (
     <>
       <dl className="totals">
@@ -48,7 +50,20 @@ export function ReportBody({ report }: { report: Report }) {
               <th scope="row">
                 <span className="age">
                   <HouseholdPicture household={{ ...NOBODY, [group]: 1 }} />
-                  {words[group](ageRange(group))}
+                  <span className="age-words">
+                    {words[group](ageRange(group))}
+                    {/* How much of everyone served, next to the exact number. */}
+                    <svg
+                      className="age-share"
+                      viewBox="0 0 100 1"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d={`M0 0h${(report.peopleServed[group] / everyone) * 100}v1H0z`}
+                      />
+                    </svg>
+                  </span>
                 </span>
               </th>
               <td>{report.peopleServed[group].toLocaleString()}</td>
