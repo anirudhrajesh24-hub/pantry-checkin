@@ -86,6 +86,9 @@ export function Settings() {
               onChange={(volunteersAdd) => void part.change({ volunteersAdd })}
             />
           </Part>
+          <Part title={words.settings.copiesTitle}>
+            <Button onClick={() => go('copies')}>{words.settings.copiesOpen}</Button>
+          </Part>
           <Part title={words.settings.pinTitle}>
             <p>{words.settings.pinExplained}</p>
             {pantry.which === 'practice' ? (

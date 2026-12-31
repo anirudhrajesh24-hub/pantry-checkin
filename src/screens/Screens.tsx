@@ -15,6 +15,7 @@ import { Coordinator } from './pin/Coordinator.tsx';
 import { Settings } from './settings/Settings.tsx';
 import { ChangePin } from './settings/ChangePin.tsx';
 import { BringIn } from './bringin/BringIn.tsx';
+import { Copies } from './copies/Copies.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
   switch (screen) {
@@ -26,6 +27,8 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
       return <BringIn />;
     case 'cards':
       return <AllCards importId={detail} />;
+    case 'copies':
+      return <Copies />;
     case 'reports':
       return <Reports />;
     case 'settings':

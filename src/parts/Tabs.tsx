@@ -6,7 +6,11 @@ import './Tabs.css';
 const SCREENS = ['families', 'reports', 'settings'] as const;
 
 /** Screens that belong under another tab. */
-const HOME_TAB: Record<string, string> = { cards: 'families', bringin: 'families' };
+const HOME_TAB: Record<string, string> = {
+  cards: 'families',
+  bringin: 'families',
+  copies: 'settings',
+};
 
 /** The way around for a coordinator. Volunteers never see it. */
 export function Tabs() {

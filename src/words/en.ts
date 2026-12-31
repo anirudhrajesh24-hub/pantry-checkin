@@ -327,6 +327,8 @@ export const en = {
       'The PIN keeps volunteers out of the coordinator screens. It does not scramble the saved families, so give this device its own passcode too.',
     pinPractice: 'The practice PIN stays the same, so anyone can try it.',
     pinChange: 'Change the PIN',
+    copiesTitle: 'Saved copies',
+    copiesOpen: 'Save a copy, or bring one back',
   },
 
   bringIn: {
@@ -405,6 +407,17 @@ export const en = {
       `${count(removed, 'family was', 'families were')} taken out`,
     undoneKept: (kept: number) =>
       `${count(kept, 'family', 'families')} stayed, because they have already visited.`,
+  },
+
+  copies: {
+    title: 'Saved copies',
+    why: 'Everything is kept only on this device. If it is lost, broken or cleared, a saved copy is the only way to get your families and visits back.',
+    last: (day: string) => `Last copy saved on ${day}.`,
+    never: 'No copy has been saved from this device yet.',
+    save: 'Save a copy',
+    saved: (file: string) => `Saved as ${file}`,
+    keepSafe:
+      'Look for it in your downloads. Keep it somewhere other than this device, such as a USB stick.',
   },
 };
 
