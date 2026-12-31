@@ -17,6 +17,7 @@ import { ChangePin } from './settings/ChangePin.tsx';
 import { BringIn } from './bringin/BringIn.tsx';
 import { Copies } from './copies/Copies.tsx';
 import { Help } from './help/Help.tsx';
+import { SignIn } from './hours/SignIn.tsx';
 import { Home } from './home/Home.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
@@ -43,10 +44,11 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
 /** Every screen of an open pantry, picked by the address. */
 function Screen() {
   const { screen, detail } = useRoute();
-  const { volunteersAdd } = useSettings();
+  const { volunteersAdd, extraTools } = useSettings();
   const forCoordinators = coordinatorScreen(screen, detail);
   if (forCoordinators) return <Coordinator>{forCoordinators}</Coordinator>;
   if (screen === 'add' && volunteersAdd) return <AddFamily volunteer />;
+  if (screen === 'signin' && extraTools.includes('hours')) return <SignIn />;
   if (screen === 'home') return <Home />;
   if (screen === 'help') return <Help topic={detail} />;
   if (screen === 'practice') return <ThingsToTry />;

@@ -9,8 +9,8 @@ import './Home.css';
 
 /** Everything a person can do, in one place. The site itself still opens on check-in. */
 export function Home() {
-  const words = useWords().home;
-  const { volunteersAdd } = useSettings();
+  const { home: words, hours } = useWords();
+  const { volunteersAdd, extraTools } = useSettings();
   const pantry = usePantry();
   const door = useDoor();
 
@@ -36,6 +36,8 @@ export function Home() {
           <ul>
             {way('', 'check', words.checkIn, words.checkInAbout)}
             {volunteersAdd && way('add', 'add', words.add, words.addAbout)}
+            {extraTools.includes('hours') &&
+              way('signin', 'clock', hours.title, hours.homeAbout)}
             {way('help', 'info', words.help, words.helpAbout)}
             {way('families', 'lock', words.coordinator, words.coordinatorAbout)}
           </ul>

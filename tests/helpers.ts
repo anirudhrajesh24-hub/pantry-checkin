@@ -47,6 +47,15 @@ export async function openCoordinator(page: Page) {
   await expect(page.getByRole('link', { name: 'Reports' })).toBeVisible();
 }
 
+/** Turns on one of the extra tools, and ends on check-in. */
+export async function turnOn(page: Page, tool: string) {
+  await openCoordinator(page);
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.getByText('Extra tools', { exact: true }).click();
+  await page.getByLabel(tool, { exact: true }).check();
+  await button(page, 'Back to check-in').click();
+}
+
 /** Sets up an empty pantry of its own and leaves the check-in screen open. */
 export async function setUpPantry(page: Page, pin = '4821'): Promise<string> {
   await page.goto('/');

@@ -1,5 +1,9 @@
 import type { VisitLimit } from './visitLimit.ts';
 
+/** More than most pantries need, so each is off until a coordinator turns it on. */
+export const EXTRA_TOOLS = ['hours'] as const;
+export type ExtraTool = (typeof EXTRA_TOOLS)[number];
+
 export interface Settings {
   pantryName: string;
   visitLimit: VisitLimit;
@@ -12,6 +16,7 @@ export interface Settings {
   languages: string[];
   /** Off unless a coordinator turns it on. */
   volunteersAdd: boolean;
+  extraTools: ExtraTool[];
 }
 
 /** Setup asks for as little as it can. Everything else starts like this. */
@@ -31,4 +36,5 @@ export const DEFAULT_SETTINGS: Settings = {
     'Arabic',
   ],
   volunteersAdd: false,
+  extraTools: [],
 };

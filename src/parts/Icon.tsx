@@ -10,6 +10,7 @@ const DRAWINGS = {
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',
   print: 'M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z',
   info: 'M12 11v6M12 7v.5M22 12a10 10 0 11-20 0 10 10 0 0120 0z',
+  clock: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0zM12 6v6l4 3',
 } as const;
 
 export type IconName = keyof typeof DRAWINGS;

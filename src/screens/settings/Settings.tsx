@@ -12,6 +12,7 @@ import { Languages } from './Languages.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { go } from '../../route.ts';
 import { NewVersion } from './NewVersion.tsx';
+import { ExtraTools } from './ExtraTools.tsx';
 import { KeepData } from './KeepData.tsx';
 import { Part } from './Part.tsx';
 import './Settings.css';
@@ -83,6 +84,15 @@ export function Settings() {
                 {words.settings.pinChange}
               </Button>
             )}
+          </Part>
+          <Part
+            title={words.tools.title}
+            now={
+              settings.extraTools.map((tool) => words.tools[tool].name).join(', ') ||
+              words.tools.noneOn
+            }
+          >
+            <ExtraTools {...part} />
           </Part>
         </div>
       </div>
