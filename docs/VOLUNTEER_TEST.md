@@ -12,7 +12,7 @@ for 2 minutes, write "stuck" and go on. Do not write down anyone's name.
 **Read each task aloud:**
 
 1. A family hands you a card with the number 1001. Check them in.
-2. Someone from family Robledo forgot their card. Check them in.
+2. Mateo Robledo forgot to bring a card. There are 4 people in the family. Check them in.
 3. That was the wrong family. Undo it.
 4. A new family is here: Sam Maplewood, 2 adults and 1 child. Add them. The PIN is 1234.
 5. Print this month's report.
@@ -28,5 +28,3 @@ Tester number: \_\_\_\_\_ Device: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Date: \_\_\_\_\
 | 5. Print the report  |      |            |                |
 
 **Ask at the end:** What was confusing? What would you change first?
-
-&nbsp;
