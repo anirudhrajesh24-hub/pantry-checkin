@@ -6,8 +6,12 @@
   padding: 1.2rem 1.4rem;
 }
 
-.find > .button {
-  justify-self: start;
+.find-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
 }
 
 .find-list {

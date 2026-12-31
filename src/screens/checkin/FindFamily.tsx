@@ -26,7 +26,12 @@ export function FindFamily({ onPick, onBack }: Props) {
 
   return (
     <div className="find">
-      <h1>{words.find.title}</h1>
+      <div className="find-top">
+        <h1>{words.find.title}</h1>
+        <Button icon="back" onClick={onBack}>
+          {words.find.back}
+        </Button>
+      </div>
       <TextBox
         label={words.find.label}
         autoFocus
@@ -51,9 +56,6 @@ export function FindFamily({ onPick, onBack }: Props) {
         {matches.length > MOST_SHOWN && words.find.more(matches.length - MOST_SHOWN)}
         {matches.length === 0 && text.trim().length > 2 && words.find.nobody}
       </p>
-      <Button icon="back" onClick={onBack}>
-        {words.find.back}
-      </Button>
     </div>
   );
 }
