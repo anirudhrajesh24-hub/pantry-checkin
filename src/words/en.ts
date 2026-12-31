@@ -537,6 +537,7 @@ export const en = {
         ],
       },
     ],
+    picture: 'What the screen looks like',
   },
 };
 

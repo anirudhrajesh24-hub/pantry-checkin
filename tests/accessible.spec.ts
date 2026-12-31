@@ -53,6 +53,11 @@ test('check-in screens', async ({ page }) => {
   await button(page, 'No card? Find by name or phone').click();
   await page.getByLabel('Last name or phone').fill('ma');
   await check(page, 'find a family');
+  for (const topic of ['', '/checkin', '/add', '/reports', '/copies']) {
+    await page.goto(`/#help${topic}`);
+    await expect(prompt(page)).toBeHidden();
+    await check(page, `help${topic}`);
+  }
   await page.goto('/#practice');
   await expect(page.getByRole('heading', { name: 'Three things to try' })).toBeVisible();
   await check(page, 'things to try');

@@ -2,6 +2,7 @@ import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { go } from '../../route.ts';
 import { useWords } from '../../words/index.ts';
+import { PICTURES } from './pictures.ts';
 import './Help.css';
 
 /** Volunteers can open this too, so nothing here shows a real family. */
@@ -25,6 +26,7 @@ export function Help({ topic }: { topic: string }) {
                 <li key={step}>{step}</li>
               ))}
             </ol>
+            <img className="help-picture" src={PICTURES[open.key]} alt={words.picture} />
             <div className="actions">
               <Button onClick={() => go('help')}>{words.allTopics}</Button>
             </div>
