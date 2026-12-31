@@ -17,3 +17,9 @@
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
+
+.family-form-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.4rem;
+}

@@ -99,6 +99,13 @@ export const en = {
     children: 'Children',
     seniors: 'Seniors',
     ages: (range: string) => `Ages ${range}`,
+    optional: 'The rest can wait. Fill in what you know.',
+    phone: 'Phone',
+    address: 'Address or ZIP',
+    language: 'Preferred language',
+    noLanguage: 'Not asked',
+    notes: 'Notes for the check-in table',
+    notesHint: 'Such as "no peanuts". People in line may see this.',
   },
 
   stepper: {
