@@ -15,6 +15,7 @@ const sizes = {
 
 export default defineConfig({
   testDir: 'tests',
+  testIgnore: 'live/**',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
