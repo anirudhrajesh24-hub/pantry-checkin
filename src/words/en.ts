@@ -124,6 +124,7 @@ export const en = {
     title: (name: string) => `${name} is saved`,
     theirNumber: 'Their number is',
     addAnother: 'Add another family',
+    checkIn: 'Check them in now',
   },
 };
 

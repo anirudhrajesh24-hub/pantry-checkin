@@ -51,10 +51,15 @@ function RestedNumberPad(props: ComponentProps<typeof NumberPad>) {
   return <NumberPad {...props} resting={!useSettled()} />;
 }
 
-export function CheckIn() {
+interface Props {
+  /** A family to show right away, such as one that was just added. */
+  startWith?: string;
+}
+
+export function CheckIn({ startWith = '' }: Props) {
   const words = useWords();
   const pantry = usePantry();
-  const [digits, setDigits] = useState('');
+  const [digits, setDigits] = useState(startWith);
   const [view, setView] = useState<View>({ name: 'typing' });
   const today = useToday();
   const askToday = useCallback(() => pantry.listVisits(today, today), [pantry, today]);

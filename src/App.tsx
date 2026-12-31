@@ -31,6 +31,7 @@ export function App() {
       {screen === 'families' && detail === 'new' && <AddFamily />}
       {screen === 'families' && !detail && <Families />}
       {!screen && <CheckIn />}
+      {screen === 'checkin' && <CheckIn startWith={detail} />}
     </PantryContext>
   );
 }
