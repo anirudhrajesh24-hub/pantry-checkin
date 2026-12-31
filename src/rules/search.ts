@@ -27,8 +27,36 @@ function matchesName(family: Family, typed: string[]): boolean {
   return typed.every((part) => name.some((word) => word.startsWith(part)));
 }
 
-/** Matches the start of any part of the name. Last names come first. */
+/** Only the digits, without the 1 that some people put in front. */
+function plainPhone(text: string): string {
+  const digits = text.replace(/\D/g, '');
+  return digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+}
+
+/** Fewer digits than this would match half the list. */
+const FEWEST_PHONE_DIGITS = 3;
+
+function looksLikePhone(text: string): boolean {
+  return /^[\d\s()+.-]+$/.test(text) && plainPhone(text).length >= FEWEST_PHONE_DIGITS;
+}
+
+/** All a volunteer ever sees of a phone number. People in line can see the screen. */
+export function lastFourOfPhone(family: Family): string {
+  return plainPhone(family.phone).slice(-4);
+}
+
+/**
+ * Looks for a phone number if that is what was typed. Otherwise it matches the start
+ * of any part of the name, with last names first.
+ */
 export function searchFamilies(families: Family[], text: string): Family[] {
+  if (looksLikePhone(text)) {
+    const digits = plainPhone(text);
+    return families
+      .filter((family) => plainPhone(family.phone).includes(digits))
+      .toSorted((a, b) => a.name.localeCompare(b.name));
+  }
+
   const typed = plainWords(text);
   if (typed.length === 0) return [];
 

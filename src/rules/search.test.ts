@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { searchFamilies } from './search.ts';
+import { lastFourOfPhone, searchFamilies } from './search.ts';
 import { makeFamily } from './testData.ts';
 
 const families = [
@@ -37,5 +37,33 @@ describe('finding a family by name', () => {
   test('finds nothing when nothing is typed', () => {
     expect(find('  ')).toEqual([]);
     expect(find('zzz')).toEqual([]);
+  });
+});
+
+describe('finding a family by phone', () => {
+  const withPhones = [
+    makeFamily('1001', { phone: '(610) 555-0123' }),
+    makeFamily('1002', { phone: '+1 610.555.0177' }),
+    makeFamily('1003'),
+  ];
+  const findPhone = (text: string) =>
+    searchFamilies(withPhones, text).map((family) => family.id);
+
+  test('ignores dashes, spaces and the 1 in front', () => {
+    expect(findPhone('6105550123')).toEqual(['1001']);
+    expect(findPhone('610 555-0177')).toEqual(['1002']);
+    expect(findPhone('1 (610) 555 0123')).toEqual(['1001']);
+  });
+
+  test('works with only the last 4 digits', () => {
+    expect(findPhone('0177')).toEqual(['1002']);
+  });
+
+  test('waits for 3 digits', () => {
+    expect(findPhone('61')).toEqual([]);
+  });
+
+  test('shares only the last 4 digits', () => {
+    expect(withPhones.map(lastFourOfPhone)).toEqual(['0123', '0177', '']);
   });
 });
