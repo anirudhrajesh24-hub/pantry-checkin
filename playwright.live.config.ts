@@ -4,5 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/live',
   retries: 3,
-  use: { ...devices['Desktop Chrome'], baseURL: process.env.LIVE_URL },
+  use: {
+    ...devices['Desktop Chrome'],
+    baseURL: process.env.LIVE_URL,
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
+  },
 });
