@@ -1,0 +1,20 @@
+# Private notes. These never go in the repository.
+CLAUDE.md
+.claude/
+
+# Copies of a pantry's data. These could hold real families.
+pantry-checkin-copy-*.json
+
+# Installed and built files
+node_modules
+dist
+coverage
+test-results
+playwright-report
+*.local
+*.log
+.env*
+
+# Computer clutter
+.DS_Store
+Thumbs.db
