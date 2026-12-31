@@ -1,8 +1,7 @@
 import { useCallback } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { toLocalDate } from '../../rules/dates.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
@@ -15,7 +14,7 @@ export function Copies() {
   const askLast = useCallback(() => pantry.getLastCopy(), [pantry]);
   const last = useLive(askLast);
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         <h1>{words.copies.title}</h1>
         <p>{words.copies.why}</p>
@@ -30,6 +29,6 @@ export function Copies() {
         <hr />
         <BringBack />
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }

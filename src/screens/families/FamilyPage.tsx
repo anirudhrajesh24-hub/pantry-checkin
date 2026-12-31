@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import type { FamilyDetails } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import { FamilyForm } from './FamilyForm.tsx';
@@ -30,7 +29,7 @@ export function FamilyPage({ id }: { id: string }) {
   };
 
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       {family && (
         <div className="page">
           <h1>{family.name}</h1>
@@ -60,6 +59,6 @@ export function FamilyPage({ id }: { id: string }) {
           {!family.notComing && <NotComing family={family} />}
         </div>
       )}
-    </Frame>
+    </CoordinatorFrame>
   );
 }

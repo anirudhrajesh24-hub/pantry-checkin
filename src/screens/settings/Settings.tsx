@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react';
 import { usePantry, useSettings } from '../../pantryContext.ts';
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { type Settings as PantrySettings } from '../../rules/settings.ts';
 import { useWords } from '../../words/index.ts';
 import { PantryName } from './PantryName.tsx';
@@ -53,7 +52,7 @@ export function Settings() {
     change: (changes) => pantry.saveSettings({ ...settings, ...changes }),
   };
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         <h1>{words.settings.title}</h1>
         <div className="settings">
@@ -101,6 +100,6 @@ export function Settings() {
           </Part>
         </div>
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }

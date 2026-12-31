@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { type Range, RANGE_NAMES, type RangeName, rangeFor } from '../../rules/range.ts';
 import { useToday } from '../../useToday.ts';
 import { formatRange } from '../../words/format.ts';
@@ -81,7 +80,7 @@ export function Reports() {
     isLocalDate(range.from) && isLocalDate(range.to) && range.from <= range.to;
 
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         <h1>{words.reports.title}</h1>
         <div className="actions" role="group" aria-label={words.reports.dates}>
@@ -119,6 +118,6 @@ export function Reports() {
           <Notice>{words.reports.wrongDates}</Notice>
         )}
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }

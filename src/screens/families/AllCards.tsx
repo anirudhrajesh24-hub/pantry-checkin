@@ -2,9 +2,8 @@ import { useCallback, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
-import { Frame } from '../../parts/Frame.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { CARDS_PER_PAGE, PrintCards } from '../../parts/PrintCards.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
 import { useWords } from '../../words/index.ts';
 
 interface Props {
@@ -23,7 +22,7 @@ export function AllCards({ importId }: Props) {
   );
 
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         <h1>{words.allTitle}</h1>
         {families && (
@@ -51,6 +50,6 @@ export function AllCards({ importId }: Props) {
           </>
         )}
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }

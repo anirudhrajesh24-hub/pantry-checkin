@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { type Columns, guessColumns } from '../../rules/importColumns.ts';
 import type { Rows } from '../../rules/importFile.ts';
 import { ChooseFile } from './ChooseFile.tsx';
@@ -42,7 +41,7 @@ export function BringIn() {
   };
 
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         {saved && <BroughtIn last={saved} />}
         {undone && (
@@ -87,6 +86,6 @@ export function BringIn() {
           />
         )}
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }

@@ -1,5 +1,4 @@
-import { Frame } from '../../parts/Frame.tsx';
-import { Tabs } from '../../parts/Tabs.tsx';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { useWords } from '../../words/index.ts';
 import { Button } from '../../parts/Button.tsx';
 import { go } from '../../route.ts';
@@ -27,7 +26,7 @@ export function Families() {
   const byNumber = all.filter((family) => family.id === typed);
   const shown = typed ? [...new Set([...byNumber, ...searchFamilies(all, typed)])] : all;
   return (
-    <Frame corner={<Tabs />}>
+    <CoordinatorFrame>
       <div className="page">
         <h1>{words.familyList.title}</h1>
         <div className="actions">
@@ -69,6 +68,6 @@ export function Families() {
           </Button>
         )}
       </div>
-    </Frame>
+    </CoordinatorFrame>
   );
 }
