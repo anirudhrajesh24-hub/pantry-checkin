@@ -438,4 +438,126 @@ export const es = {
     undoneKept: (kept: number) =>
       `${count(kept, 'familia se quedó', 'familias se quedaron')}, porque ya han venido.`,
   },
-} satisfies Partial<Words>;
+
+  copies: {
+    title: 'Copias guardadas',
+    why: 'Todo se guarda solo en este dispositivo. Si se pierde, se daña o se borra, una copia guardada es la única forma de recuperar sus familias y visitas.',
+    last: (day: string) => `La última copia se guardó el ${day}.`,
+    never: 'Todavía no se ha guardado ninguna copia desde este dispositivo.',
+    save: 'Guardar una copia',
+    saved: (file: string) => `Se guardó como ${file}`,
+    keepSafe: 'Búsquela en sus descargas. Guárdela en otro lugar, como una memoria USB.',
+    usePassword: 'Proteger la copia con una contraseña',
+    noPassword:
+      'Sin contraseña, cualquiera que tenga el archivo puede leer todo, incluso los teléfonos.',
+    password: 'Contraseña de esta copia',
+    passwordHint:
+      'Anótela. Si se pierde, nadie puede abrir esta copia, ni siquiera nosotros.',
+    passwordShort: 'Use al menos 8 letras o números.',
+    bringBackTitle: 'Recuperar una copia',
+    bringBackExplained: 'Verá lo que hay en la copia antes de que cambie algo.',
+    chooseCopy: 'Elegir una copia guardada',
+    typePassword: (file: string) => `Contraseña de ${file}`,
+    openCopy: 'Abrir la copia',
+    stop: 'Detener',
+    problems: {
+      notACopy: 'Esta no es una copia de Pantry Check-In. No se cambió nada.',
+      damaged:
+        'Esta copia está dañada, así que no se usó. No se cambió nada. Intente con una copia anterior.',
+      tooNew:
+        'Esta copia es de una versión más nueva de este sitio. Abra Ajustes, actualice el sitio e intente otra vez. No se cambió nada.',
+      wrongPassword: 'Esa contraseña no abre esta copia. Revísela e intente otra vez.',
+      otherPantry:
+        'Las copias de práctica solo sirven en la despensa de práctica, y las reales solo en una real. No se cambió nada.',
+    },
+    insideTitle: 'Qué hay en esta copia',
+    savedOn: (day: string, year: number) => `Guardada el ${day}, ${year}`,
+    visits: (number: number) => count(number, 'visita', 'visitas'),
+    replaceExplained: (families: string) =>
+      `Esto reemplaza todo lo que hay ahora en este dispositivo: ${families}. Primero se guarda una copia de lo que hay ahora, en sus descargas.`,
+    replace: 'Reemplazar lo que hay con esta copia',
+    replaced: 'La copia está de vuelta',
+    replaceFailed: 'No se pudo recuperar la copia. No se cambió nada.',
+    reminder:
+      'Ha pasado una semana o más desde que guardó una copia de sus familias y visitas.',
+    reminderOpen: 'Guardar una copia ahora',
+    nothingHere:
+      'Todavía no hay familias en este dispositivo, así que no se perderá nada.',
+  },
+
+  homeScreen: {
+    title: 'Primero, ponga esto en su pantalla de inicio',
+    why: 'Safari puede borrar lo que guardó un sitio después de una semana sin visitarlo. Si lo abre desde la pantalla de inicio, sus familias se conservan.',
+    steps: [
+      'Presione el botón Compartir. Es un cuadro con una flecha hacia arriba. Si no lo ve, presione primero los tres puntos.',
+      'Baje y presione "Agregar a inicio". Luego presione Agregar.',
+      'Cierre Safari. Abra Check-In desde su pantalla de inicio y prepare allí su despensa.',
+    ],
+    already:
+      'Ábralo siempre desde la pantalla de inicio. El de Safari es una copia aparte y no mostrará sus familias.',
+  },
+
+  trouble: {
+    title: 'Algo salió mal',
+    full: 'Este dispositivo no tiene espacio, así que no se puede guardar nada más. Borre algunas fotos o archivos e intente otra vez.',
+    noStorage:
+      'Este navegador no deja que el sitio guarde nada. Suele pasar en una ventana privada. Abra el sitio en una ventana normal e intente otra vez.',
+    unknown: 'El sitio tuvo un problema.',
+    lastThing:
+      'Puede que lo último que hizo no se haya guardado. Todo lo anterior sigue aquí.',
+    reload: 'Intentar otra vez',
+  },
+
+  help: {
+    title: 'Cómo hacerlo',
+    allTopics: 'Más ayuda',
+    topics: [
+      {
+        key: 'checkin',
+        title: 'Registrar una familia',
+        steps: [
+          'Escriba los 4 números de su tarjeta. También puede escanear la tarjeta.',
+          'Mire el nombre. Si es correcto, presione el botón verde grande, Registrar.',
+          'Si se equivocó, presione Deshacer en la parte de abajo.',
+          '¿No tiene tarjeta? Presione "Busque por nombre" y escriba su apellido.',
+          'Si dice que ya vino, presione Volver, o pregunte a su coordinador antes de elegir "Registrar de todos modos".',
+        ],
+      },
+      {
+        key: 'add',
+        title: 'Agregar una familia',
+        steps: [
+          'Presione Inicio, luego Coordinación, y escriba el PIN.',
+          'Presione "Agregar una familia".',
+          'Escriba el nombre y presione los botones de más para adultos, niños y mayores. Lo demás puede esperar.',
+          'Presione "Guardar esta familia". Recibe su número de inmediato.',
+          'Imprima su tarjeta o anote el número para la familia.',
+        ],
+      },
+      {
+        key: 'reports',
+        title: 'Hacer un informe',
+        steps: [
+          'Presione Inicio, luego Coordinación. Escriba el PIN y presione Informes. Este mes ya aparece.',
+          'Para otras fechas, presione "El mes pasado" o "Elegir fechas".',
+          'Presione "Imprimir este informe" para una hoja con totales y sin nombres, lista para un banco de alimentos.',
+          'Presione "Guardar como Excel" si también quiere la lista de visitas. Ese archivo tiene nombres de familias, así que guárdelo bien.',
+        ],
+      },
+      {
+        key: 'copies',
+        title: 'Guardar una copia, por si se pierde este dispositivo',
+        steps: [
+          'Presione Inicio, luego Coordinación. Escriba el PIN y presione Ajustes. Abra "Copias guardadas".',
+          'Presione "Guardar una copia". Hágalo una vez a la semana.',
+          'Pase el archivo a otro lugar, como una memoria USB.',
+          'Para recuperar todo en otro dispositivo, prepare allí la despensa. Luego abra "Copias guardadas" y presione "Elegir una copia guardada".',
+        ],
+      },
+    ],
+    picture: 'Cómo se ve la pantalla, en inglés',
+    practice: 'Practicar con familias inventadas',
+    practiceExplained:
+      'Una despensa de práctica aparte. Nada de lo que haga allí cambia la real.',
+  },
+} satisfies Words;
