@@ -1,0 +1,121 @@
+.demo {
+  position: relative;
+  width: 100%;
+  padding: 0 7% 5% 0;
+}
+
+.demo-tablet {
+  container-type: inline-size;
+  padding: 2.6%;
+  border-radius: 1.7rem;
+  background: var(--ink);
+  box-shadow: 0 1.6rem 3rem rgb(24 32 27 / 22%);
+}
+
+/* The bag stands in front of the corner, as it would on the table. */
+.demo .grocery-bag {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 31%;
+}
+
+/* Everything inside is sized by the tablet's width, so it shrinks like a photo. */
+.demo-screen {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 5cqw;
+  aspect-ratio: 4 / 3;
+  padding: 5cqw;
+  border-radius: 1.1rem;
+  background: var(--ground);
+  font-size: 3.6cqw;
+  text-align: center;
+}
+
+.demo-card {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2cqw;
+  height: 53cqw;
+  padding: 2cqw;
+  border-radius: 4cqw;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  line-height: 1.2;
+}
+
+.demo-card strong {
+  font-size: 4cqw;
+  letter-spacing: -0.02em;
+}
+
+.demo-card .demo-name {
+  font-size: 5.4cqw;
+}
+
+.demo-card .digits {
+  gap: 1.2cqw;
+}
+
+.demo-card .digit {
+  width: 8.4cqw;
+  height: 11cqw;
+  border-width: 0.5cqw;
+  border-radius: 2cqw;
+  font-size: 7.5cqw;
+}
+
+.demo-card .household svg {
+  flex-basis: 6cqw;
+  height: 11cqw;
+}
+
+.demo-card .donemark {
+  height: 14cqw;
+}
+
+.demo-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8cqw;
+}
+
+.demo-pad span {
+  display: grid;
+  place-items: center;
+  height: 12cqw;
+  border-radius: 2.6cqw;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  font-size: 5.4cqw;
+  font-weight: 600;
+}
+
+.demo-pad span:empty {
+  background: var(--shade);
+  box-shadow: none;
+}
+
+.demo-pad .demo-key-now {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.demo-button {
+  display: grid;
+  place-items: center;
+  height: 20cqw;
+  border-radius: 10rem;
+  background: var(--green);
+  color: var(--paper);
+  font-size: 5.6cqw;
+  font-weight: 700;
+}
+
+.demo-pressed {
+  scale: 0.95;
+  background: var(--green-pressed);
+}

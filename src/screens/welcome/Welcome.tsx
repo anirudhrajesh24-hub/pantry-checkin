@@ -1,7 +1,7 @@
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { useSwitchLanguage, useWords } from '../../words/index.ts';
-import { GroceryBag } from '../../parts/pictures/GroceryBag.tsx';
+import { TabletDemo } from './TabletDemo.tsx';
 import './Welcome.css';
 
 interface Props {
@@ -27,7 +27,7 @@ export function Welcome({ onPractice, onSetUp }: Props) {
           <p>{words.about}</p>
         </div>
         <div className="welcome-picture">
-          <GroceryBag />
+          <TabletDemo />
         </div>
         <div className="welcome-choices">
           <div className="welcome-choice">
