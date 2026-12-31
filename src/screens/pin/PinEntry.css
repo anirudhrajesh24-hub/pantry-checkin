@@ -15,10 +15,12 @@
 }
 
 .pin-dots {
-  height: 4rem;
+  height: 4.4rem;
+  background: var(--paper);
+  color: var(--green);
   padding: 0 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
+  border: 2px solid var(--green);
+  border-radius: var(--round);
   font-size: 2.2rem;
   line-height: 3.8rem;
   letter-spacing: 0.4em;

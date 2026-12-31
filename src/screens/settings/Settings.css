@@ -1,9 +1,9 @@
 .settings {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--green);
 }
 
 .setting {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--green);
 }
 
 .setting summary {
