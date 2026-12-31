@@ -36,6 +36,7 @@ export function Frame({ corner, notice, spoken, children }: Props) {
         </p>
         {corner}
       </header>
+      {words.draft && <p className="frame-draft">{words.draft}</p>}
       {notice}
       <p className="unseen" role="status">
         {spoken}
