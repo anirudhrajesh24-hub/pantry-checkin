@@ -5,6 +5,8 @@ import { useWords } from '../../words/index.ts';
 import './CameraScan.css';
 
 const LOOK_EVERY_MS = 150;
+/** Enough to tell the bars apart, and small enough for an old tablet to keep up. */
+const WIDEST_PICTURE = 800;
 /** The part of the picture inside the box on the screen. */
 const BOX = { width: 0.8, height: 0.4 };
 
@@ -40,14 +42,16 @@ export function CameraScan({ onNumber, onBack }: Props) {
       const pen = canvas.getContext('2d', { willReadFrequently: true })!;
       const look = () => {
         if (stopped) return;
-        const width = Math.round(screen.videoWidth * BOX.width);
-        const height = Math.round(screen.videoHeight * BOX.height);
-        if (width > 0 && height > 0) {
-          canvas.width = width;
-          canvas.height = height;
-          const left = (screen.videoWidth - width) / 2;
-          const top = (screen.videoHeight - height) / 2;
-          pen.drawImage(screen, left, top, width, height, 0, 0, width, height);
+        const wide = screen.videoWidth * BOX.width;
+        const tall = screen.videoHeight * BOX.height;
+        if (wide > 0 && tall > 0) {
+          const smaller = Math.min(1, WIDEST_PICTURE / wide);
+          canvas.width = Math.round(wide * smaller);
+          canvas.height = Math.round(tall * smaller);
+          const left = (screen.videoWidth - wide) / 2;
+          const top = (screen.videoHeight - tall) / 2;
+          const { width, height } = canvas;
+          pen.drawImage(screen, left, top, wide, tall, 0, 0, width, height);
           const id = readBarcode(pen.getImageData(0, 0, width, height));
           if (id) return found(id);
         }

@@ -57,7 +57,7 @@ test('hold a card up to the camera and check the family in', async ({ page }) =>
     (window as unknown as { holdUpCard: boolean }).holdUpCard = true;
   });
   await expect(page.getByRole('heading', { name: 'Dieudonne Louissaint' })).toBeVisible();
-  expect(await cameraIsOn(page)).toBe(false);
+  await expect.poll(() => cameraIsOn(page)).toBe(false);
   await button(page, 'Check in').click();
   await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
   // One more button must not push Undo off the screen.
