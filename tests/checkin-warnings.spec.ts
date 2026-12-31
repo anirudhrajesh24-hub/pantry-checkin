@@ -17,6 +17,8 @@ test('a family that already came gets a warning, and going back saves nothing', 
 
 test('a volunteer can check them in anyway', async ({ page }) => {
   await page.keyboard.type('1002');
+  // Nobody should have to scroll to find it.
+  await expect(button(page, 'Check in anyway')).toBeInViewport({ ratio: 1 });
   await button(page, 'Check in anyway').click();
   await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
   await expect(page.getByText('Last: 1002, checked in at 11:00')).toBeVisible();
