@@ -77,3 +77,7 @@ test('the printed page has totals and no family names', async ({ page }) => {
   await expect(paper).toContainText('Totals only.');
   await expectOnePage(paper);
 });
+
+test('Print is in sight as soon as a report opens', async ({ page }) => {
+  await expect(button(page, 'Print this report')).toBeInViewport({ ratio: 1 });
+});

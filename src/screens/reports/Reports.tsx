@@ -47,12 +47,15 @@ function ReportFor({ range: { from, to } }: { range: Range }) {
 
   return (
     <>
-      <h2>{title}</h2>
-      <ReportBody report={report.totals} />
-      <div className="actions">
+      {/* Next to the dates, because printing is what most people come here for. */}
+      <div className="report-top">
+        <h2>{title}</h2>
         <Button look="main" icon="print" onClick={() => setPrinting(true)}>
           {words.reports.print}
         </Button>
+      </div>
+      <ReportBody report={report.totals} />
+      <div className="actions">
         <Button onClick={() => void saveExcel()}>{words.reports.saveExcel}</Button>
         <Button onClick={saveCsv}>{words.reports.saveCsv}</Button>
       </div>
