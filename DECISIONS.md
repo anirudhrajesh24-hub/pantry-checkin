@@ -23,3 +23,34 @@ Why the project is the way it is. Newest at the bottom.
 
 - One check-in device per pantry in version 1.
 - Only a coordinator can add families, unless a setting lets volunteers do it.
+
+## The check-in screen
+
+- **The number pad sits beside the number on wide, short screens.** Stacked, it would not
+  fit a tablet on its side or a laptop without scrolling. An upright tablet stacks them.
+- **The number pad stays on screen under "Checked in"**, so the next digit can be tapped
+  right away.
+- **Undo is hidden while a new family is on screen.** Next to "Not this family" it was not
+  clear which family it would undo. It is back as soon as that family is done.
+- **After an undo, we don't offer to undo the visit before it.** A double tap would undo two
+  families.
+- **Check in can't be pressed for 0.3 seconds after a family appears.** That stops a shaky
+  double tap on the 4th digit, and the Enter that a scanner sends.
+- **Digits typed while a family is on screen are ignored**, so scanning the next card early
+  never checks anybody in.
+- **"Check in anyway" also works for a family marked "Not coming anymore".** They are
+  standing at the table. The visit is saved and marked, and the family stays marked.
+
+## Family numbers
+
+- **0000 is never given out**, because it looks like a mistake. After 9999 is used, the
+  lowest unused number from 0001 is next.
+
+## The practice pantry
+
+- **It is filled again when a new week or month starts**, so "this week" and "this month"
+  are never empty. What someone did earlier in the same week stays.
+
+## Helper packages for tests
+
+- **fake-indexeddb** lets the saving code be tested in a second, without a browser.
