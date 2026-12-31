@@ -192,6 +192,10 @@ export const en = {
     byDay: 'Visits by day',
     byMonth: 'Visits by month',
     chartLabel: 'Bar chart of visits. The same numbers are in the table below.',
+    showTable: 'Show these visits as a table',
+    day: 'Day',
+    monthOfYear: 'Month',
+    quietDays: 'Days with no visits are left out.',
   },
 };
 

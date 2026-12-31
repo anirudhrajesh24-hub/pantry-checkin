@@ -32,3 +32,11 @@ export function formatRange(words: Words, { from, to }: Range): string {
   const twoYears = from.slice(0, 4) !== to.slice(0, 4);
   return words.reports.range(write(from, twoYears), write(to, true));
 }
+
+/** "January 2027" */
+export function formatMonth(words: Words, date: LocalDate): string {
+  return atNoon(date).toLocaleDateString(words.locale, {
+    month: 'long',
+    year: 'numeric',
+  });
+}

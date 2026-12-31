@@ -3,7 +3,7 @@ import { countPeople } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import { ageRange } from '../../rules/ages.ts';
 import { barsFor } from '../../rules/chart.ts';
-import { VisitsChart } from './VisitsChart.tsx';
+import { VisitsChart, VisitsTable } from './VisitsChart.tsx';
 import './ReportBody.css';
 
 /** The numbers, each with what it means. The same on screen and on paper. */
@@ -29,6 +29,7 @@ export function ReportBody({ report }: { report: Report }) {
       </dl>
       <h2>{barsFor(report.days).each === 'day' ? words.byDay : words.byMonth}</h2>
       <VisitsChart days={report.days} />
+      <VisitsTable days={report.days} />
       <h2>{words.ageTable}</h2>
       <table className="table">
         <thead>
