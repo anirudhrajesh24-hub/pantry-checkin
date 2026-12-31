@@ -215,6 +215,8 @@ export const en = {
     fileName: (from: string, to: string) => `visits ${from} to ${to}`,
     saveExcel: 'Save as Excel',
     sheets: { totals: 'Totals', days: 'Visits by day', visits: 'Every visit' },
+    print: 'Print this report',
+    noNames: 'Totals only. This page does not name any family.',
   },
 };
 

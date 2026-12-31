@@ -17,11 +17,14 @@ import { writeCsv } from '../../rules/csv.ts';
 import { saveFile } from '../../saveFile.ts';
 import { visitRows } from './visitRows.ts';
 import { excelFile } from './excelFile.ts';
+import { PrintNow } from '../../parts/PrintNow.tsx';
+import { ReportPaper } from './ReportPaper.tsx';
 import './Reports.css';
 
 function ReportFor({ range: { from, to } }: { range: Range }) {
   const words = useWords();
   const pantry = usePantry();
+  const [printing, setPrinting] = useState(false);
   const askReport = useCallback(async () => {
     const [families, visits] = await Promise.all([
       pantry.listFamilies(),
@@ -52,10 +55,18 @@ function ReportFor({ range: { from, to } }: { range: Range }) {
       <h2>{title}</h2>
       <ReportBody report={report.totals} />
       <div className="actions">
+        <Button look="main" icon="print" onClick={() => setPrinting(true)}>
+          {words.reports.print}
+        </Button>
         <Button onClick={() => void saveExcel()}>{words.reports.saveExcel}</Button>
         <Button onClick={saveCsv}>{words.reports.saveCsv}</Button>
       </div>
       <p>{words.reports.filesHaveNames}</p>
+      {printing && (
+        <PrintNow onDone={() => setPrinting(false)}>
+          <ReportPaper range={{ from, to }} report={report.totals} />
+        </PrintNow>
+      )}
     </>
   );
 }
