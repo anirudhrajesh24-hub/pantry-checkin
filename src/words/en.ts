@@ -184,6 +184,11 @@ export const en = {
     adults: (range: string) => `Adults, ${range}`,
     children: (range: string) => `Children, ${range}`,
     seniors: (range: string) => `Seniors, ${range}`,
+    newFamilies: {
+      label: 'New families',
+      meaning:
+        'Families added in these dates. Families from a list count only if it had a join date',
+    },
   },
 };
 

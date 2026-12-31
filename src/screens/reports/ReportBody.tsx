@@ -12,6 +12,7 @@ export function ReportBody({ report }: { report: Report }) {
     { number: report.familiesServed, ...words.familiesServed },
     { number: countPeople(report.peopleServed), ...words.peopleServed },
     { number: countPeople(report.differentPeople), ...words.differentPeople },
+    { number: report.newFamilies, ...words.newFamilies },
   ];
   return (
     <>
