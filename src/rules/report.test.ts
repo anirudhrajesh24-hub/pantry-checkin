@@ -51,3 +51,18 @@ test('new families are the ones with a join date in these dates', () => {
   ];
   expect(buildReport({ ...january, families, visits: [] }).newFamilies).toBe(2);
 });
+
+test('visits by day lists quiet days too', () => {
+  const visits = [makeVisit('1001', '2027-01-05'), makeVisit('1002', '2027-01-05')];
+  const { days } = buildReport({
+    families: [],
+    visits,
+    from: '2027-01-04',
+    to: '2027-01-06',
+  });
+  expect(days).toEqual([
+    { date: '2027-01-04', visits: 0 },
+    { date: '2027-01-05', visits: 2 },
+    { date: '2027-01-06', visits: 0 },
+  ]);
+});

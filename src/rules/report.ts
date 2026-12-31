@@ -1,3 +1,4 @@
+import { daysBetween } from './dates.ts';
 import type { Family, Household, LocalDate, Visit } from './types.ts';
 
 export interface Report {
@@ -11,6 +12,13 @@ export interface Report {
   differentPeople: Household;
   /** Families that joined in these dates. Ones with no join date are left out. */
   newFamilies: number;
+  /** One line for every day, including days with no visits. */
+  days: DayCount[];
+}
+
+export interface DayCount {
+  date: LocalDate;
+  visits: number;
 }
 
 export interface ReportInput {
@@ -46,6 +54,12 @@ function latestVisits(visits: Visit[]): Visit[] {
   return [...latest.values()];
 }
 
+function countByDay(visits: Visit[], from: LocalDate, to: LocalDate): DayCount[] {
+  const counts = new Map<LocalDate, number>();
+  for (const { date } of visits) counts.set(date, (counts.get(date) ?? 0) + 1);
+  return daysBetween(from, to).map((date) => ({ date, visits: counts.get(date) ?? 0 }));
+}
+
 export function buildReport(input: ReportInput): Report {
   const { families, from, to } = input;
   const visits = countedVisits(input);
@@ -57,5 +71,6 @@ export function buildReport(input: ReportInput): Report {
     newFamilies: families.filter(
       ({ joinedOn }) => joinedOn !== null && joinedOn >= from && joinedOn <= to,
     ).length,
+    days: countByDay(visits, from, to),
   };
 }
