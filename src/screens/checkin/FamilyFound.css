@@ -12,8 +12,6 @@
 }
 
 .found-name {
-  color: var(--ink);
-  font-family: inherit;
   font-size: var(--name);
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -24,11 +22,11 @@
 }
 
 .found-notes {
-  padding: 0.4rem 1.2rem;
-  border: 3px dashed var(--ink);
+  padding: 0.5rem 1.2rem;
   border-radius: var(--round);
+  background: var(--shade);
   font-size: var(--text-large);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .found-actions {
@@ -42,7 +40,6 @@
 
 /* Green always means Check in. Going back must not look like it. */
 .found-actions .notice + .button-main {
-  border-color: #000;
   background: var(--ink);
 }
 

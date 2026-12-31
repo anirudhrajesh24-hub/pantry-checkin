@@ -6,25 +6,26 @@
 
 .key {
   min-height: var(--key);
-  border: 2px solid var(--green);
-  border-bottom-width: 7px;
-  border-radius: 0.9rem;
+  border: 1px solid var(--hair);
+  border-radius: 1.2rem;
   background: var(--paper);
+  box-shadow: var(--lift);
   color: var(--ink);
   font: inherit;
   font-size: 2.2rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
 }
 
 .key:active {
-  background: var(--green);
+  background: var(--ink);
   color: var(--paper);
 }
 
 .key-word {
   background: var(--shade);
-  font-size: 1.2rem;
+  box-shadow: none;
+  font-size: 1.15rem;
 }

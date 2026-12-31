@@ -1,21 +1,21 @@
 .idcard {
   display: grid;
+  align-content: center;
   width: 100%;
   overflow: hidden;
-  border-radius: 1.1rem;
+  padding: 1.6rem 1.2rem;
+  border-radius: var(--round-large);
   background: var(--paper);
-  box-shadow: 0 0.3rem 0 #a9c496;
+  box-shadow: var(--lift);
   text-align: center;
 }
 
 .idcard-top {
-  padding: 0.6rem 1rem;
-  background: var(--green);
-  color: var(--paper);
+  color: var(--quiet);
 }
 
 .idcard-top h1 {
-  color: inherit;
+  color: var(--ink);
   font-size: 1.7rem;
 }
 
@@ -24,6 +24,6 @@
   align-content: center;
   justify-items: center;
   gap: 0.6rem;
-  min-height: 9rem;
-  padding: 1.2rem 1rem;
+  min-height: 6.5rem;
+  padding-top: 1rem;
 }
