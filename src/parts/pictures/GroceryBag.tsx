@@ -8,7 +8,7 @@ export function GroceryBag() {
       <Food name="pasta" x="62" y="42" width="92" height="180" />
       <Food name="carrot" x="140" y="0" width="86" height="190" transform="rotate(7)" />
       <Food name="milk" x="204" y="38" width="120" height="184" />
-      <Food name="bread" x="236" y="96" width="140" height="120" transform="rotate(4)" />
+      <Food name="bread" x="236" y="66" width="140" height="120" transform="rotate(4)" />
       <Food name="apple" x="126" y="98" width="100" height="120" />
       <path
         fill="#a9793f"
