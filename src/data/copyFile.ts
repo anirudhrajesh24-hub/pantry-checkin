@@ -1,6 +1,7 @@
 import { type CopyContents, isCopyContents } from '../rules/copy.ts';
 import type { WhichPantry } from './database.ts';
 import { toText } from './base64.ts';
+import { type LockedText, lockText, unlockText } from './lockedText.ts';
 
 /** Tells our files apart from any other JSON file. */
 const APP = 'pantry-checkin copy';
@@ -14,12 +15,13 @@ interface Envelope {
   savedAt: string;
   which: WhichPantry;
   /** The contents as text, with a fingerprint to notice any damage. */
-  contents: string;
+  contents: string | LockedText;
   fingerprint: string;
 }
 
 /** Why a copy can't be used. The screen turns this into words. */
-export type CopyProblem = 'notACopy' | 'damaged' | 'tooNew';
+export type CopyProblem =
+  'notACopy' | 'damaged' | 'tooNew' | 'needsPassword' | 'wrongPassword';
 
 export class CopyTrouble extends Error {
   readonly problem: CopyProblem;
@@ -40,15 +42,17 @@ async function fingerprintOf(text: string): Promise<string> {
   return toText(new Uint8Array(hash));
 }
 
-export async function writeCopy(copy: OpenedCopy): Promise<Blob> {
-  const contents = JSON.stringify(copy.contents);
+/** Without a password, anyone who has the file can read it. */
+export async function writeCopy(copy: OpenedCopy, password = ''): Promise<Blob> {
+  const text = JSON.stringify(copy.contents);
   const envelope: Envelope = {
     app: APP,
     version: VERSION,
     savedAt: copy.savedAt.toISOString(),
     which: copy.which,
-    contents,
-    fingerprint: await fingerprintOf(contents),
+    contents: password ? await lockText(text, password) : text,
+    // A locked file notices damage by itself, and a fingerprint would be a hint.
+    fingerprint: password ? '' : await fingerprintOf(text),
   };
   return new Blob([JSON.stringify(envelope)], { type: 'application/json' });
 }
@@ -70,12 +74,29 @@ function toEnvelope(text: string): Envelope {
   return file as Envelope;
 }
 
-/** Opens a copy and checks all of it. Nothing in the pantry changes here. */
-export async function openCopy(file: Blob): Promise<OpenedCopy> {
-  const envelope = toEnvelope(await file.text());
-  const text = String(envelope.contents);
-  if ((await fingerprintOf(text)) !== envelope.fingerprint) {
+async function unlock(contents: LockedText, password: string): Promise<string> {
+  if (!password) throw new CopyTrouble('needsPassword');
+  let text: string | null;
+  try {
+    text = await unlockText(contents, password);
+  } catch {
+    // The lock itself notices any change to the file.
     throw new CopyTrouble('damaged');
+  }
+  if (text === null) throw new CopyTrouble('wrongPassword');
+  return text;
+}
+
+/** Opens a copy and checks all of it. Nothing in the pantry changes here. */
+export async function openCopy(file: Blob, password = ''): Promise<OpenedCopy> {
+  const envelope = toEnvelope(await file.text());
+  let text: string;
+  if (typeof envelope.contents === 'object' && envelope.contents) {
+    text = await unlock(envelope.contents, password);
+  } else {
+    text = String(envelope.contents);
+    const same = (await fingerprintOf(text)) === envelope.fingerprint;
+    if (!same) throw new CopyTrouble('damaged');
   }
   const contents = parse(text);
   if (!isCopyContents(contents)) throw new CopyTrouble('damaged');

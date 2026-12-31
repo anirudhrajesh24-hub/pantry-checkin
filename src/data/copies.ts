@@ -7,7 +7,7 @@ const LAST_COPY = 'lastCopy';
 export function copyActions(db: PantryDatabase, which: WhichPantry) {
   return {
     /** Everything in the pantry except the PIN, as a file. */
-    makeCopy: async (now: Date): Promise<Blob> => {
+    makeCopy: async (now: Date, password = ''): Promise<Blob> => {
       const contents = await db.transaction('r', db.tables, async () => ({
         settings: {
           ...DEFAULT_SETTINGS,
@@ -16,7 +16,7 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
         families: await db.families.toArray(),
         visits: await db.visits.toArray(),
       }));
-      const file = await writeCopy({ savedAt: now, which, contents });
+      const file = await writeCopy({ savedAt: now, which, contents }, password);
       await db.saved.put({ key: LAST_COPY, value: now.toISOString() });
       return file;
     },

@@ -13,8 +13,8 @@ const copy: OpenedCopy = {
   },
 };
 
-const problemWith = (text: string) =>
-  openCopy(new Blob([text])).then(
+const problemWith = (text: string, password?: string) =>
+  openCopy(new Blob([text]), password).then(
     () => null,
     (error: CopyTrouble) => error.problem,
   );
@@ -32,4 +32,15 @@ test('damaged and strange files are refused', async () => {
   expect(await problemWith('Name,Adults')).toBe('notACopy');
   expect(await problemWith('{"name":"something else"}')).toBe('notACopy');
   expect(await problemWith('')).toBe('notACopy');
+});
+
+test('a copy with a password only opens with that password', async () => {
+  const file = await writeCopy(copy, 'plum jam');
+  const text = await file.text();
+  expect(text).not.toContain('Test Pantry');
+  expect(await openCopy(file, 'plum jam')).toEqual(copy);
+  expect(await problemWith(text)).toBe('needsPassword');
+  expect(await problemWith(text, 'plum')).toBe('wrongPassword');
+  const changed = text.replace(/"locked":"(.{8})/, '"locked":"AAAAAAAA');
+  expect(await problemWith(changed, 'plum jam')).toBe('damaged');
 });
