@@ -1,0 +1,13 @@
+.match {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+.match-one > p {
+  min-height: 1.6rem;
+  overflow: hidden;
+  color: var(--quiet);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

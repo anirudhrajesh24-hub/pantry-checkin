@@ -1,0 +1,59 @@
+import { Button } from '../../parts/Button.tsx';
+import { Choice } from '../../parts/Choice.tsx';
+import { COLUMN_KINDS, type Columns } from '../../rules/importColumns.ts';
+import type { Rows } from '../../rules/importFile.ts';
+import { useWords } from '../../words/index.ts';
+import './MatchColumns.css';
+
+interface Props {
+  rows: Rows;
+  columns: Columns;
+  onChange: (columns: Columns) => void;
+  onBack: () => void;
+}
+
+export function MatchColumns({ rows, columns, onChange, onBack }: Props) {
+  const words = useWords().bringIn;
+  const [titles = [], ...families] = rows;
+  /** The first thing in a column, so people can see that they matched the right one. */
+  const example = (column: number) =>
+    families.map((row) => row[column]).find((cell) => cell) ?? '';
+
+  return (
+    <>
+      <h1>{words.matchTitle}</h1>
+      <p>{words.matchExplained}</p>
+      <div className="match">
+        {COLUMN_KINDS.map((kind) => {
+          const column = columns[kind];
+          return (
+            <div key={kind} className="match-one">
+              <Choice
+                label={words.columns[kind]}
+                value={column ?? ''}
+                onChange={(event) => {
+                  const picked = event.target.value;
+                  onChange({ ...columns, [kind]: picked === '' ? undefined : +picked });
+                }}
+              >
+                <option value="">{words.noColumn}</option>
+                {titles.map((title, at) => (
+                  // Titles can repeat, but a column's place in the file never does.
+                  <option key={at} value={at}>
+                    {title || words.untitled(at + 1)}
+                  </option>
+                ))}
+              </Choice>
+              <p>{column !== undefined && words.example(example(column))}</p>
+            </div>
+          );
+        })}
+      </div>
+      <div className="actions">
+        <Button icon="back" onClick={onBack}>
+          {words.otherFile}
+        </Button>
+      </div>
+    </>
+  );
+}
