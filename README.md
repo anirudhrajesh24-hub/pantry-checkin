@@ -78,5 +78,6 @@ in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-Free to use, copy and change under the [MIT license](LICENSE). The Atkinson Hyperlegible
-font has [its own license](src/fonts/OFL.txt).
+Free to use, copy and change under the [MIT license](LICENSE). The fonts have their
+own free licenses: [Atkinson Hyperlegible](src/fonts/OFL.txt) and
+[Sansita](src/fonts/OFL-Sansita.txt).

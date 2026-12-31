@@ -1,5 +1,12 @@
 # What changed
 
+## Not released yet
+
+- A new look: color, drawings of food, and the family's card on the check-in screen
+- A small figure for each person in a family
+- A Home page, one tap from check-in
+- "Go back" on the "already came" warning no longer looks like "Check in"
+
 ## 0.1.0
 
 The first version that is ready to try with volunteers.
