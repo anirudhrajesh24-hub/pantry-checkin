@@ -60,3 +60,8 @@ export function formatOpenTimes(words: Words, settings: Settings): string {
   const time = (clock: string) => formatTime(words, `2027-01-03T${clock}`);
   return words.openTimes(days, time(settings.opensAt), time(settings.closesAt));
 }
+
+/** "10 AM" */
+export function formatHour(words: Words, hour: number): string {
+  return new Date(2027, 0, 3, hour).toLocaleTimeString(words.locale, { hour: 'numeric' });
+}
