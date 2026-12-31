@@ -1,0 +1,64 @@
+import { type ReactNode } from 'react';
+import { usePantry, useSettings } from '../../pantryContext.ts';
+import { Frame } from '../../parts/Frame.tsx';
+import { Tabs } from '../../parts/Tabs.tsx';
+import { type Settings as PantrySettings } from '../../rules/settings.ts';
+import { useWords } from '../../words/index.ts';
+import { PantryName } from './PantryName.tsx';
+import { VisitLimitChoice } from './VisitLimitChoice.tsx';
+import './Settings.css';
+
+/** Each part saves by itself, so there is no big Save button to forget. */
+export interface PartProps {
+  settings: PantrySettings;
+  change: (changes: Partial<PantrySettings>) => Promise<void>;
+}
+
+/** One closed line until it is pressed, so the page stays short. */
+function Part({
+  title,
+  now,
+  children,
+}: {
+  title: string;
+  now?: string;
+  children: ReactNode;
+}) {
+  const words = useWords().settings;
+  return (
+    <details className="setting">
+      <summary>
+        <span className="setting-title">{title}</span>
+        {now && <span>{now}</span>}
+        <span className="setting-press">{words.change}</span>
+        <span className="setting-press">{words.close}</span>
+      </summary>
+      <div className="setting-inside">{children}</div>
+    </details>
+  );
+}
+
+export function Settings() {
+  const words = useWords();
+  const pantry = usePantry();
+  const settings = useSettings();
+  const part: PartProps = {
+    settings,
+    change: (changes) => pantry.saveSettings({ ...settings, ...changes }),
+  };
+  return (
+    <Frame corner={<Tabs />}>
+      <div className="page">
+        <h1>{words.settings.title}</h1>
+        <div className="settings">
+          <Part title={words.setup.nameLabel} now={settings.pantryName}>
+            <PantryName {...part} />
+          </Part>
+          <Part title={words.settings.limit} now={words.limits[settings.visitLimit]}>
+            <VisitLimitChoice {...part} />
+          </Part>
+        </div>
+      </div>
+    </Frame>
+  );
+}

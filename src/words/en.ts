@@ -36,6 +36,7 @@ export const en = {
     families: 'Families',
     checkIn: 'Back to check-in',
     reports: 'Reports',
+    settings: 'Settings',
   },
 
   numberPad: {
@@ -294,6 +295,16 @@ export const en = {
     type: 'Type your recovery code',
     typeHint: 'It has 12 letters and numbers, and was printed when the PIN was made.',
     wrong: 'That is not the recovery code. Check it and try again.',
+  },
+
+  settings: {
+    title: 'Settings',
+    change: 'Change',
+    close: 'Close',
+    limit: 'How often a family can come',
+    newName: 'New pantry name',
+    save: 'Save',
+    saved: 'Saved',
   },
 };
 

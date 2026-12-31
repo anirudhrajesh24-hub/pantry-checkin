@@ -12,6 +12,7 @@ import { useLive } from '../data/useLive.ts';
 import { SettingsContext, usePantry } from '../pantryContext.ts';
 import { useWords } from '../words/index.ts';
 import { Coordinator } from './pin/Coordinator.tsx';
+import { Settings } from './settings/Settings.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
   switch (screen) {
@@ -23,6 +24,8 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
       return <AllCards />;
     case 'reports':
       return <Reports />;
+    case 'settings':
+      return <Settings />;
     default:
       return null;
   }

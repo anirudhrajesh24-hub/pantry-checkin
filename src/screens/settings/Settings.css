@@ -1,0 +1,43 @@
+.settings {
+  border-top: 2px solid var(--ink);
+}
+
+.setting {
+  border-bottom: 2px solid var(--ink);
+}
+
+.setting summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  min-height: 4rem;
+  padding: 0.6rem 0.4rem;
+  cursor: pointer;
+}
+
+/* The words say what a press does, because a small arrow is easy to miss. */
+.setting-press {
+  min-width: 5rem;
+  font-weight: 700;
+  text-align: right;
+  text-decoration: underline;
+}
+
+.setting:not([open]) .setting-press:last-child,
+.setting[open] .setting-press:nth-last-child(2) {
+  display: none;
+}
+
+.setting-title {
+  flex: 1 1 14rem;
+  font-weight: 700;
+}
+
+.setting-inside {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 40rem;
+  padding: 0.6rem 0.4rem 1.6rem;
+}
