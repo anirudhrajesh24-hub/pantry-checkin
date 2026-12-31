@@ -39,6 +39,7 @@ export const en = {
   checkIn: {
     prompt: "Type the family's number",
     familyNumber: (id: string) => `Number ${id}`,
+    checkIn: 'Check in',
     notThisFamily: 'Not this family',
   },
 };

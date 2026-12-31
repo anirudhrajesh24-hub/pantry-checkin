@@ -10,7 +10,10 @@ import { NumberPad } from './NumberPad.tsx';
 import { useNumberKeys } from './useNumberKeys.ts';
 
 /** What is on the check-in screen right now. */
-type View = { name: 'typing' } | { name: 'found'; family: Family };
+type View =
+  | { name: 'typing' }
+  // The visit's id is made here, so pressing Check in twice still saves one visit.
+  | { name: 'found'; family: Family; visitId: string };
 
 export function CheckIn() {
   const words = useWords();
@@ -32,7 +35,9 @@ export function CheckIn() {
     void pantry.getFamily(digits).then((family) => {
       if (!current) return;
       setDigits('');
-      if (family) setView({ name: 'found', family });
+      if (family) {
+        setView({ name: 'found', family, visitId: crypto.randomUUID() });
+      }
     });
     return () => {
       current = false;
@@ -40,9 +45,16 @@ export function CheckIn() {
   }, [digits, pantry]);
 
   if (view.name === 'found') {
+    const { family, visitId } = view;
+    const checkIn = async () => {
+      const now = new Date();
+      await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
+      setView({ name: 'typing' });
+    };
     return (
       <FamilyFound
-        family={view.family}
+        family={family}
+        onCheckIn={() => void checkIn()}
         onNotThisFamily={() => setView({ name: 'typing' })}
       />
     );

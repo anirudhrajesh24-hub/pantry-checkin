@@ -8,6 +8,7 @@
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": "off",
     "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-autofocus": "off",
     "no-console": "error",
     "eqeqeq": "error"
   },
