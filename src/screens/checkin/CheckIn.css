@@ -14,6 +14,13 @@
   gap: 0.4rem 1.5rem;
 }
 
+.checkin-other {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
 .checkin-typed {
   display: grid;
   justify-items: center;
@@ -48,8 +55,13 @@
     align-self: end;
   }
 
-  .checkin > .button {
+  .checkin-other {
     align-self: start;
+  }
+
+  /* A second button needs the room. Undo has to stay on the screen. */
+  .checkin:has(.checkin-other > :nth-child(2)) .food {
+    display: none;
   }
 }
 
@@ -70,5 +82,14 @@
 
   .checkin-typed .idcard-body {
     min-height: 0;
+  }
+
+  /* The count and two buttons leave little room for the pantry's name. */
+  .frame-top:has(.checkin-corner) .frame-name {
+    font-size: 1.3rem;
+  }
+
+  .frame-top:has(.checkin-corner) .frame-name svg {
+    display: none;
   }
 }

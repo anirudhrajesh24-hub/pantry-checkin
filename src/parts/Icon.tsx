@@ -14,6 +14,7 @@ const DRAWINGS = {
   clock: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0zM12 6v6l4 3',
   day: 'M4 5h16v16H4zM4 10h16M8 2v4M16 2v4',
   box: 'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',
+  camera: 'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 11-8 0 4 4 0 018 0z',
 } as const;
 
 export type IconName = keyof typeof DRAWINGS;

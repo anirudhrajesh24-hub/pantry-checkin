@@ -20,6 +20,7 @@ import { FoodRow } from '../../parts/pictures/Food.tsx';
 import { CardOnTable } from './CardOnTable.tsx';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
+import { CameraScan } from './CameraScan.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
 import { FindFamily } from './FindFamily.tsx';
 import { LastVisit } from './LastVisit.tsx';
@@ -47,6 +48,7 @@ type View =
       typedAt: number | null;
     }
   | { name: 'finding' }
+  | { name: 'scanning' }
   | { name: 'done'; family: Family; visitId: string };
 
 function latestOf(visits: Visit[]): Visit | null {
@@ -71,7 +73,7 @@ export function CheckIn({ startWith = '' }: Props) {
   const words = useWords();
   const switchLanguage = useSwitchLanguage();
   const pantry = usePantry();
-  const { visitLimit } = useSettings();
+  const { visitLimit, extraTools } = useSettings();
   const [digits, setDigits] = useState(startWith);
   const [view, setView] = useState<View>({ name: 'typing' });
   const today = useToday();
@@ -95,7 +97,8 @@ export function CheckIn({ startWith = '' }: Props) {
     onBack: () => setDigits((typed) => typed.slice(0, -1)),
     onClear: () => setDigits(''),
   };
-  useNumberKeys(view.name === 'typing' || view.name === 'done', keys);
+  const listening = ['typing', 'done', 'scanning'].includes(view.name);
+  useNumberKeys(listening, keys);
 
   /** Finds the family, along with whether they have already come. */
   const lookUp = useCallback(
@@ -201,6 +204,21 @@ export function CheckIn({ startWith = '' }: Props) {
     );
   }
 
+  if (view.name === 'scanning') {
+    return (
+      <Frame corner={count} spoken={spoken()}>
+        <CameraScan
+          onNumber={(id) => {
+            firstDigitAt.current = null;
+            setView({ name: 'typing' });
+            setDigits(id);
+          }}
+          onBack={() => setView({ name: 'typing' })}
+        />
+      </Frame>
+    );
+  }
+
   return (
     <Frame corner={countAndHome} spoken={spoken()}>
       <div className="checkin">
@@ -222,9 +240,16 @@ export function CheckIn({ startWith = '' }: Props) {
           )}
         </section>
         <RestedNumberPad {...keys} />
-        <Button icon="search" onClick={() => setView({ name: 'finding' })}>
-          {words.checkIn.find}
-        </Button>
+        <div className="checkin-other">
+          <Button icon="search" onClick={() => setView({ name: 'finding' })}>
+            {words.checkIn.find}
+          </Button>
+          {extraTools.includes('camera') && (
+            <Button icon="camera" onClick={() => setView({ name: 'scanning' })}>
+              {words.tools.camera.name}
+            </Button>
+          )}
+        </div>
       </div>
       <LastVisit
         visit={latestOf(visitsToday ?? [])}
