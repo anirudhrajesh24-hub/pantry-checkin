@@ -30,6 +30,9 @@ test('save a copy, then bring it back', async ({ page }) => {
   const copy = await saveCopy(page);
   expect(copy.name).toBe('practice-pantry-copy-2027-01-07.json');
   await expect(page.getByText('Last copy saved on Thursday, January 7')).toBeVisible();
+  await page.goto('/#settings');
+  const line = page.locator('summary', { hasText: 'Saved copies' });
+  await expect(line).toContainText('Thursday, January 7');
 
   await page.goto('/#families/1001');
   await page.getByLabel('Name', { exact: true }).fill('Changed Afterward');

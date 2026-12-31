@@ -364,6 +364,7 @@ export const es = {
     pinPractice: 'El PIN de práctica no cambia, para que cualquiera pueda probarlo.',
     pinChange: 'Cambiar el PIN',
     copiesTitle: 'Copias guardadas',
+    copiesNever: 'Ninguna todavía',
     copiesOpen: 'Guardar una copia o recuperar una',
     newVersion:
       'Hay una versión nueva de este sitio. Sus familias y visitas quedan como están.',

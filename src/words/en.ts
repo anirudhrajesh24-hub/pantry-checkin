@@ -359,6 +359,7 @@ export const en = {
     pinPractice: 'The practice PIN stays the same, so anyone can try it.',
     pinChange: 'Change the PIN',
     copiesTitle: 'Saved copies',
+    copiesNever: 'None yet',
     copiesOpen: 'Save a copy, or bring one back',
     newVersion:
       'A new version of this site is ready. Your families and visits stay as they are.',

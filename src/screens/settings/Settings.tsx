@@ -15,6 +15,7 @@ import { NewVersion } from './NewVersion.tsx';
 import { ExtraTools } from './ExtraTools.tsx';
 import { KeepData } from './KeepData.tsx';
 import { Part } from './Part.tsx';
+import { SavedCopies } from './SavedCopies.tsx';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -71,9 +72,7 @@ export function Settings() {
               onChange={(volunteersAdd) => void part.change({ volunteersAdd })}
             />
           </Part>
-          <Part title={words.settings.copiesTitle}>
-            <Button onClick={() => go('copies')}>{words.settings.copiesOpen}</Button>
-          </Part>
+          <SavedCopies />
           <KeepData />
           <Part title={words.settings.pinTitle}>
             <p>{words.settings.pinExplained}</p>
