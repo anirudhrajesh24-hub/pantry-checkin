@@ -1,0 +1,10 @@
+.goodnews {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border: 3px solid var(--green);
+  border-radius: 0.4rem;
+  color: var(--green);
+  font-weight: 700;
+}

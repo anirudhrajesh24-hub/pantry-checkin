@@ -6,6 +6,7 @@ import { Tabs } from '../../parts/Tabs.tsx';
 import type { FamilyDetails } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import { FamilyForm } from './FamilyForm.tsx';
+import { GoodNews } from '../../parts/GoodNews.tsx';
 
 export function FamilyPage({ id }: { id: string }) {
   const words = useWords();
@@ -26,7 +27,7 @@ export function FamilyPage({ id }: { id: string }) {
         <div className="page">
           <h1>{family.name}</h1>
           <p>{words.familyPage.number(family.id)}</p>
-          <p role="status">{changesSaved && words.familyPage.changesSaved}</p>
+          {changesSaved && <GoodNews>{words.familyPage.changesSaved}</GoodNews>}
           <FamilyForm family={family} onSave={(details) => void save(details)} />
         </div>
       )}
