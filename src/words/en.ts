@@ -41,9 +41,10 @@ export const en = {
   checkIn: {
     today: 'Today',
     prompt: "Type the family's number",
+    cameToday: 'Already came today',
     alreadyCame: (limit: VisitLimit, day: string) =>
       ({
-        day: 'Already came today',
+        day: `Already came on ${day}`,
         week: `Already came this week, on ${day}`,
         twiceMonth: `Already came twice this month, last on ${day}`,
         month: `Already came this month, on ${day}`,

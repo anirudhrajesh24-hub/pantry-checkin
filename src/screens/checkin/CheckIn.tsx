@@ -104,6 +104,7 @@ export function CheckIn() {
     const { family, visitId, cameOn } = view;
     let warning: string | null = null;
     if (family.notComing) warning = words.checkIn.notComing;
+    else if (cameOn === today) warning = words.checkIn.cameToday;
     else if (cameOn) {
       warning = words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
     }
