@@ -1,0 +1,15 @@
+.saved {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.saved-number {
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.saved .actions {
+  margin-top: 1rem;
+}

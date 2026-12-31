@@ -119,6 +119,12 @@ export const en = {
     less: (label: string) => `One fewer: ${label}`,
     more: (label: string) => `One more: ${label}`,
   },
+
+  familySaved: {
+    title: (name: string) => `${name} is saved`,
+    theirNumber: 'Their number is',
+    addAnother: 'Add another family',
+  },
 };
 
 export type Words = typeof en;
