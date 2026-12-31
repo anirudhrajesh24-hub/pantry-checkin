@@ -15,7 +15,7 @@ test('scanning a card shows the family and does not check them in', async ({ pag
 
   await button(page, 'Check in').click();
   await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
-  expect(await todayCount(page)).toBe(before + 1);
+  await expect.poll(() => todayCount(page)).toBe(before + 1);
 });
 
 test('scanning the next card too early does not check anyone in', async ({ page }) => {

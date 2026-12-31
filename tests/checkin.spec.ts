@@ -15,7 +15,7 @@ test('check in by typing on a keyboard, then undo', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
   await expect(page.getByText('Last: 1001, checked in at 11:00')).toBeVisible();
-  expect(await todayCount(page)).toBe(before + 1);
+  await expect.poll(() => todayCount(page)).toBe(before + 1);
 
   await button(page, 'Undo').click();
   await expect(page.getByText('Undone. 1001 is not checked in.')).toBeVisible();
