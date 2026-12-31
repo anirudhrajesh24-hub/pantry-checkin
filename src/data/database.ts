@@ -1,5 +1,6 @@
 import { Dexie, type EntityTable } from 'dexie';
 import type { Shift } from '../rules/hours.ts';
+import type { StockItem, StockMove } from '../rules/stock.ts';
 import type { Family, Visit } from '../rules/types.ts';
 
 /**
@@ -25,6 +26,8 @@ export class PantryDatabase extends Dexie {
   visits!: EntityTable<Visit, 'id'>;
   saved!: EntityTable<Saved, 'key'>;
   shifts!: EntityTable<Shift, 'id'>;
+  items!: EntityTable<StockItem, 'id'>;
+  moves!: EntityTable<StockMove, 'id'>;
 
   constructor(which: WhichPantry) {
     super(NAMES[which]);
@@ -34,7 +37,8 @@ export class PantryDatabase extends Dexie {
       visits: 'id, date, [familyId+date]',
       saved: 'key',
     });
-    // Pantries that started before the extra tools get this table added on their own.
+    // Pantries that started before the extra tools get these tables added on their own.
     this.version(2).stores({ shifts: 'id, date' });
+    this.version(3).stores({ items: 'id', moves: 'id, itemId' });
   }
 }
