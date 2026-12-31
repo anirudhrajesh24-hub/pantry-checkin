@@ -1,4 +1,5 @@
 import type { Household } from '../rules/types.ts';
+import type { VisitLimit } from '../rules/visitLimit.ts';
 
 // Every word on the site lives here, so a second language is one more file.
 // Write the way a volunteer talks. Family and visit, not record or entry.
@@ -40,6 +41,15 @@ export const en = {
   checkIn: {
     today: 'Today',
     prompt: "Type the family's number",
+    alreadyCame: (limit: VisitLimit, day: string) =>
+      ({
+        day: 'Already came today',
+        week: `Already came this week, on ${day}`,
+        twiceMonth: `Already came twice this month, last on ${day}`,
+        month: `Already came this month, on ${day}`,
+        none: `Already came on ${day}`,
+      })[limit],
+    goBack: 'Go back',
     noFamily: (id: string) =>
       `No family has the number ${id}. Check the card and try again.`,
     familyNumber: (id: string) => `Number ${id}`,

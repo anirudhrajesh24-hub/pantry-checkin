@@ -4,8 +4,10 @@ import { usePantry } from '../../pantryContext.ts';
 import { Frame } from '../../parts/Frame.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { ID_LENGTH } from '../../rules/familyId.ts';
-import type { Family, Visit } from '../../rules/types.ts';
+import type { Family, LocalDate, Visit } from '../../rules/types.ts';
+import { alreadyCame, limitSpan, type VisitLimit } from '../../rules/visitLimit.ts';
 import { useToday } from '../../useToday.ts';
+import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
@@ -20,11 +22,14 @@ import { useNumberKeys } from './useNumberKeys.ts';
 /** How long "Checked in" stays if nobody types. */
 const DONE_MESSAGE_MS = 4000;
 
+/** Pantries will choose this during setup. */
+const LIMIT: VisitLimit = 'week';
+
 /** What is on the check-in screen right now. */
 type View =
   | { name: 'typing'; noFamily?: string }
   // The visit's id is made here, so pressing Check in twice still saves one visit.
-  | { name: 'found'; family: Family; visitId: string }
+  | { name: 'found'; family: Family; visitId: string; cameOn: LocalDate | null }
   | { name: 'done'; family: Family; visitId: string };
 
 function latestOf(visits: Visit[]): Visit | null {
@@ -60,23 +65,32 @@ export function CheckIn() {
   };
   useNumberKeys(view.name !== 'found', keys);
 
+  /** Finds the family, along with whether they have already come. */
+  const lookUp = useCallback(
+    async (id: string): Promise<View | null> => {
+      const family = await pantry.getFamily(id);
+      if (!family) return null;
+      const { from, to } = limitSpan(LIMIT, today);
+      const visits = await pantry.listFamilyVisits(id, from, to);
+      const cameOn = alreadyCame(LIMIT, today, visits);
+      return { name: 'found', family, visitId: crypto.randomUUID(), cameOn };
+    },
+    [pantry, today],
+  );
+
   // The 4th digit is enough. Nobody has to press Enter.
   useEffect(() => {
     if (digits.length < ID_LENGTH) return;
     let current = true;
-    void pantry.getFamily(digits).then((family) => {
+    void lookUp(digits).then((found) => {
       if (!current) return;
       setDigits('');
-      if (family) {
-        setView({ name: 'found', family, visitId: crypto.randomUUID() });
-      } else {
-        setView({ name: 'typing', noFamily: digits });
-      }
+      setView(found ?? { name: 'typing', noFamily: digits });
     });
     return () => {
       current = false;
     };
-  }, [digits, pantry]);
+  }, [digits, lookUp]);
 
   useEffect(() => {
     if (view.name !== 'done') return;
@@ -87,7 +101,8 @@ export function CheckIn() {
   const count = <TodayCount visits={visitsToday} today={today} />;
 
   if (view.name === 'found') {
-    const { family, visitId } = view;
+    const { family, visitId, cameOn } = view;
+    const warning = cameOn && words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
     const checkIn = async () => {
       const now = new Date();
       await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
@@ -97,6 +112,7 @@ export function CheckIn() {
       <Frame corner={count}>
         <FamilyFound
           family={family}
+          warning={warning}
           onCheckIn={() => void checkIn()}
           onNotThisFamily={() => setView({ name: 'typing' })}
         />
