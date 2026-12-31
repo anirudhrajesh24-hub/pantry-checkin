@@ -7,6 +7,8 @@ export interface Report {
   familiesServed: number;
   /** Household sizes added up over every visit. */
   peopleServed: Household;
+  /** Each family counted once, with the household size from its latest visit. */
+  differentPeople: Household;
 }
 
 export interface ReportInput {
@@ -33,11 +35,21 @@ function addUp(households: Household[]): Household {
   return total;
 }
 
+function latestVisits(visits: Visit[]): Visit[] {
+  const latest = new Map<string, Visit>();
+  for (const visit of visits) {
+    const known = latest.get(visit.familyId);
+    if (!known || visit.at > known.at) latest.set(visit.familyId, visit);
+  }
+  return [...latest.values()];
+}
+
 export function buildReport(input: ReportInput): Report {
   const visits = countedVisits(input);
   return {
     visits: visits.length,
     familiesServed: new Set(visits.map((visit) => visit.familyId)).size,
     peopleServed: addUp(visits.map((visit) => visit.household)),
+    differentPeople: addUp(latestVisits(visits).map((visit) => visit.household)),
   };
 }

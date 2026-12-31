@@ -32,3 +32,12 @@ describe('families and people served', () => {
     expect(report.peopleServed).toEqual(people(4, 3, 1));
   });
 });
+
+test('different people uses the latest visit, whatever order visits arrive in', () => {
+  const visits = [
+    makeVisit('1001', '2027-01-12', { household: people(2, 2) }),
+    makeVisit('1001', '2027-01-05', { household: people(2, 1) }),
+    makeVisit('1001', '2027-01-19', { household: people(9), ...undone }),
+  ];
+  expect(buildReport({ ...january, visits }).differentPeople).toEqual(people(2, 2));
+});
