@@ -2,6 +2,8 @@ import { Button } from '../../parts/Button.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { countPeople, type Family } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
+import { HouseholdPicture } from '../../parts/pictures/HouseholdPicture.tsx';
+import { CardOnTable } from './CardOnTable.tsx';
 import './FamilyFound.css';
 import { useSettled } from './useSettled.ts';
 
@@ -19,16 +21,18 @@ export function FamilyFound({ family, warning, onCheckIn, onNotThisFamily }: Pro
   const settled = useSettled();
   return (
     <div className="found">
-      <p>{words.checkIn.familyNumber(family.id)}</p>
-      <h1 className="found-name">{family.name}</h1>
-      <p className="found-size">
-        <strong>{words.people(countPeople(family.household))}</strong>
-        <br />
-        {words.household(family.household)}
-      </p>
-      {family.notes && <p className="found-notes">{family.notes}</p>}
-      {warning && <Notice>{warning}</Notice>}
+      <CardOnTable top={<p>{words.checkIn.familyNumber(family.id)}</p>}>
+        <h1 className="found-name">{family.name}</h1>
+        <HouseholdPicture household={family.household} />
+        <p className="found-size">
+          <strong>{words.people(countPeople(family.household))}</strong>
+          <br />
+          {words.household(family.household)}
+        </p>
+        {family.notes && <p className="found-notes">{family.notes}</p>}
+      </CardOnTable>
       <div className="found-actions">
+        {warning && <Notice>{warning}</Notice>}
         {/* The main button is selected right away, so Enter or Space works. */}
         {warning ? (
           <>

@@ -1,15 +1,22 @@
 .found {
   flex: 1;
   display: grid;
-  align-content: center;
+  place-content: center;
   justify-items: center;
-  gap: 0.5rem;
-  padding: 1rem 1.5rem;
-  text-align: center;
+  gap: 1.6rem;
+  padding: 1rem 1.4rem;
+}
+
+.found > * {
+  width: min(100%, 26rem);
 }
 
 .found-name {
+  color: var(--ink);
+  font-family: inherit;
   font-size: var(--name);
+  font-weight: 700;
+  word-spacing: normal;
   overflow-wrap: anywhere;
 }
 
@@ -19,24 +26,37 @@
 
 .found-notes {
   padding: 0.4rem 1.2rem;
-  border: 2px solid var(--ink);
+  border: 3px dashed var(--ink);
+  border-radius: var(--round);
   font-size: var(--text-large);
   font-weight: 700;
 }
 
 .found-actions {
   display: grid;
-  justify-items: center;
   gap: 1.2rem;
-  margin-top: 0.7rem;
 }
 
-/* A warning takes up room, and both buttons still have to fit on a sideways tablet. */
-.found .notice + .found-actions .button-huge {
-  min-height: 5rem;
+.found-actions .button-huge {
+  min-height: 7.5rem;
+}
+
+/* Green always means Check in. Going back must not look like it. */
+.found-actions .notice + .button-main {
+  border-color: #000;
+  background: var(--ink);
 }
 
 .found .notice {
-  max-width: 34rem;
+  max-width: none;
   font-size: var(--text-large);
+}
+
+/* A sideways tablet has room for the card and the buttons next to each other. */
+@media (min-width: 850px) and (max-height: 900px) {
+  .found {
+    grid-template-columns: repeat(2, minmax(0, 23rem));
+    align-items: center;
+    column-gap: 2rem;
+  }
 }
