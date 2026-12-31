@@ -1,7 +1,7 @@
 import { isLocalDate } from './dates.ts';
 import { toFamilyId } from './familyId.ts';
 import type { ColumnKind, Columns } from './importColumns.ts';
-import type { Rows } from './importFile.ts';
+import { hasText, type Rows } from './importFile.ts';
 import { countPeople, type Family, type FamilyDetails, type LocalDate } from './types.ts';
 
 /** Reasons a row can't come in. The person fixes the file or leaves the row out. */
@@ -88,12 +88,14 @@ function checkRow(cell: (kind: ColumnKind) => string, line: number): CheckedRow 
 
 /** Checks every row without saving anything. `rows` starts with the column titles. */
 export function checkRows(rows: Rows, columns: Columns, here: Family[]): CheckedRow[] {
-  const checked = rows.slice(1).map((row, at) =>
-    checkRow((kind) => {
+  const checked = rows.flatMap((row, at) => {
+    if (at === 0 || !hasText(row)) return [];
+    const cell = (kind: ColumnKind) => {
       const column = columns[kind];
       return column === undefined ? '' : (row[column] ?? '');
-    }, at + 2),
-  );
+    };
+    return checkRow(cell, at + 1);
+  });
 
   const timesUsed = new Map<string, number>();
   for (const { id } of checked) if (id) timesUsed.set(id, (timesUsed.get(id) ?? 0) + 1);

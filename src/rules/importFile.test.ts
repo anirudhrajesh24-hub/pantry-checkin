@@ -4,8 +4,8 @@ import { type FileTrouble, readCsv, readList } from './importFile.ts';
 
 const bytes = (text: string) => new TextEncoder().encode(text).buffer;
 
-test('a CSV file keeps commas inside quotes and skips blank lines', () => {
-  const file = bytes('ID,Name\r\n0042,"Robledo, Ana"\r\n\r\n,\r\n1001,Test Family\r\n');
+test('a CSV file keeps commas inside quotes', () => {
+  const file = bytes('ID,Name\r\n0042,"Robledo, Ana"\r\n1001,Test Family');
   expect(readCsv(file)).toEqual([
     ['ID', 'Name'],
     ['0042', 'Robledo, Ana'],

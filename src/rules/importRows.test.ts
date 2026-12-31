@@ -51,3 +51,8 @@ test('dates as people write them', () => {
   expect(toJoinDate('2/30/2026')).toBeNull();
   expect(toJoinDate('')).toBeNull();
 });
+
+test('blank rows are skipped, and row numbers still match the file', () => {
+  const rows = check(['1001', 'One', '1'], ['', '', ''], ['1002', 'Two', '1']);
+  expect(rows.map(({ line }) => line)).toEqual([2, 4]);
+});

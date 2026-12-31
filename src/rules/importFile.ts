@@ -7,7 +7,7 @@ export type Rows = string[][];
 /** Our own files write 0042 as ="0042" so spreadsheets keep the zeros. */
 const tidyCell = (cell: string) => cell.replace(/^="(.*)"$/, '$1').trim();
 
-const hasText = (row: string[]) => row.some((cell) => cell !== '');
+export const hasText = (row: string[]) => row.some((cell) => cell !== '');
 
 /** Excel on Windows often saves CSV files in an older alphabet, which garbles é and ñ. */
 function decode(bytes: ArrayBuffer): string {
@@ -20,7 +20,7 @@ function decode(bytes: ArrayBuffer): string {
 
 export function readCsv(bytes: ArrayBuffer): Rows {
   const { data } = Papa.parse<string[]>(decode(bytes));
-  return data.map((row) => row.map(tidyCell)).filter(hasText);
+  return data.map((row) => row.map(tidyCell));
 }
 
 /** Why a file could not be read. The screen turns this into words. */
@@ -54,7 +54,7 @@ export async function readList(file: File): Promise<Rows> {
       // Loaded only now, because check-in never needs it.
       const { readSheet } = await import('read-excel-file/universal-single-thread');
       const sheet = await readSheet(bytes);
-      rows = sheet.map((row) => row.map(writeExcelCell)).filter(hasText);
+      rows = sheet.map((row) => row.map(writeExcelCell));
     } catch {
       throw new FileTrouble('unreadable');
     }
@@ -62,6 +62,7 @@ export async function readList(file: File): Promise<Rows> {
   else if (name.endsWith('.csv') || name.endsWith('.txt')) rows = readCsv(bytes);
   else throw new FileTrouble('unreadable');
   // The first row is the column titles, so a list needs at least two.
-  if (rows.length < 2) throw new FileTrouble('empty');
-  return rows;
+  if (rows.filter(hasText).length < 2) throw new FileTrouble('empty');
+  // Blank rows further down stay, so row numbers match what the person sees.
+  return rows.slice(rows.findIndex(hasText));
 }
