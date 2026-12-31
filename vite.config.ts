@@ -1,6 +1,32 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * Lets the browser itself refuse any connection to another address. That way "your data
+ * never leaves this device" does not depend on us writing every line of code right.
+ */
+const POLICY = [
+  "default-src 'self'",
+  "connect-src 'self'",
+  "img-src 'self' data: blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+const securityPolicy: Plugin = {
+  name: 'security-policy',
+  // Only for the published site. The dev server needs inline scripts to reload pages.
+  apply: 'build',
+  transformIndexHtml: () => [
+    {
+      tag: 'meta',
+      attrs: { 'http-equiv': 'Content-Security-Policy', content: POLICY },
+      injectTo: 'head-prepend',
+    },
+  ],
+};
 
 export default defineConfig({
   // GitHub Pages serves the site from /pantry-checkin/, so the deploy workflow
@@ -8,6 +34,7 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
+    securityPolicy,
     VitePWA({
       // A new version waits until someone asks for it. It must never reload the page
       // in the middle of a check-in.
