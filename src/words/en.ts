@@ -419,7 +419,8 @@ export const en = {
     keepSafe:
       'Look for it in your downloads. Keep it somewhere other than this device, such as a USB stick.',
     usePassword: 'Lock the copy with a password',
-    noPassword: 'Without a password, anyone who has the file can read the names in it.',
+    noPassword:
+      'Without a password, anyone who has the file can read everything in it, including phone numbers.',
     password: 'Password for this copy',
     passwordHint: 'Write it down. If it is lost, nobody can open this copy, not even us.',
     passwordShort: 'Use at least 8 letters or numbers.',
