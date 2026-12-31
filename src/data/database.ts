@@ -5,13 +5,24 @@ import type { Family, Visit } from '../rules/types.ts';
  * The names are long on purpose. Every site at the same web address shares one
  * storage area, so a short name could clash with somebody else's project.
  */
-const NAMES = { real: 'pantry-checkin-pantry' } as const;
+const NAMES = {
+  real: 'pantry-checkin-pantry',
+  // A whole separate database, so practice families can never mix with real ones.
+  practice: 'pantry-checkin-practice',
+} as const;
 
 export type WhichPantry = keyof typeof NAMES;
+
+/** One thing to remember, such as the settings. */
+interface Saved {
+  key: string;
+  value: unknown;
+}
 
 export class PantryDatabase extends Dexie {
   families!: EntityTable<Family, 'id'>;
   visits!: EntityTable<Visit, 'id'>;
+  saved!: EntityTable<Saved, 'key'>;
 
   constructor(which: WhichPantry) {
     super(NAMES[which]);
@@ -19,6 +30,7 @@ export class PantryDatabase extends Dexie {
     this.version(1).stores({
       families: 'id, importId',
       visits: 'id, date, [familyId+date]',
+      saved: 'key',
     });
   }
 }
