@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { lastFourOfPhone, searchFamilies } from './search.ts';
+import { findTwins, lastFourOfPhone, searchFamilies } from './search.ts';
 import { makeFamily } from './testData.ts';
 
 const families = [
@@ -65,5 +65,27 @@ describe('finding a family by phone', () => {
 
   test('shares only the last 4 digits', () => {
     expect(withPhones.map(lastFourOfPhone)).toEqual(['0123', '0177', '']);
+  });
+});
+
+describe('spotting a family that is already here', () => {
+  const here = [
+    makeFamily('1001', { name: 'Rosa Núñez', phone: '610-555-0123' }),
+    makeFamily('1002', { name: 'Dana Wells' }),
+  ];
+  const twins = (name: string, phone = '') =>
+    findTwins(here, name, phone).map((family) => family.id);
+
+  test('by the same name, however it is typed', () => {
+    expect(twins('nunez, rosa')).toEqual(['1001']);
+    expect(twins('Rosa')).toEqual([]);
+  });
+
+  test('by the same phone, under another name', () => {
+    expect(twins('Luis Vega', '(610) 555-0123')).toEqual(['1001']);
+  });
+
+  test('two families with no phone are not a match', () => {
+    expect(twins('Luis Vega')).toEqual([]);
   });
 });

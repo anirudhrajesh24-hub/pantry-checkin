@@ -109,6 +109,10 @@ export const en = {
     save: 'Save this family',
     nameMissing: "Type the family's name.",
     peopleMissing: 'Add at least one person.',
+    maybeSame: 'This may be a family you already have:',
+    sameFamily: (id: string, name: string) => `${id}, ${name}`,
+    goBack: 'Go back',
+    saveAnyway: 'Save as a new family',
   },
 
   stepper: {

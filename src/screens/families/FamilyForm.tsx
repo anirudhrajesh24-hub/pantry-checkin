@@ -1,4 +1,4 @@
-import { type SubmitEvent, useState } from 'react';
+import { type SubmitEvent, useCallback, useState } from 'react';
 import { Stepper } from '../../parts/Stepper.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { ageRange } from '../../rules/ages.ts';
@@ -7,6 +7,9 @@ import { Choice } from '../../parts/Choice.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { countPeople, type FamilyDetails } from '../../rules/types.ts';
+import { usePantry } from '../../pantryContext.ts';
+import { useLive } from '../../data/useLive.ts';
+import { findTwins } from '../../rules/search.ts';
 import './FamilyForm.css';
 
 const EMPTY: FamilyDetails = {
@@ -41,6 +44,13 @@ export function FamilyForm({ onSave }: Props) {
   const change = (changes: Partial<FamilyDetails>) =>
     setDetails((now) => ({ ...now, ...changes }));
 
+  const pantry = usePantry();
+  const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
+  const families = useLive(askFamilies) ?? [];
+  const tidy = { ...details, name: details.name.trim() };
+  const twins = findTwins(families, tidy.name, tidy.phone);
+  const [showTwins, setShowTwins] = useState(false);
+
   // Nothing is pointed out until someone tries to save.
   const [tried, setTried] = useState(false);
   const nameMissing = tried && !details.name.trim();
@@ -50,8 +60,30 @@ export function FamilyForm({ onSave }: Props) {
     event.preventDefault();
     setTried(true);
     if (!details.name.trim() || countPeople(details.household) === 0) return;
-    onSave({ ...details, name: details.name.trim() });
+    if (twins.length > 0) setShowTwins(true);
+    else onSave(tidy);
   };
+
+  if (showTwins) {
+    return (
+      <>
+        <Notice>
+          <p>{words.maybeSame}</p>
+          <ul>
+            {twins.map((family) => (
+              <li key={family.id}>{words.sameFamily(family.id, family.name)}</li>
+            ))}
+          </ul>
+        </Notice>
+        <div className="actions">
+          <Button look="main" icon="back" autoFocus onClick={() => setShowTwins(false)}>
+            {words.goBack}
+          </Button>
+          <Button onClick={() => onSave(tidy)}>{words.saveAnyway}</Button>
+        </div>
+      </>
+    );
+  }
 
   return (
     <form className="family-form" onSubmit={save} noValidate>

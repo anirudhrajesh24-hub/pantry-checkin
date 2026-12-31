@@ -69,3 +69,18 @@ export function searchFamilies(families: Family[], text: string): Family[] {
     .filter((family) => matchesName(family, typed))
     .toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
+
+/** Shorter than this is probably not a whole phone number. */
+const FEWEST_DIGITS_TO_MATCH = 7;
+
+/** Families that might already be this one, because the name or the phone is the same. */
+export function findTwins(families: Family[], name: string, phone: string): Family[] {
+  const nameKey = plainWords(name).toSorted().join(' ');
+  const phoneKey = plainPhone(phone);
+  return families.filter(
+    (family) =>
+      plainWords(family.name).toSorted().join(' ') === nameKey ||
+      (phoneKey.length >= FEWEST_DIGITS_TO_MATCH &&
+        plainPhone(family.phone) === phoneKey),
+  );
+}
