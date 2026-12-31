@@ -23,3 +23,8 @@
   grid-column: 1 / 3;
   font-size: 7pt;
 }
+
+/* The usual blue outline would be hard to see on black. */
+.frame-band :focus-visible {
+  outline-color: var(--paper);
+}
