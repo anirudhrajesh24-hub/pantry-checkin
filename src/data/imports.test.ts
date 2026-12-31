@@ -36,3 +36,11 @@ test('if one family can not be saved, none are', async () => {
   expect(await pantry.listFamilies()).toHaveLength(2);
   expect((await pantry.getLastImport())?.fileName).toBe('list.csv');
 });
+
+test('undoing a list keeps families that have already come', async () => {
+  const { id } = await pantry.saveImport(rows, 'list.csv', now);
+  await pantry.checkIn({ visitId: 'v1', familyId: '1001', now, anyway: false });
+  expect(await pantry.undoImport(id)).toEqual({ removed: 2, kept: 1 });
+  expect((await pantry.listFamilies()).map((family) => family.id)).toEqual(['1001']);
+  expect(await pantry.getLastImport()).toBeUndefined();
+});

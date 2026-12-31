@@ -14,6 +14,12 @@ export interface LastImport {
   families: number;
 }
 
+export interface UndoneImport {
+  removed: number;
+  /** Families that have already come. Removing them would change past reports. */
+  kept: number;
+}
+
 export function importActions(db: PantryDatabase) {
   const getLastImport = async () =>
     (await db.saved.get(KEY))?.value as LastImport | undefined;
@@ -44,5 +50,22 @@ export function importActions(db: PantryDatabase) {
         await db.saved.put({ key: KEY, value: last });
         return last;
       }),
+
+    undoImport: (importId: string) =>
+      db.transaction(
+        'rw',
+        db.families,
+        db.visits,
+        db.saved,
+        async (): Promise<UndoneImport> => {
+          const families = await db.families.where({ importId }).primaryKeys();
+          const came = new Set<string>();
+          await db.visits.each(({ familyId }) => void came.add(familyId));
+          const unused = families.filter((id) => !came.has(id));
+          await db.families.bulkDelete(unused);
+          await db.saved.delete(KEY);
+          return { removed: unused.length, kept: families.length - unused.length };
+        },
+      ),
   };
 }
