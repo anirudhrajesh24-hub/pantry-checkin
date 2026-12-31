@@ -75,3 +75,8 @@ and [docs/DEPLOY.md](docs/DEPLOY.md) explains how to publish it.
 
 We wrote down why we chose what we chose in [DECISIONS.md](DECISIONS.md), and what changed
 in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Free to use, copy and change under the [MIT license](LICENSE). The Atkinson Hyperlegible
+font has [its own license](src/fonts/OFL.txt).
