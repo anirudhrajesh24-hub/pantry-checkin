@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--button);
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  /* Stops a tablet from zooming in when someone taps twice. */
+  touch-action: manipulation;
+}
+
+.button:active {
+  background: var(--shade);
+}
+
+.button-main {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.button-main:active {
+  background: var(--green-pressed);
+}
+
+.button-remove {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.button-huge {
+  min-height: 6.5rem;
+  padding: 0.8rem 2.5rem;
+  font-size: 2rem;
+}
+
+.icon {
+  flex: none;
+}
