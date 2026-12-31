@@ -105,6 +105,8 @@ Why the project is the way it is. Newest at the bottom.
 
 ## The second look
 
+Some of this changed again. See the third look below.
+
 The first version was black lines on white. It was clear, but plain, so we changed it before
 showing it to volunteers.
 
@@ -116,8 +118,6 @@ showing it to volunteers.
   warning, used to be the same green in the same place, which was easy to mistake.
 - **A Home page.** Help and Coordinator moved there, so check-in has one button at the top.
   The site still opens on check-in, and a check-in is still 5 taps.
-- **Sansita for headings.** It was drawn for food packaging. Families' names, numbers and
-  everything else stay in Atkinson Hyperlegible, which is easier to read.
 - **The food is drawn in code,** not photos, so it stays sharp and adds little to download.
 - The sizes and the 7 to 1 contrast did not change, and the same checks still test them.
   Printouts stay black on white, apart from the green chart bars.
@@ -149,3 +149,25 @@ showing it to volunteers.
   by itself, but Safari can't. We load only the part for our kind of barcode, and only when
   the camera is opened.
 - **Saved copies hold all of this too.** Copies from before the extra tools still open.
+
+## The third look
+
+The second look was cheerful but busy: two dark bars at the top, an outline and a thick edge
+on every button, and a second typeface. We read design guidance before changing it.
+
+| What we read                                                                                                                                                                                                         | What we did                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Apple: [use color sparingly](https://developer.apple.com/design/human-interface-guidelines/color), and save it for the main action                                                                                   | Green is for the main action and for "done". The bars at the top are pale                               |
+| Apple: [use as few typefaces as possible](https://developer.apple.com/design/human-interface-guidelines/typography)                                                                                                  | One typeface, Atkinson Hyperlegible Next. Sansita is gone                                               |
+| Apple: [group things with space and shapes](https://developer.apple.com/design/human-interface-guidelines/layout)                                                                                                    | White cards on a quiet background, and faint lines in lists                                             |
+| Nielsen Norman Group: [about 3 sizes, with the biggest for what matters most](https://www.nngroup.com/articles/principles-visual-design/)                                                                            | The number pad, a family's name and the totals of a report are the big things                           |
+| Google: [people judge a page in under 50 milliseconds, and prefer simple and familiar ones](https://research.google/blog/users-love-simple-and-familiar-designs-why-websites-need-to-make-a-great-first-impression/) | A number pad like a phone's, and a check mark like the one after paying with a card                     |
+| Nielsen Norman Group: [older adults need larger controls that forgive shaky hands](https://www.nngroup.com/articles/usability-for-senior-citizens/)                                                                  | Buttons stay at least 64 px tall and keys 88 px. Buttons kept an edge, so nobody takes them for a label |
+
+We read Apple's three pages directly. The other three we know from search summaries.
+
+- **The number pad never moves.** A message used to push it down on an upright tablet.
+- **Print is at the top of a report.** It was below everything else.
+- **The first page plays one check-in on a drawn tablet,** once, in under 5 seconds. Someone
+  who turned motion off sees a still picture.
+- **We have not measured whether this look is easier.** The volunteer test will show that.

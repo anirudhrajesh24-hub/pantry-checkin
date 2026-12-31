@@ -2,7 +2,12 @@
 
 ## Not released yet
 
-- A new look: color, drawings of food, and the family's card on the check-in screen
+- A new look: one typeface, quiet colors, drawings of food, and the family's card on the
+  check-in screen
+- A first page that shows a whole check-in, and what else the site does
+- Report totals as large numbers, a bar for each age group, and Print at the top
+- The number pad stays still when a message appears
+- Settings says when the last copy was saved
 - A small figure for each person in a family
 - A Home page, one tap from check-in
 - Spanish, as a draft, with a button on the check-in screen
