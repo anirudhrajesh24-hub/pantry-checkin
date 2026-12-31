@@ -22,14 +22,18 @@ export function WhatIsInside({ copy, onStop }: Props) {
   const savedOn = formatDay(words, toLocalDate(copy.savedAt));
   const pantry = usePantry();
   const askHere = useCallback(() => pantry.listFamilies(), [pantry]);
-  const here = useLive(askHere) ?? [];
+  const here = useLive(askHere);
   const [result, setResult] = useState<'working' | 'done' | 'failed' | null>(null);
 
   const replace = async () => {
+    if (!here) return;
     setResult('working');
     try {
-      const now = new Date();
-      saveFile(copyFileName(pantry.which, now, 'before'), await pantry.makeCopy(now));
+      if (here.length > 0) {
+        const now = new Date();
+        const before = copyFileName(pantry.which, now, 'before');
+        saveFile(before, await pantry.makeCopy(now));
+      }
       await pantry.bringBack(copy.contents);
       setResult('done');
     } catch {
@@ -37,6 +41,7 @@ export function WhatIsInside({ copy, onStop }: Props) {
     }
   };
 
+  if (!here) return null;
   if (result === 'done') {
     return (
       <GoodNews>
@@ -54,7 +59,11 @@ export function WhatIsInside({ copy, onStop }: Props) {
         <li>{words.families(families.length)}</li>
         <li>{words.copies.visits(visits.length)}</li>
       </ul>
-      <Notice>{words.copies.replaceExplained(words.families(here.length))}</Notice>
+      {here.length > 0 ? (
+        <Notice>{words.copies.replaceExplained(words.families(here.length))}</Notice>
+      ) : (
+        <p>{words.copies.nothingHere}</p>
+      )}
       {result === 'failed' && <Notice>{words.copies.replaceFailed}</Notice>}
       <div className="actions">
         <Button look="main" icon="back" onClick={onStop}>
