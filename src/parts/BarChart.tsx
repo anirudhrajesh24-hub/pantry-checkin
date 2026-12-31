@@ -11,6 +11,12 @@ export interface LabeledBar {
 const HEIGHT = 260;
 const LABEL_ROOM = 34;
 
+/** Round at the top, flat where it stands. */
+function roundedBar(x: number, floor: number, width: number, height: number, r: number) {
+  const top = Math.min(r, height);
+  return `M${x} ${floor}v${top - height}q0 ${-top} ${top} ${-top}h${width - 2 * top}q${top} 0 ${top} ${top}v${height - top}z`;
+}
+
 interface Props {
   bars: LabeledBar[];
   /** What a screen reader says in place of the picture. */
@@ -34,7 +40,8 @@ export function BarChart({ bars, spoken, narrowestLabel = 38 }: Props) {
 
   const most = Math.max(...bars.map((bar) => bar.value), 1);
   const slot = width / bars.length;
-  const barWidth = Math.min(slot - 2, 56);
+  const barWidth = Math.min(slot * 0.66, 56);
+  const round = Math.min(barWidth / 3, 8);
   const floor = HEIGHT - LABEL_ROOM;
   const labeled = pickLabels(
     bars.map((bar) => bar.value),
@@ -52,11 +59,8 @@ export function BarChart({ bars, spoken, narrowestLabel = 38 }: Props) {
             // Bars never move or change places, so where they stand is who they are.
             <g key={index}>
               {value > 0 && (
-                <rect
-                  x={middle - barWidth / 2}
-                  y={floor - height}
-                  width={barWidth}
-                  height={height}
+                <path
+                  d={roundedBar(middle - barWidth / 2, floor, barWidth, height, round)}
                 />
               )}
               {labeled[index] && (

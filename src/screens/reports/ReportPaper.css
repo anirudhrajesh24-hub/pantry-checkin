@@ -68,7 +68,7 @@
 
 @media print {
   /* Browsers skip fills to save ink. Without this the bars would be missing. */
-  .chart rect {
+  .chart path {
     print-color-adjust: exact;
   }
 }
