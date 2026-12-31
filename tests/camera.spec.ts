@@ -14,7 +14,7 @@ async function pretendCamera(page: Page, id: string) {
       canvas.width = 1280;
       canvas.height = 720;
       const pen = canvas.getContext('2d')!;
-      const shared = window as unknown as { holdUpCard: boolean; cameraIsOn: boolean };
+      const shared = window as unknown as { holdUpCard: boolean; camera: MediaStream };
       const draw = () => {
         pen.fillStyle = '#ddd';
         pen.fillRect(0, 0, 1280, 720);
@@ -22,25 +22,19 @@ async function pretendCamera(page: Page, id: string) {
         requestAnimationFrame(draw);
       };
       draw();
-      const getUserMedia = async () => {
-        const stream = canvas.captureStream(20);
-        const [track] = stream.getTracks();
-        const stop = track!.stop.bind(track);
-        track!.stop = () => {
-          shared.cameraIsOn = false;
-          stop();
-        };
-        shared.cameraIsOn = true;
-        return stream;
-      };
+      const getUserMedia = async () => (shared.camera = canvas.captureStream(20));
       Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
     },
     `data:image/svg+xml,${encodeURIComponent(svg)}`,
   );
 }
 
+/** Asks the camera itself, because a light left on would worry people. */
 const cameraIsOn = (page: Page) =>
-  page.evaluate(() => (window as unknown as { cameraIsOn: boolean }).cameraIsOn);
+  page.evaluate(() => {
+    const { camera } = window as unknown as { camera: MediaStream | undefined };
+    return camera?.getTracks().some((track) => track.readyState === 'live') ?? false;
+  });
 
 test('hold a card up to the camera and check the family in', async ({ page }) => {
   await pretendCamera(page, '1001');
