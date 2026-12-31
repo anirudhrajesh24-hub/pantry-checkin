@@ -1,4 +1,4 @@
-import { type SubmitEvent, useCallback, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Stepper } from '../../parts/Stepper.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { ageRange } from '../../rules/ages.ts';
@@ -8,7 +8,6 @@ import { Button } from '../../parts/Button.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { countPeople, type Family, type FamilyDetails } from '../../rules/types.ts';
 import { usePantry } from '../../pantryContext.ts';
-import { useLive } from '../../data/useLive.ts';
 import { findTwins } from '../../rules/search.ts';
 import './FamilyForm.css';
 
@@ -53,12 +52,8 @@ export function FamilyForm({ family, onSave }: Props) {
     setDetails((now) => ({ ...now, ...changes }));
 
   const pantry = usePantry();
-  const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
-  const families = useLive(askFamilies) ?? [];
-  const others = families.filter((other) => other.id !== family?.id);
   const tidy = tidied(details);
-  const twins = findTwins(others, tidy.name, tidy.phone);
-  const [showTwins, setShowTwins] = useState(false);
+  const [twins, setTwins] = useState<Family[]>([]);
 
   const nameBox = useRef<HTMLInputElement>(null);
 
@@ -67,16 +62,18 @@ export function FamilyForm({ family, onSave }: Props) {
   const nameMissing = tried && !details.name.trim();
   const peopleMissing = tried && countPeople(details.household) === 0;
 
-  const save = (event: SubmitEvent) => {
-    event.preventDefault();
+  const save = async () => {
     setTried(true);
     if (!tidy.name) nameBox.current?.focus();
     if (!tidy.name || countPeople(details.household) === 0) return;
-    if (twins.length > 0) setShowTwins(true);
+
+    const others = (await pantry.listFamilies()).filter(({ id }) => id !== family?.id);
+    const found = findTwins(others, tidy.name, tidy.phone);
+    if (found.length > 0) setTwins(found);
     else onSave(tidy);
   };
 
-  if (showTwins) {
+  if (twins.length > 0) {
     return (
       <>
         <Notice>
@@ -88,7 +85,7 @@ export function FamilyForm({ family, onSave }: Props) {
           </ul>
         </Notice>
         <div className="actions">
-          <Button look="main" icon="back" autoFocus onClick={() => setShowTwins(false)}>
+          <Button look="main" icon="back" autoFocus onClick={() => setTwins([])}>
             {words.goBack}
           </Button>
           <Button onClick={() => onSave(tidy)}>
@@ -100,7 +97,14 @@ export function FamilyForm({ family, onSave }: Props) {
   }
 
   return (
-    <form className="family-form" onSubmit={save} noValidate>
+    <form
+      className="family-form"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        void save();
+      }}
+    >
       <TextBox
         label={words.name}
         autoFocus
