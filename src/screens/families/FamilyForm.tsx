@@ -6,7 +6,7 @@ import { useWords } from '../../words/index.ts';
 import { Choice } from '../../parts/Choice.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { Notice } from '../../parts/Notice.tsx';
-import { countPeople, type FamilyDetails } from '../../rules/types.ts';
+import { countPeople, type Family, type FamilyDetails } from '../../rules/types.ts';
 import { usePantry } from '../../pantryContext.ts';
 import { useLive } from '../../data/useLive.ts';
 import { findTwins } from '../../rules/search.ts';
@@ -35,20 +35,29 @@ const LANGUAGES = [
 const AGE_GROUPS = ['adults', 'children', 'seniors'] as const;
 
 interface Props {
+  /** The family being changed. Leave it out to add a new one. */
+  family?: Family;
   onSave: (details: FamilyDetails) => void;
 }
 
-export function FamilyForm({ onSave }: Props) {
+/** Only what the form can change, so saving never touches anything else. */
+function tidied(details: FamilyDetails): FamilyDetails {
+  const { name, household, phone, address, language, notes } = details;
+  return { name: name.trim(), household, phone, address, language, notes };
+}
+
+export function FamilyForm({ family, onSave }: Props) {
   const words = useWords().familyForm;
-  const [details, setDetails] = useState(EMPTY);
+  const [details, setDetails] = useState<FamilyDetails>(family ?? EMPTY);
   const change = (changes: Partial<FamilyDetails>) =>
     setDetails((now) => ({ ...now, ...changes }));
 
   const pantry = usePantry();
   const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
   const families = useLive(askFamilies) ?? [];
-  const tidy = { ...details, name: details.name.trim() };
-  const twins = findTwins(families, tidy.name, tidy.phone);
+  const others = families.filter((other) => other.id !== family?.id);
+  const tidy = tidied(details);
+  const twins = findTwins(others, tidy.name, tidy.phone);
   const [showTwins, setShowTwins] = useState(false);
 
   const nameBox = useRef<HTMLInputElement>(null);
@@ -73,8 +82,8 @@ export function FamilyForm({ onSave }: Props) {
         <Notice>
           <p>{words.maybeSame}</p>
           <ul>
-            {twins.map((family) => (
-              <li key={family.id}>{words.sameFamily(family.id, family.name)}</li>
+            {twins.map(({ id, name }) => (
+              <li key={id}>{words.sameFamily(id, name)}</li>
             ))}
           </ul>
         </Notice>
@@ -82,7 +91,9 @@ export function FamilyForm({ onSave }: Props) {
           <Button look="main" icon="back" autoFocus onClick={() => setShowTwins(false)}>
             {words.goBack}
           </Button>
-          <Button onClick={() => onSave(tidy)}>{words.saveAnyway}</Button>
+          <Button onClick={() => onSave(tidy)}>
+            {family ? words.saveChanges : words.saveAnyway}
+          </Button>
         </div>
       </>
     );
@@ -146,7 +157,7 @@ export function FamilyForm({ onSave }: Props) {
       />
       <div className="actions">
         <Button type="submit" look="main">
-          {words.save}
+          {family ? words.saveChanges : words.save}
         </Button>
       </div>
     </form>

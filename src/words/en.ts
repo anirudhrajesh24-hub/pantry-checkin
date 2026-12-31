@@ -115,6 +115,7 @@ export const en = {
     sameFamily: (id: string, name: string) => `${id}, ${name}`,
     goBack: 'Go back',
     saveAnyway: 'Save as a new family',
+    saveChanges: 'Save changes',
   },
 
   stepper: {
@@ -127,6 +128,11 @@ export const en = {
     theirNumber: 'Their number is',
     addAnother: 'Add another family',
     checkIn: 'Check them in now',
+  },
+
+  familyPage: {
+    number: (id: string) => `Number ${id}`,
+    changesSaved: 'Changes saved',
   },
 };
 

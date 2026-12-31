@@ -25,6 +25,15 @@ test('a visit remembers the household size on that day', async () => {
   expect(await pantry.listVisits('2027-01-05', '2027-01-05')).toEqual([visit]);
 });
 
+test('changing a family later does not change its past visits', async () => {
+  await pantry.checkIn(checkIn);
+  const family = await pantry.getFamily('1001');
+  await pantry.changeFamily('1001', { ...family!, household: people(2, 2) });
+  expect((await pantry.getFamily('1001'))?.household).toEqual(people(2, 2));
+  const [visit] = await pantry.listVisits('2027-01-05', '2027-01-05');
+  expect(visit?.household).toEqual(people(2, 1));
+});
+
 test('a visit at 11:30 p.m. is saved on that day', async () => {
   const late = { ...checkIn, now: new Date(2027, 0, 5, 23, 30) };
   expect((await pantry.checkIn(late)).date).toBe('2027-01-05');

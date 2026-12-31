@@ -10,6 +10,11 @@ export function familyActions(db: PantryDatabase) {
 
     listFamilies: () => db.families.toArray(),
 
+    /** Past visits keep the household size they were saved with. */
+    changeFamily: async (id: string, details: FamilyDetails) => {
+      await db.families.update(id, details);
+    },
+
     /** One transaction, so two quick saves can never share a number. */
     addFamily: (details: FamilyDetails, joinedOn: LocalDate) =>
       db.transaction('rw', db.families, async () => {
