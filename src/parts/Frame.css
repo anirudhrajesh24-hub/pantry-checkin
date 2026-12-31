@@ -22,11 +22,9 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  font-family: var(--heading);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
-  word-spacing: 0.12em;
 }
 
 .frame-name svg {

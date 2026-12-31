@@ -20,7 +20,6 @@
   --title: 1.7rem;
   --name: 2.4rem;
 
-  --heading: Sansita, 'Atkinson Hyperlegible', system-ui, sans-serif;
   --round: 0.7rem;
   --button: 3.2rem;
   --key: 4.4rem;
@@ -39,7 +38,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   font-size: var(--text);
   line-height: 1.4;
 }
@@ -52,11 +51,11 @@ p {
 
 h1,
 h2 {
-  font-family: var(--heading);
   font-size: var(--title);
-  font-weight: 800;
+  font-weight: 700;
+  /* Large letters look too far apart without this. */
+  letter-spacing: -0.02em;
   line-height: 1.15;
-  word-spacing: 0.12em;
 }
 
 h1 {
@@ -171,7 +170,6 @@ hr {
   border-radius: 50%;
   background: var(--green);
   color: var(--paper);
-  font-family: var(--heading);
-  font-weight: 800;
+  font-weight: 700;
   content: counter(step);
 }

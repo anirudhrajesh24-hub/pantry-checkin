@@ -17,11 +17,9 @@
   border-radius: 1.1rem;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--heading);
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
-  word-spacing: 0.12em;
 }
 
 /* One kind of food for each topic, so it is easy to find the same one again. */
