@@ -3,13 +3,27 @@ import type { Family, Visit } from '../rules/types.ts';
 import { inventFamilies } from './practiceFamilies.ts';
 import { inventVisits } from './practiceVisits.ts';
 import { seededRandom } from './random.ts';
+import { DEFAULT_SETTINGS, type Settings } from '../rules/settings.ts';
 
 const SEED = 2027;
 
-export function inventPractice(now: Date): { families: Family[]; visits: Visit[] } {
+interface Practice {
+  families: Family[];
+  visits: Visit[];
+  settings: Settings;
+}
+
+/** An invented name, so the practice pantry feels like a real one. */
+const NAME = 'Ferncliff Food Pantry';
+
+export function inventPractice(now: Date): Practice {
   const random = seededRandom(SEED);
   const families = inventFamilies(random, toLocalDate(now));
-  return { families, visits: inventVisits(random, families, now) };
+  return {
+    families,
+    visits: inventVisits(random, families, now),
+    settings: { ...DEFAULT_SETTINGS, pantryName: NAME },
+  };
 }
 
 /**

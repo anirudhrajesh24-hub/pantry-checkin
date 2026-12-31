@@ -12,8 +12,6 @@ export const en = {
   locale: 'en-US',
 
   siteName: 'Pantry Check-In',
-  /** An invented name, so the practice pantry feels like a real one. */
-  practiceName: 'Ferncliff Food Pantry',
 
   oneMoment: 'One moment',
 

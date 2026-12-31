@@ -2,6 +2,7 @@ import { inventPractice, practiceIsStale } from '../demo/practice.ts';
 import { PantryDatabase, type WhichPantry } from './database.ts';
 import { familyActions } from './families.ts';
 import { visitActions } from './visits.ts';
+import { settingsActions } from './settings.ts';
 
 /**
  * Everything the screens can do with saved data. Screens only ever use this, so a
@@ -13,6 +14,7 @@ export function openPantry(which: WhichPantry) {
     which,
     ...familyActions(db),
     ...visitActions(db),
+    ...settingsActions(db),
     /** Deletes this pantry from the device. */
     erase: () => db.delete({ disableAutoOpen: false }),
   };
@@ -23,12 +25,13 @@ export type Pantry = ReturnType<typeof openPantry>;
 /** Clears the practice pantry and fills it again. It can't touch the real one. */
 export async function startPracticeOver(now: Date): Promise<void> {
   const db = new PantryDatabase('practice');
-  const { families, visits } = inventPractice(now);
+  const { families, visits, settings } = inventPractice(now);
   await db.transaction('rw', db.families, db.visits, db.saved, async () => {
     await Promise.all([db.families.clear(), db.visits.clear(), db.saved.clear()]);
     await db.families.bulkAdd(families);
     await db.visits.bulkAdd(visits);
     await db.saved.put({ key: 'filledAt', value: now.toISOString() });
+    await settingsActions(db).saveSettings(settings);
   });
   db.close();
 }
