@@ -46,3 +46,24 @@ export async function openCoordinator(page: Page) {
   await button(page, 'Open').click();
   await expect(page.getByRole('link', { name: 'Reports' })).toBeVisible();
 }
+
+/** Sets up an empty pantry of its own and leaves the check-in screen open. */
+export async function setUpPantry(page: Page, pin = '4821'): Promise<string> {
+  await page.goto('/');
+  await button(page, 'Set up my pantry').click();
+  await page.getByLabel('Pantry name').fill('Test Pantry');
+  await button(page, 'Next').click();
+  await button(page, 'Next').click();
+  await typePin(page, 'Choose a coordinator PIN', pin, 'Next');
+  await typePin(page, 'Type the same PIN again', pin, 'Save this PIN');
+  const code = await page.locator('.recovery-code').innerText();
+  await button(page, 'I have a copy').click();
+  await expect(prompt(page)).toBeVisible();
+  return code;
+}
+
+export async function typePin(page: Page, title: string, pin: string, action: string) {
+  await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  await page.keyboard.type(pin);
+  await button(page, action).click();
+}
