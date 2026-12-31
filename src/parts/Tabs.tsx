@@ -3,7 +3,7 @@ import { useWords } from '../words/index.ts';
 import { Button } from './Button.tsx';
 import './Tabs.css';
 
-const SCREENS = ['families'] as const;
+const SCREENS = ['families', 'reports'] as const;
 
 /** Screens that belong under another tab. */
 const HOME_TAB: Record<string, string> = { cards: 'families' };

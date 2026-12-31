@@ -10,6 +10,7 @@ import { AddFamily } from './screens/families/AddFamily.tsx';
 import { FamilyPage } from './screens/families/FamilyPage.tsx';
 import { isFamilyId } from './rules/familyId.ts';
 import { AllCards } from './screens/families/AllCards.tsx';
+import { Reports } from './screens/reports/Reports.tsx';
 
 export function App() {
   const words = useWords();
@@ -36,6 +37,7 @@ export function App() {
         <FamilyPage key={detail} id={detail} />
       )}
       {screen === 'families' && !detail && <Families />}
+      {screen === 'reports' && <Reports />}
       {screen === 'cards' && <AllCards />}
       {['', 'checkin'].includes(screen) && <CheckIn startWith={detail} />}
     </PantryContext>

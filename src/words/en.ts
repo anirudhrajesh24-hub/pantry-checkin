@@ -36,6 +36,7 @@ export const en = {
     label: 'Coordinator screens',
     families: 'Families',
     checkIn: 'Back to check-in',
+    reports: 'Reports',
   },
 
   numberPad: {
@@ -153,6 +154,16 @@ export const en = {
     paper:
       'Use business card paper, 2 cards across and 5 down, or cut plain paper along the lines. In the print window, keep the size at 100%.',
     printAll: (cards: number) => `Print ${count(cards, 'card', 'cards')}`,
+  },
+
+  reports: {
+    title: 'Reports',
+    dates: 'Dates',
+    today: 'Today',
+    week: 'This week',
+    month: 'This month',
+    lastMonth: 'Last month',
+    range: (from: string, to: string) => `${from} to ${to}`,
   },
 };
 

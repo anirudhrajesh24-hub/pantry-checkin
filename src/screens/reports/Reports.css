@@ -1,0 +1,19 @@
+.range {
+  min-height: var(--button);
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Filled in and underlined, so the choice does not depend on color. */
+.range[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
