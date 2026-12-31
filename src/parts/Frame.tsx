@@ -4,6 +4,7 @@ import { PantryContext, useSettings } from '../pantryContext.ts';
 import { PracticeBand } from './PracticeBand.tsx';
 import { go } from '../route.ts';
 import { Button } from './Button.tsx';
+import { Food } from './pictures/Food.tsx';
 import './Frame.css';
 
 interface Props {
@@ -29,7 +30,10 @@ export function Frame({ corner, notice, spoken, children }: Props) {
         </section>
       )}
       <header className="frame-top">
-        <p className="frame-name">{pantryName || words.siteName}</p>
+        <p className="frame-name">
+          <Food name="apple" />
+          <span>{pantryName || words.siteName}</span>
+        </p>
         {corner}
       </header>
       {notice}

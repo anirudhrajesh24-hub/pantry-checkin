@@ -10,16 +10,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.3rem 1.5rem;
+  min-height: 4.6rem;
   padding: 0.6rem 1.4rem;
-  border-bottom: 2px solid var(--ink);
+  background: var(--green);
+  color: var(--paper);
 }
 
 .frame-name {
   /* A long pantry name wraps here, so the buttons beside it stay in place. */
   flex: 1 1 11rem;
-  font-size: var(--text-large);
-  line-height: 1.2;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  word-spacing: 0.12em;
+}
+
+.frame-name svg {
+  flex: none;
+  height: 2.4rem;
+}
+
+.frame-top .button {
+  border-color: var(--green-pressed);
+}
+
+/* The usual blue outline would be hard to see on a dark color. */
+.frame-top :focus-visible,
+.frame-band :focus-visible {
+  outline-color: var(--paper);
 }
 
 .frame-main {
