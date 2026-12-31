@@ -1,0 +1,20 @@
+/* Matches common business card paper: 2 across, 5 down, no gaps. */
+.card-page {
+  display: grid;
+  grid-template-columns: 3.5in 3.5in;
+  align-content: start;
+  width: 8.5in;
+  height: 11in;
+  padding: 0.5in 0.75in;
+  overflow: hidden;
+  break-after: page;
+}
+
+.card-page:last-child {
+  break-after: auto;
+}
+
+/* A faint line to cut along when the paper is plain. */
+.card-page .card {
+  outline: 0.5pt dashed #999;
+}

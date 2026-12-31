@@ -6,6 +6,7 @@ const DRAWINGS = {
   back: 'M14 5l-7 7 7 7',
   search: 'M16 16l5 5M18 11a7 7 0 11-14 0 7 7 0 0114 0z',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',
+  print: 'M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z',
   info: 'M12 11v6M12 7v.5M22 12a10 10 0 11-20 0 10 10 0 0120 0z',
 } as const;
 

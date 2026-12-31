@@ -143,6 +143,10 @@ export const en = {
     bringBack: 'Bring them back',
     card: 'Their card',
   },
+
+  cards: {
+    printOne: 'Print card',
+  },
 };
 
 export type Words = typeof en;

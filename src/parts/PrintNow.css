@@ -1,0 +1,17 @@
+@page {
+  size: letter portrait;
+  /* Each printout sets its own margins, so cards line up with card paper. */
+  margin: 0;
+}
+
+@media screen {
+  .paper {
+    display: none;
+  }
+}
+
+@media print {
+  body:has(.paper) #root {
+    display: none;
+  }
+}

@@ -11,6 +11,7 @@ import { Notice } from '../../parts/Notice.tsx';
 import { NotComing } from './NotComing.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { FamilyCard } from '../../parts/FamilyCard.tsx';
+import { PrintCards } from '../../parts/PrintCards.tsx';
 import './FamilyPage.css';
 
 export function FamilyPage({ id }: { id: string }) {
@@ -19,6 +20,8 @@ export function FamilyPage({ id }: { id: string }) {
   const askFamily = useCallback(() => pantry.getFamily(id), [pantry, id]);
   const family = useLive(askFamily);
   const [changesSaved, setChangesSaved] = useState(false);
+
+  const [printing, setPrinting] = useState(false);
 
   const save = async (details: FamilyDetails) => {
     await pantry.changeFamily(id, details);
@@ -47,6 +50,12 @@ export function FamilyPage({ id }: { id: string }) {
           <section className="family-card">
             <h2>{words.familyPage.card}</h2>
             <FamilyCard family={family} />
+            <Button icon="print" onClick={() => setPrinting(true)}>
+              {words.cards.printOne}
+            </Button>
+            {printing && (
+              <PrintCards families={[family]} onDone={() => setPrinting(false)} />
+            )}
           </section>
           {!family.notComing && <NotComing family={family} />}
         </div>
