@@ -1,4 +1,5 @@
 import { Food } from './Food.tsx';
+import './GroceryBag.css';
 
 /** A full paper bag, for the first page and Home. Only for looks. */
 export function GroceryBag() {

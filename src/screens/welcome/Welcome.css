@@ -1,23 +1,65 @@
 .welcome {
+  flex: 1;
   display: grid;
+  grid-template-columns: minmax(0, 29rem) minmax(0, 21rem);
+  grid-template-rows: auto auto;
   align-content: center;
-  gap: 1.4rem;
-  width: min(100%, 42rem);
-  min-height: 80dvh;
-  margin: 0 auto;
+  justify-content: center;
+  gap: 1.4rem 2.5rem;
   padding: 1.4rem;
 }
 
+.welcome-hello {
+  display: grid;
+  align-self: end;
+  gap: 0.8rem;
+}
+
 .welcome h1 {
-  font-size: var(--name);
+  font-size: clamp(2.6rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.welcome-hello p {
+  max-width: 24rem;
+  font-size: 1.15rem;
+}
+
+.welcome-picture {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-items: center;
+}
+
+.welcome-choices {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
 }
 
 .welcome-choice {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.4rem;
 }
 
 .welcome-choice .button {
-  min-height: 5rem;
-  font-size: 1.5rem;
+  min-height: 4.6rem;
+  font-size: 1.6rem;
+}
+
+@media (orientation: portrait) {
+  .welcome {
+    grid-template-columns: minmax(0, 32rem);
+    grid-template-rows: none;
+  }
+
+  .welcome-picture {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .welcome-picture .grocery-bag {
+    max-height: 30dvh;
+  }
 }

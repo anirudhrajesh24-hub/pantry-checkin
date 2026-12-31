@@ -1,6 +1,7 @@
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { useWords } from '../../words/index.ts';
+import { GroceryBag } from '../../parts/pictures/GroceryBag.tsx';
 import './Welcome.css';
 
 interface Props {
@@ -14,19 +15,26 @@ export function Welcome({ onPractice, onSetUp }: Props) {
   return (
     <Frame>
       <div className="welcome">
-        <h1>{words.title}</h1>
-        <p>{words.about}</p>
-        <div className="welcome-choice">
-          <Button look="main" huge onClick={onPractice}>
-            {words.practice}
-          </Button>
-          <p>{words.practiceExplained}</p>
+        <div className="welcome-hello">
+          <h1>{words.title}</h1>
+          <p>{words.about}</p>
         </div>
-        <div className="welcome-choice">
-          <Button huge onClick={onSetUp}>
-            {words.setUp}
-          </Button>
-          <p>{words.setUpExplained}</p>
+        <div className="welcome-picture">
+          <GroceryBag />
+        </div>
+        <div className="welcome-choices">
+          <div className="welcome-choice">
+            <Button look="main" huge onClick={onPractice}>
+              {words.practice}
+            </Button>
+            <p>{words.practiceExplained}</p>
+          </div>
+          <div className="welcome-choice">
+            <Button huge onClick={onSetUp}>
+              {words.setUp}
+            </Button>
+            <p>{words.setUpExplained}</p>
+          </div>
         </div>
       </div>
     </Frame>
