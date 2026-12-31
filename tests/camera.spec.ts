@@ -3,11 +3,15 @@ import { toSVG } from 'bwip-js/node';
 import { checkScreen } from './checkScreen.ts';
 import { button, openPractice, prompt, turnOn } from './helpers.ts';
 
-/** Stands in for a camera that sees a white table, and a card once it is held up. */
-async function pretendCamera(page: Page, id: string) {
+/**
+ * Stands in for a camera that sees a white table, and a card once it is held up.
+ * WebKit froze about a third of the videos made this way, with none of our code involved.
+ * There, the site gets the picture without the video in between. Chromium tests both.
+ */
+async function pretendCamera(page: Page, id: string, videoFreezes: boolean) {
   const svg = toSVG({ bcid: 'code128', text: id, height: 12, scale: 4 });
   await page.addInitScript(
-    (card) => {
+    ({ card, skipVideo }) => {
       const picture = new Image();
       picture.src = card;
       const canvas = document.createElement('canvas');
@@ -28,8 +32,19 @@ async function pretendCamera(page: Page, id: string) {
         return (shared.camera = canvas.captureStream(10));
       };
       Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
+      if (!skipVideo) return;
+      const pens = CanvasRenderingContext2D.prototype;
+      const { drawImage } = pens;
+      pens.drawImage = function (
+        this: CanvasRenderingContext2D,
+        from,
+        ...where: number[]
+      ) {
+        const seen = from instanceof HTMLVideoElement ? canvas : from;
+        Reflect.apply(drawImage, this, [seen, ...where]);
+      } as typeof drawImage;
     },
-    `data:image/svg+xml,${encodeURIComponent(svg)}`,
+    { card: `data:image/svg+xml,${encodeURIComponent(svg)}`, skipVideo: videoFreezes },
   );
 }
 
@@ -40,8 +55,11 @@ const cameraIsOn = (page: Page) =>
     return camera?.getTracks().some((track) => track.readyState === 'live') ?? false;
   });
 
-test('hold a card up to the camera and check the family in', async ({ page }) => {
-  await pretendCamera(page, '1001');
+test('hold a card up to the camera and check the family in', async ({
+  page,
+  browserName,
+}) => {
+  await pretendCamera(page, '1001', browserName === 'webkit');
   await openPractice(page);
   await expect(button(page, 'Scan with the camera')).toBeHidden();
   await turnOn(page, 'Scan with the camera');
