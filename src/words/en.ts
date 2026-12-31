@@ -11,6 +11,11 @@ export const en = {
   /** Used to write dates, times and numbers the local way. */
   locale: 'en-US',
 
+  /** What the button for the next language says, in that language. */
+  otherLanguage: { name: 'Español', lang: 'es' },
+  /** Shown on every screen until a fluent speaker has checked the translation. */
+  draft: '',
+
   siteName: 'Pantry Check-In',
 
   oneMoment: 'One moment',

@@ -14,6 +14,10 @@ const seniors = (number: number) => count(number, 'adulto mayor', 'adultos mayor
 export const es = {
   locale: 'es-US',
 
+  otherLanguage: { name: 'English', lang: 'en' },
+  draft:
+    'Traducción en borrador. Todavía no la ha revisado nadie que hable bien español.',
+
   siteName: 'Pantry Check-In',
 
   oneMoment: 'Un momento',
