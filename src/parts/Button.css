@@ -4,15 +4,14 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--button);
-  padding: 0.4rem 1.2rem;
-  border: 2px solid var(--green);
-  /* A thick bottom edge, so it looks like something to press. */
-  border-bottom-width: 6px;
-  border-radius: var(--round);
+  padding: 0.4rem 1.5rem;
+  /* The edge shows where to press. A bare word is easy to take for a label. */
+  border: 2px solid var(--line);
+  border-radius: 10rem;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 650;
   line-height: 1.15;
   text-decoration: none;
   cursor: pointer;
@@ -21,13 +20,12 @@
 }
 
 .button:active {
-  border-bottom-width: 2px;
-  margin-top: 4px;
+  scale: 0.97;
   background: var(--shade);
 }
 
 .button-main {
-  border-color: var(--green-pressed);
+  border-color: transparent;
   background: var(--green);
   color: var(--paper);
 }
@@ -44,10 +42,9 @@
 .button-huge {
   min-height: 6.5rem;
   padding: 0.8rem 2.5rem;
-  border-bottom-width: 10px;
-  border-radius: 1.1rem;
-  font-size: 2.3rem;
+  font-size: 2.2rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .icon {
@@ -55,8 +52,12 @@
 }
 
 .button:disabled {
-  border-color: var(--line);
+  border-color: var(--hair);
   background: var(--shade);
   color: var(--quiet);
   cursor: default;
+}
+
+.button:disabled:active {
+  scale: none;
 }
