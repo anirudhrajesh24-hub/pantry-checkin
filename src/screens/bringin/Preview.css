@@ -5,13 +5,13 @@
 
 .preview :is(th, td) {
   padding: 0.7rem 0.6rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hair);
   text-align: left;
   vertical-align: top;
 }
 
 .preview th {
-  border-bottom: 2px solid var(--green);
+  border-bottom: 2px solid var(--line);
 }
 
 .preview .stuck {

@@ -1,7 +1,7 @@
 /* The number comes first because people look for it. */
 .totals {
   margin: 0;
-  border-top: 2px solid var(--green);
+  border-top: 1px solid var(--hair);
 }
 
 .total {
@@ -10,7 +10,7 @@
   align-items: center;
   column-gap: 1.4rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hair);
 }
 
 .total dt {
@@ -27,7 +27,6 @@
 .total-number {
   grid-row: 1 / 3;
   grid-column: 1;
-  color: var(--green);
   font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
