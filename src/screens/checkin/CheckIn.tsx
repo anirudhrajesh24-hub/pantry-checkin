@@ -40,7 +40,10 @@ export function CheckIn() {
   };
 
   const keys = {
-    onDigit: (digit: string) => setDigits((typed) => (typed + digit).slice(0, ID_LENGTH)),
+    onDigit: (digit: string) => {
+      setView({ name: 'typing' });
+      setDigits((typed) => (typed + digit).slice(0, ID_LENGTH));
+    },
     onBack: () => setDigits((typed) => typed.slice(0, -1)),
     onClear: () => setDigits(''),
   };
