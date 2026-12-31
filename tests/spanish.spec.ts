@@ -65,3 +65,40 @@ test('every screen fits in Spanish', async ({ page }) => {
   await expect(page.getByRole('article')).toContainText('Solo totales.');
   await expectOnePage(page.getByRole('article'));
 });
+
+test('the extra tools fit in Spanish', async ({ page }) => {
+  await openPractice(page);
+  await button(page, 'Español').click();
+  await page.evaluate(() => (location.hash = 'settings'));
+  await expect(page.getByRole('heading', { name: 'PIN de coordinación' })).toBeVisible();
+  await page.keyboard.type('1234');
+  await button(page, 'Abrir').click();
+  await page.getByText('Herramientas adicionales').click();
+  const tools = [
+    'Horas de voluntarios',
+    'Día de reparto',
+    'Volante',
+    'Inventario',
+    'Escanear con la cámara',
+  ];
+  for (const tool of tools) await page.getByLabel(tool, { exact: true }).check();
+  await checkScreen(page, 'settings');
+
+  const screens: [string, string][] = [
+    ['extras', 'Herramientas adicionales'],
+    ['extras/hours', 'Horas de voluntarios'],
+    ['extras/flyer', 'Volante de los próximos días'],
+    ['extras/stock', 'Inventario'],
+    ['home', '¿Qué necesita?'],
+    ['signin', 'Horas de voluntarios'],
+    ['day', 'jueves, 7 de enero'],
+    ['', 'Escriba el número'],
+  ];
+  for (const [address, heading] of screens) {
+    await page.evaluate((hash) => (location.hash = hash), address);
+    await expect(page.getByRole('heading', { name: heading }).first()).toBeVisible();
+    await checkScreen(page, address || 'number pad');
+  }
+  // The camera's button is the most that check-in ever has to hold.
+  await expect(button(page, 'Escanear con la cámara')).toBeInViewport({ ratio: 1 });
+});
