@@ -105,7 +105,12 @@ export function CheckIn() {
     const warning = cameOn && words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
     const checkIn = async () => {
       const now = new Date();
-      await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
+      await pantry.checkIn({
+        visitId,
+        familyId: family.id,
+        now,
+        anyway: warning !== null,
+      });
       setView({ name: 'done', family, visitId });
     };
     return (

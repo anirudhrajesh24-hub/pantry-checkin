@@ -50,6 +50,7 @@ export const en = {
         none: `Already came on ${day}`,
       })[limit],
     goBack: 'Go back',
+    checkInAnyway: 'Check in anyway',
     noFamily: (id: string) =>
       `No family has the number ${id}. Check the card and try again.`,
     familyNumber: (id: string) => `Number ${id}`,

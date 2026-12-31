@@ -31,9 +31,14 @@ export function FamilyFound({ family, warning, onCheckIn, onNotThisFamily }: Pro
       <div className="found-actions">
         {/* The main button is selected right away, so Enter or Space works. */}
         {warning ? (
-          <Button look="main" huge icon="back" autoFocus onClick={onNotThisFamily}>
-            {words.checkIn.goBack}
-          </Button>
+          <>
+            <Button look="main" huge icon="back" autoFocus onClick={onNotThisFamily}>
+              {words.checkIn.goBack}
+            </Button>
+            <Button aria-disabled={!settled} onClick={() => settled && onCheckIn()}>
+              {words.checkIn.checkInAnyway}
+            </Button>
+          </>
         ) : (
           <>
             <Button
