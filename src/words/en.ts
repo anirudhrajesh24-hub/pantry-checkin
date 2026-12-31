@@ -1,5 +1,10 @@
+import type { Household } from '../rules/types.ts';
+
 // Every word on the site lives here, so a second language is one more file.
 // Write the way a volunteer talks. Family and visit, not record or entry.
+
+const count = (number: number, one: string, many: string) =>
+  `${number.toLocaleString('en-US')} ${number === 1 ? one : many}`;
 
 export const en = {
   /** Used to write dates, times and numbers the local way. */
@@ -10,6 +15,21 @@ export const en = {
 
   oneMoment: 'One moment',
 
+  people: (number: number) => count(number, 'person', 'people'),
+  adults: (number: number) => count(number, 'adult', 'adults'),
+  children: (number: number) => count(number, 'child', 'children'),
+  seniors: (number: number) => count(number, 'senior', 'seniors'),
+
+  /** "2 adults, 1 child". Leaves out groups with nobody in them. */
+  household: ({ adults, children, seniors }: Household) =>
+    [
+      adults > 0 && en.adults(adults),
+      children > 0 && en.children(children),
+      seniors > 0 && en.seniors(seniors),
+    ]
+      .filter(Boolean)
+      .join(', '),
+
   numberPad: {
     label: 'Number pad',
     clear: 'Clear',
@@ -18,6 +38,8 @@ export const en = {
 
   checkIn: {
     prompt: "Type the family's number",
+    familyNumber: (id: string) => `Number ${id}`,
+    notThisFamily: 'Not this family',
   },
 };
 

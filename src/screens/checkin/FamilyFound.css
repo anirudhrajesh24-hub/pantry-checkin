@@ -12,3 +12,21 @@
   font-size: var(--name);
   overflow-wrap: anywhere;
 }
+
+.found-size {
+  font-size: var(--text-large);
+}
+
+.found-notes {
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--ink);
+  font-size: var(--text-large);
+  font-weight: 700;
+}
+
+.found-actions {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}

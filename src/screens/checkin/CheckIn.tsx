@@ -39,7 +39,14 @@ export function CheckIn() {
     };
   }, [digits, pantry]);
 
-  if (view.name === 'found') return <FamilyFound family={view.family} />;
+  if (view.name === 'found') {
+    return (
+      <FamilyFound
+        family={view.family}
+        onNotThisFamily={() => setView({ name: 'typing' })}
+      />
+    );
+  }
 
   return (
     <div className="checkin">
