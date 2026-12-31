@@ -29,7 +29,8 @@
   --round-large: 1.6rem;
   --button: 3.2rem;
   --key: 4.4rem;
-  --lift: 0 1px 2px rgb(24 32 27 / 8%), 0 0.4rem 1.4rem rgb(24 32 27 / 7%);
+  /* A crisp edge. Soft shadows made Safari draw the number pad at less than half its speed. */
+  --lift: 0 2px 0 var(--hair);
 }
 
 * {
