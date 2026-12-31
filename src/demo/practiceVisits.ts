@@ -12,6 +12,8 @@ import type { Random } from './random.ts';
 
 /** Has not come this week, so checking them in goes smoothly. */
 export const TRY_CHECK_IN = '1001';
+/** Mateo Robledo. Has not come this week either, for trying to find a family by name. */
+export const TRY_BY_NAME = '1204';
 /** Has already come this week, so checking them in shows the warning. */
 export const TRY_ALREADY_CAME = '1002';
 
@@ -59,7 +61,9 @@ export function inventVisits(random: Random, families: Family[], now: Date): Vis
   for (const day of practiceDays(today)) {
     if (weekOf(day).from !== week) {
       week = weekOf(day).from;
-      cameThisWeek = new Set(week === thisWeek ? [TRY_CHECK_IN, TRY_ALREADY_CAME] : []);
+      // 1002 is added back on the last day.
+      const heldBack = [TRY_CHECK_IN, TRY_BY_NAME, TRY_ALREADY_CAME];
+      cameThisWeek = new Set(week === thisWeek ? heldBack : []);
     }
 
     const couldCome = families.filter(

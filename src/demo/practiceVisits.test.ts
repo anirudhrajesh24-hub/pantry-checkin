@@ -43,8 +43,10 @@ describe.each(moments)('practice visits made at %s', (now) => {
     }
   });
 
-  test('leave family 1001 free to check in, and 1002 already here', () => {
+  test('leave families 1001 and 1204 free to check in, and 1002 already here', () => {
     expect(alreadyCame('week', today, visitsOf('1001'))).toBeNull();
+    expect(alreadyCame('week', today, visitsOf('1204'))).toBeNull();
+    expect(families.find(({ id }) => id === '1204')?.name).toBe('Mateo Robledo');
     expect(alreadyCame('week', today, visitsOf('1002'))).not.toBeNull();
   });
 

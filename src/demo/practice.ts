@@ -11,7 +11,7 @@ const SEED = 2027;
 export const PRACTICE_PIN = '1234';
 
 /** Raise this when practice data changes, so devices that practiced before get it too. */
-const VERSION = 3;
+const VERSION = 4;
 
 export interface Filled {
   at: string;
