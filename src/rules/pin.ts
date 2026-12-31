@@ -23,3 +23,13 @@ export function newRecoveryCode(): string {
 export function tidyRecoveryCode(text: string): string {
   return text.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
+
+const FREE_TRIES = 5;
+const FIRST_WAIT_MS = 30_000;
+const LONGEST_WAIT_MS = 5 * 60_000;
+
+/** Five tries are free. After that each wrong try doubles the wait, up to 5 minutes. */
+export function waitAfter(wrongTries: number): number {
+  if (wrongTries < FREE_TRIES) return 0;
+  return Math.min(FIRST_WAIT_MS * 2 ** (wrongTries - FREE_TRIES), LONGEST_WAIT_MS);
+}

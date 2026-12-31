@@ -280,6 +280,7 @@ export const en = {
     back: 'Back to check-in',
     wrong: 'That is not the PIN. Try again.',
     practicePin: (pin: string) => `The practice PIN is ${pin}.`,
+    wait: (time: string) => `Too many wrong tries. Try again at ${time}.`,
   },
 };
 
