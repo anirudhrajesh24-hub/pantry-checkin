@@ -1,20 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { button, openPractice, tapNumber } from './helpers.ts';
+import { button, openPractice, prints, stubPrint, tapNumber } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
-  // The real print window would stop the test, so count the times it is asked for.
-  await page.addInitScript(() => {
-    const counter = { printed: 0, print: () => (counter.printed += 1) };
-    Object.assign(window, { print: counter.print, counter });
-  });
+  await stubPrint(page);
   await openPractice(page);
   await button(page, 'Coordinator').click();
 });
-
-const printed = (page: import('@playwright/test').Page) =>
-  page.evaluate(
-    () => (window as unknown as { counter: { printed: number } }).counter.printed,
-  );
 
 test('add a family, print the card, then check them in', async ({ page }) => {
   await button(page, 'Add a family').click();
@@ -32,7 +23,7 @@ test('add a family, print the card, then check them in', async ({ page }) => {
   await expect(page.getByText('1301', { exact: true })).toBeVisible();
 
   await button(page, 'Print card').click();
-  await expect.poll(() => printed(page)).toBe(1);
+  await expect.poll(() => prints(page)).toBe(1);
   await page.emulateMedia({ media: 'print' });
   const card = page.getByRole('article');
   await expect(card).toHaveCount(1);
@@ -93,6 +84,6 @@ test('a family can stop coming and come back', async ({ page }) => {
 test("print everyone's cards, 10 to a page", async ({ page }) => {
   await button(page, "Print everyone's cards").click();
   await page.getByRole('button', { name: /^Print \d+ cards$/ }).click();
-  await expect.poll(() => printed(page)).toBe(1);
+  await expect.poll(() => prints(page)).toBe(1);
   await expect(page.locator('.card-page').first().locator('.card')).toHaveCount(10);
 });

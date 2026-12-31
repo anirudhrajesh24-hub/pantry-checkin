@@ -25,3 +25,15 @@ export async function todayCount(page: Page): Promise<number> {
   const text = await page.getByText(/^Today: /).innerText();
   return Number(/(\d+) famil/.exec(text)?.[1]);
 }
+
+/** The real print window would stop a test, so this only counts how often it opens. */
+export async function stubPrint(page: Page) {
+  await page.addInitScript(() => {
+    const counter = window as unknown as { prints: number };
+    counter.prints = 0;
+    window.print = () => void (counter.prints += 1);
+  });
+}
+
+export const prints = (page: Page) =>
+  page.evaluate(() => (window as unknown as { prints: number }).prints);
