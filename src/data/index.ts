@@ -10,6 +10,7 @@ import { familyActions } from './families.ts';
 import { visitActions } from './visits.ts';
 import { settingsActions } from './settings.ts';
 import { lockActions } from './lock.ts';
+import { importActions } from './imports.ts';
 
 /**
  * Everything the screens can do with saved data. Screens only ever use this, so a
@@ -23,6 +24,7 @@ export function openPantry(which: WhichPantry) {
     ...visitActions(db),
     ...settingsActions(db),
     ...lockActions(db),
+    ...importActions(db),
     /** Deletes this pantry from the device. */
     erase: () => db.delete({ disableAutoOpen: false }),
   };
