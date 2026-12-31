@@ -1,28 +1,35 @@
 /* Sizes are in rem. The base is 20px, so 1rem is the smallest text on the site. */
 :root {
-  --ink: #16241b;
-  --quiet: #35453a;
+  --ink: #18201b;
+  --quiet: #434b45;
   --paper: #ffffff;
   /* The table that everything sits on. */
-  --ground: #dcebcf;
-  --shade: #eef5e7;
-  --line: #6b7f6a;
+  --ground: #f2f4f0;
+  --shade: #e9ece6;
+  /* The edge of something to press or type in. */
+  --line: #757e77;
+  /* Only keeps things apart. It says nothing by itself. */
+  --hair: #d5dad3;
+  /* Green is for the one main action on a screen. */
   --green: #14532d;
   --green-pressed: #0b3a1e;
+  --mint: #dfeee0;
   --plum: #4f1a45;
-  --amber: #ffe7ad;
-  --amber-line: #a85b00;
+  --plum-pale: #f3e7f0;
+  --amber: #ffedc2;
   --red: #8c1c13;
   --focus: #1440b8;
 
   --text: 1rem;
   --text-large: 1.3rem;
-  --title: 1.7rem;
-  --name: 2.4rem;
+  --title: 1.5rem;
+  --name: 2.5rem;
 
-  --round: 0.7rem;
+  --round: 0.8rem;
+  --round-large: 1.6rem;
   --button: 3.2rem;
   --key: 4.4rem;
+  --lift: 0 1px 2px rgb(24 32 27 / 8%), 0 0.4rem 1.4rem rgb(24 32 27 / 7%);
 }
 
 * {
@@ -59,8 +66,8 @@ h2 {
 }
 
 h1 {
-  color: var(--green);
-  font-size: 2rem;
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
 }
 
 :focus-visible {
@@ -82,17 +89,18 @@ h1 {
 .page {
   display: grid;
   align-content: start;
-  gap: 1.2rem;
-  width: min(100%, 48rem);
-  margin: 1.4rem auto;
-  padding: 1.6rem 1.8rem 2rem;
-  border-radius: 1.2rem;
+  gap: 1.4rem;
+  width: min(100% - 2.4rem, 48rem);
+  margin: 0.4rem auto 2rem;
+  padding: 2rem 2.2rem 2.4rem;
+  border-radius: var(--round-large);
   background: var(--paper);
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 34rem) {
   .page {
-    margin: 0;
+    width: 100%;
+    padding-inline: 1.2rem;
     border-radius: 0;
   }
 }
@@ -113,12 +121,12 @@ h1 {
 .table th,
 .table td {
   padding: 0.5rem 0.4rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hair);
   text-align: left;
 }
 
 .table thead th {
-  border-bottom: 2px solid var(--green);
+  border-bottom: 2px solid var(--line);
 }
 
 .table tfoot :is(th, td) {
@@ -141,7 +149,7 @@ hr {
   width: 100%;
   margin: 0.8rem 0;
   border: 0;
-  border-top: 2px solid var(--green);
+  border-top: 1px solid var(--hair);
 }
 
 /* Numbered steps, big enough to follow from the table. */
@@ -168,8 +176,7 @@ hr {
   place-items: center;
   height: 2.6rem;
   border-radius: 50%;
-  background: var(--green);
-  color: var(--paper);
+  background: var(--shade);
   font-weight: 700;
   content: counter(step);
 }
