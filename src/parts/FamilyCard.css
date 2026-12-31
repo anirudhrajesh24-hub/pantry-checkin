@@ -1,7 +1,8 @@
 /* Real inches and points, because this is for paper. */
 .card {
   display: grid;
-  grid-template: auto 1fr auto / 1fr auto;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
   gap: 0.04in 0.15in;
   width: 3.5in;
   height: 2in;
@@ -38,7 +39,7 @@
 
 .card-number {
   align-self: end;
-  font-size: 34pt;
+  font-size: 32pt;
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: 0.04em;

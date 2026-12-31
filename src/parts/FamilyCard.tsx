@@ -1,6 +1,7 @@
 import { countPeople, type Family } from '../rules/types.ts';
 import { useWords } from '../words/index.ts';
 import { Barcode } from './Barcode.tsx';
+import { PracticeBand } from './PracticeBand.tsx';
 import './FamilyCard.css';
 
 /** A card the size of a business card, 3.5 by 2 inches, for a wallet. */
@@ -8,6 +9,7 @@ export function FamilyCard({ family }: { family: Family }) {
   const words = useWords();
   return (
     <article className="card">
+      <PracticeBand />
       <p className="card-pantry">{words.practiceName}</p>
       <p className="card-name">{family.name}</p>
       <p className="card-size">{words.people(countPeople(family.household))}</p>

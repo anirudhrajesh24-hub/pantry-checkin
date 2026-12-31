@@ -12,7 +12,8 @@ export const en = {
   locale: 'en-US',
 
   siteName: 'Pantry Check-In',
-  practiceName: 'Practice pantry',
+  /** An invented name, so the practice pantry feels like a real one. */
+  practiceName: 'Ferncliff Food Pantry',
 
   oneMoment: 'One moment',
 
@@ -226,6 +227,10 @@ export const en = {
     practice: 'Try the practice pantry',
     practiceExplained:
       '300 made-up families to try things on. You can not break anything.',
+  },
+
+  practice: {
+    band: 'Practice pantry. These families are not real.',
   },
 };
 
