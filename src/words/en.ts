@@ -252,6 +252,17 @@ export const en = {
     nameMissing: 'Type the name of your pantry.',
     next: 'Next',
     back: 'Go back',
+    limitTitle: 'How often can a family come?',
+  },
+
+  limits: {
+    explained:
+      'Past this, the check-in screen shows a warning. A volunteer can still say yes.',
+    day: 'Once a day',
+    week: 'Once a week',
+    twiceMonth: 'Twice a month',
+    month: 'Once a month',
+    none: 'No limit',
   },
 };
 

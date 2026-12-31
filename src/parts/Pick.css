@@ -1,0 +1,36 @@
+.pick {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick legend {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.pick-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: var(--button);
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.pick-option:has(:checked) {
+  border: 3px solid var(--ink);
+  font-weight: 700;
+}
+
+.pick-option input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--ink);
+}

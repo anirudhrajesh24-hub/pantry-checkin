@@ -1,6 +1,6 @@
 import { type ComponentProps, useCallback, useEffect, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
-import { usePantry } from '../../pantryContext.ts';
+import { usePantry, useSettings } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { Notice } from '../../parts/Notice.tsx';
@@ -11,7 +11,7 @@ import {
   type LocalDate,
   type Visit,
 } from '../../rules/types.ts';
-import { alreadyCame, limitSpan, type VisitLimit } from '../../rules/visitLimit.ts';
+import { alreadyCame, limitSpan } from '../../rules/visitLimit.ts';
 import { useToday } from '../../useToday.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
@@ -30,9 +30,6 @@ import { useNumberKeys } from './useNumberKeys.ts';
 
 /** How long "Checked in" stays if nobody types. */
 const DONE_MESSAGE_MS = 4000;
-
-/** Pantries will choose this during setup. */
-const LIMIT: VisitLimit = 'week';
 
 /** What is on the check-in screen right now. */
 type View =
@@ -59,6 +56,7 @@ interface Props {
 export function CheckIn({ startWith = '' }: Props) {
   const words = useWords();
   const pantry = usePantry();
+  const { visitLimit } = useSettings();
   const [digits, setDigits] = useState(startWith);
   const [view, setView] = useState<View>({ name: 'typing' });
   const today = useToday();
@@ -85,12 +83,12 @@ export function CheckIn({ startWith = '' }: Props) {
     async (id: string): Promise<View | null> => {
       const family = await pantry.getFamily(id);
       if (!family) return null;
-      const { from, to } = limitSpan(LIMIT, today);
+      const { from, to } = limitSpan(visitLimit, today);
       const visits = await pantry.listFamilyVisits(id, from, to);
-      const cameOn = alreadyCame(LIMIT, today, visits);
+      const cameOn = alreadyCame(visitLimit, today, visits);
       return { name: 'found', family, visitId: crypto.randomUUID(), cameOn };
     },
-    [pantry, today],
+    [pantry, today, visitLimit],
   );
 
   // Reloading the page later should open the number pad, not this family again.
@@ -145,7 +143,7 @@ export function CheckIn({ startWith = '' }: Props) {
     if (family.notComing) warning = words.checkIn.notComing;
     else if (cameOn === today) warning = words.checkIn.cameToday;
     else if (cameOn) {
-      warning = words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
+      warning = words.checkIn.alreadyCame(visitLimit, formatDay(words, cameOn));
     }
     const checkIn = async () => {
       const now = new Date();
