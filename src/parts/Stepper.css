@@ -1,0 +1,42 @@
+.stepper {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.stepper-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-buttons button {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stepper-buttons button:active {
+  background: var(--shade);
+}
+
+.stepper-buttons button:disabled {
+  border-color: var(--line);
+  color: var(--line);
+  cursor: default;
+}
+
+.stepper-buttons output {
+  width: 3.4rem;
+  font-size: var(--name);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}

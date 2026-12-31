@@ -94,6 +94,16 @@ export const en = {
   familyForm: {
     addTitle: 'Add a family',
     name: 'Name',
+    people: 'How many people?',
+    adults: 'Adults',
+    children: 'Children',
+    seniors: 'Seniors',
+    ages: (range: string) => `Ages ${range}`,
+  },
+
+  stepper: {
+    less: (label: string) => `One fewer: ${label}`,
+    more: (label: string) => `One more: ${label}`,
   },
 };
 

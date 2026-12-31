@@ -1,0 +1,19 @@
+.family-form {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.family-form-people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.family-form-people legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
