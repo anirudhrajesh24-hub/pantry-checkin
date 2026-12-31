@@ -179,6 +179,11 @@ export const en = {
       meaning:
         'Each family counted once, using the household size from its latest visit in these dates',
     },
+    ageTable: 'People by age',
+    ageGroup: 'Age',
+    adults: (range: string) => `Adults, ${range}`,
+    children: (range: string) => `Children, ${range}`,
+    seniors: (range: string) => `Seniors, ${range}`,
   },
 };
 

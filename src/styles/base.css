@@ -84,3 +84,23 @@ h2 {
   align-items: center;
   gap: 0.9rem;
 }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--ink);
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
+}

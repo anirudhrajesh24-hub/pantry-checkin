@@ -1,6 +1,7 @@
 import type { Report } from '../../rules/report.ts';
 import { countPeople } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
+import { ageRange } from '../../rules/ages.ts';
 import './ReportBody.css';
 
 /** The numbers, each with what it means. The same on screen and on paper. */
@@ -13,14 +14,35 @@ export function ReportBody({ report }: { report: Report }) {
     { number: countPeople(report.differentPeople), ...words.differentPeople },
   ];
   return (
-    <dl className="totals">
-      {totals.map(({ number, label, meaning }) => (
-        <div key={label} className="total">
-          <dt>{label}</dt>
-          <dd className="total-number">{number.toLocaleString()}</dd>
-          <dd className="total-meaning">{meaning}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl className="totals">
+        {totals.map(({ number, label, meaning }) => (
+          <div key={label} className="total">
+            <dt>{label}</dt>
+            <dd className="total-number">{number.toLocaleString()}</dd>
+            <dd className="total-meaning">{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2>{words.ageTable}</h2>
+      <table className="table">
+        <thead>
+          <tr>
+            <th scope="col">{words.ageGroup}</th>
+            <th scope="col">{words.peopleServed.label}</th>
+            <th scope="col">{words.differentPeople.label}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(['adults', 'children', 'seniors'] as const).map((group) => (
+            <tr key={group}>
+              <th scope="row">{words[group](ageRange(group))}</th>
+              <td>{report.peopleServed[group].toLocaleString()}</td>
+              <td>{report.differentPeople[group].toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
