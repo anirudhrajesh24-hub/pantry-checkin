@@ -7,7 +7,7 @@ import { Choice } from '../../parts/Choice.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { countPeople, type Family, type FamilyDetails } from '../../rules/types.ts';
-import { usePantry } from '../../pantryContext.ts';
+import { usePantry, useSettings } from '../../pantryContext.ts';
 import { findTwins } from '../../rules/search.ts';
 import './FamilyForm.css';
 
@@ -19,17 +19,6 @@ const EMPTY: FamilyDetails = {
   language: '',
   notes: '',
 };
-
-/** A coordinator will be able to change this list in Settings. */
-const LANGUAGES = [
-  'English',
-  'Spanish',
-  'Haitian Creole',
-  'Vietnamese',
-  'Ukrainian',
-  'Chinese',
-  'Arabic',
-];
 
 const AGE_GROUPS = ['adults', 'children', 'seniors'] as const;
 
@@ -51,6 +40,11 @@ export function FamilyForm({ family, onSave }: Props) {
   const change = (changes: Partial<FamilyDetails>) =>
     setDetails((now) => ({ ...now, ...changes }));
 
+  const settings = useSettings();
+  // A list that was brought in can have a language the pantry never set up.
+  const languages = [...new Set([...settings.languages, family?.language ?? ''])].filter(
+    Boolean,
+  );
   const pantry = usePantry();
   const tidy = tidied(details);
   const [twins, setTwins] = useState<Family[]>([]);
@@ -156,7 +150,7 @@ export function FamilyForm({ family, onSave }: Props) {
           onChange={(event) => change({ language: event.target.value })}
         >
           <option value="">{words.noLanguage}</option>
-          {LANGUAGES.map((language) => (
+          {languages.map((language) => (
             <option key={language}>{language}</option>
           ))}
         </Choice>

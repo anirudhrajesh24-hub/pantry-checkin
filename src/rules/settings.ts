@@ -8,6 +8,8 @@ export interface Settings {
   /** Written like "13:30", the way a browser's time box does. */
   opensAt: string;
   closesAt: string;
+  /** The choices for a family's preferred language. */
+  languages: string[];
   /** Off unless a coordinator turns it on. */
   volunteersAdd: boolean;
 }
@@ -19,5 +21,14 @@ export const DEFAULT_SETTINGS: Settings = {
   openDays: [],
   opensAt: '10:00',
   closesAt: '12:00',
+  languages: [
+    'English',
+    'Spanish',
+    'Haitian Creole',
+    'Vietnamese',
+    'Ukrainian',
+    'Chinese',
+    'Arabic',
+  ],
   volunteersAdd: false,
 };

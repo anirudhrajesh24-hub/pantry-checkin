@@ -9,6 +9,7 @@ import { VisitLimitChoice } from './VisitLimitChoice.tsx';
 import { OpenTimes } from './OpenTimes.tsx';
 import { formatOpenTimes } from '../../words/format.ts';
 import { Tick } from '../../parts/Tick.tsx';
+import { Languages } from './Languages.tsx';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -65,6 +66,12 @@ export function Settings() {
             now={formatOpenTimes(words, settings) || words.settings.notSet}
           >
             <OpenTimes {...part} />
+          </Part>
+          <Part
+            title={words.settings.languagesTitle}
+            now={String(settings.languages.length)}
+          >
+            <Languages {...part} />
           </Part>
           <Part
             title={words.settings.volunteersTitle}

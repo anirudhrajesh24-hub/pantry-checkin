@@ -319,6 +319,8 @@ export const en = {
     volunteersAdd: 'Let volunteers add families',
     yes: 'Yes',
     no: 'No',
+    languagesTitle: 'Languages families speak',
+    languagesExplained: 'One language on each line',
   },
 };
 
