@@ -69,6 +69,23 @@ test('the printed page has totals and no family names', async ({ page }) => {
   await expect(paper).toContainText('Practice pantry. These families are not real.');
   await expect(paper).toContainText('Totals only.');
   // Everything has to fit, because what is cut off would be lost without a word.
-  const spills = await paper.evaluate((node) => node.scrollHeight > node.clientHeight);
-  expect(spills).toBe(false);
+  const measure = () =>
+    paper.evaluate((node) => ({
+      height: node.clientHeight,
+      needs: node.scrollHeight,
+      parts: [...node.querySelectorAll('*')].map((part) => {
+        const { top, bottom, width } = part.getBoundingClientRect();
+        const from = node.getBoundingClientRect().top;
+        return `${part.tagName}.${part.getAttribute('class')} ${Math.round(top - from)} to ${Math.round(bottom - from)}, ${Math.round(width)} wide`;
+      }).filter((line) => !/^(g|text|rect|TR|path)/.test(line)),
+      fonts: [...document.fonts].map((font) => `${font.family} ${font.weight} ${font.status}`),
+    }));
+  const first = await measure();
+  if (first.needs > first.height) {
+    console.log('SPILL first', JSON.stringify(first, null, 1));
+    await page.waitForTimeout(500);
+    const later = await measure();
+    console.log('SPILL later', later.needs, later.height);
+  }
+  expect(first.needs).toBeLessThanOrEqual(first.height);
 });

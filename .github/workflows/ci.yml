@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        browser: [webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Comes with the browsers. Its version must match @playwright/test in package.json.
@@ -41,4 +41,4 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npm run e2e -- --trace off --project='${{ matrix.browser }}*'
+      - run: npm run e2e -- --trace off --project='webkit*' tests/reports.spec.ts -g 'printed page' --repeat-each=25
