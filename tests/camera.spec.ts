@@ -19,10 +19,14 @@ async function pretendCamera(page: Page, id: string) {
         pen.fillStyle = '#ddd';
         pen.fillRect(0, 0, 1280, 720);
         if (shared.holdUpCard) pen.drawImage(picture, 390, 290, 500, 140);
-        requestAnimationFrame(draw);
       };
-      draw();
-      const getUserMedia = async () => (shared.camera = canvas.captureStream(20));
+      // Like a real camera, it only runs once it is asked for, and at an ordinary speed.
+      // Drawing all the time kept slow computers too busy to look at the picture.
+      const getUserMedia = async () => {
+        draw();
+        setInterval(draw, 100);
+        return (shared.camera = canvas.captureStream(10));
+      };
       Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia } });
     },
     `data:image/svg+xml,${encodeURIComponent(svg)}`,
