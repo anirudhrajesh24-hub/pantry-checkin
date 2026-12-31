@@ -196,6 +196,23 @@ export const en = {
     day: 'Day',
     monthOfYear: 'Month',
     quietDays: 'Days with no visits are left out.',
+    /** The headings of a saved file, in order. */
+    columns: {
+      date: 'Date',
+      time: 'Time',
+      number: 'Family number',
+      name: 'Name',
+      adults: 'Adults',
+      children: 'Children',
+      seniors: 'Seniors',
+      people: 'People',
+      anyway: 'Checked in anyway',
+    },
+    yes: 'Yes',
+    saveCsv: 'Save as CSV',
+    filesHaveNames:
+      'Saved files list every visit with family names. Keep them somewhere safe.',
+    fileName: (from: string, to: string) => `visits ${from} to ${to}`,
   },
 };
 
