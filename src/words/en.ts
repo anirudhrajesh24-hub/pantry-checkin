@@ -168,7 +168,7 @@ export const en = {
     choose: 'Choose dates',
     from: 'First day',
     to: 'Last day',
-    wrongDates: 'The last day can not be before the first day.',
+    wrongDates: "The last day can't be before the first day.",
     visits: { label: 'Visits', meaning: 'Every check-in that was not undone' },
     familiesServed: { label: 'Families served', meaning: 'Each family counted once' },
     peopleServed: {
@@ -225,8 +225,7 @@ export const en = {
     about:
       'For small food pantries. Free, with no account. What you type stays on this device.',
     practice: 'Try the practice pantry',
-    practiceExplained:
-      '300 made-up families to try things on. You can not break anything.',
+    practiceExplained: "300 made-up families to try things on. You can't break anything.",
   },
 
   practice: {
