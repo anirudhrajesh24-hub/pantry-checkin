@@ -9,6 +9,7 @@ import { Notice } from '../../parts/Notice.tsx';
 import { countPeople, type Family, type FamilyDetails } from '../../rules/types.ts';
 import { usePantry, useSettings } from '../../pantryContext.ts';
 import { findTwins } from '../../rules/search.ts';
+import { HouseholdPicture } from '../../parts/pictures/HouseholdPicture.tsx';
 import './FamilyForm.css';
 
 const EMPTY: FamilyDetails = {
@@ -134,6 +135,7 @@ export function FamilyForm({ family, onSave }: Props) {
             }
           />
         ))}
+        <HouseholdPicture household={details.household} />
       </fieldset>
       {peopleMissing && <Notice>{words.peopleMissing}</Notice>}
       <p>{words.optional}</p>
