@@ -1,0 +1,24 @@
+.textbox {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.textbox label {
+  font-weight: 700;
+}
+
+.textbox p {
+  color: var(--quiet);
+}
+
+.textbox input {
+  width: 100%;
+  min-height: var(--button);
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-large);
+}

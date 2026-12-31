@@ -1,6 +1,7 @@
 import { type ComponentProps, useCallback, useEffect, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
+import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { ID_LENGTH } from '../../rules/familyId.ts';
@@ -12,6 +13,7 @@ import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
+import { FindFamily } from './FindFamily.tsx';
 import { LastVisit } from './LastVisit.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
@@ -30,6 +32,7 @@ type View =
   | { name: 'typing'; noFamily?: string }
   // The visit's id is made here, so pressing Check in twice still saves one visit.
   | { name: 'found'; family: Family; visitId: string; cameOn: LocalDate | null }
+  | { name: 'finding' }
   | { name: 'done'; family: Family; visitId: string };
 
 function latestOf(visits: Visit[]): Visit | null {
@@ -63,7 +66,7 @@ export function CheckIn() {
     onBack: () => setDigits((typed) => typed.slice(0, -1)),
     onClear: () => setDigits(''),
   };
-  useNumberKeys(view.name !== 'found', keys);
+  useNumberKeys(view.name === 'typing' || view.name === 'done', keys);
 
   /** Finds the family, along with whether they have already come. */
   const lookUp = useCallback(
@@ -130,6 +133,17 @@ export function CheckIn() {
     );
   }
 
+  if (view.name === 'finding') {
+    return (
+      <Frame corner={count}>
+        <FindFamily
+          onPick={(id) => void lookUp(id).then((found) => found && setView(found))}
+          onBack={() => setView({ name: 'typing' })}
+        />
+      </Frame>
+    );
+  }
+
   return (
     <Frame corner={count}>
       <div className="checkin">
@@ -145,6 +159,9 @@ export function CheckIn() {
           )}
         </section>
         <RestedNumberPad {...keys} />
+        <Button icon="search" onClick={() => setView({ name: 'finding' })}>
+          {words.checkIn.find}
+        </Button>
       </div>
       <LastVisit visit={latestOf(visitsToday)} onUndo={(visit) => void undo(visit)} />
     </Frame>

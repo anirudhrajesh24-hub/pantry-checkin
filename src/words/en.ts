@@ -62,6 +62,15 @@ export const en = {
     undo: 'Undo',
     undone: (id: string) => `Undone. ${id} is not checked in.`,
     notThisFamily: 'Not this family',
+    find: 'No card? Find by name',
+  },
+
+  find: {
+    title: 'Find a family',
+    label: 'Type their last name',
+    more: (number: number) => `${number} more. Type another letter.`,
+    nobody: 'No family matches. Check the spelling.',
+    back: 'Back to the number pad',
   },
 };
 
