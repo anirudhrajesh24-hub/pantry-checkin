@@ -5,7 +5,10 @@ import { useWords } from '../../words/index.ts';
 import { PICTURES } from './pictures.ts';
 import { useDoor } from '../../doorContext.ts';
 import { usePantry } from '../../pantryContext.ts';
+import { Food } from '../../parts/pictures/Food.tsx';
 import './Help.css';
+
+const FOODS = ['apple', 'milk', 'pasta', 'jar'] as const;
 
 /** Volunteers can open this too, so nothing here shows a real family. */
 export function Help({ topic }: { topic: string }) {
@@ -39,9 +42,12 @@ export function Help({ topic }: { topic: string }) {
           <>
             <h1>{words.title}</h1>
             <ul className="help-topics">
-              {words.topics.map(({ key, title }) => (
+              {words.topics.map(({ key, title }, index) => (
                 <li key={key}>
-                  <a href={`#help/${key}`}>{title}</a>
+                  <a href={`#help/${key}`}>
+                    <Food name={FOODS[index % FOODS.length]!} />
+                    {title}
+                  </a>
                 </li>
               ))}
             </ul>

@@ -1,22 +1,39 @@
 .help-topics {
+  display: grid;
+  gap: 0.9rem;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--ink);
   list-style: none;
 }
 
 .help-topics a {
   display: flex;
   align-items: center;
-  min-height: 4rem;
-  border-bottom: 2px solid var(--ink);
+  gap: 1.2rem;
+  min-height: 5rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--green);
+  border-bottom-width: 6px;
+  border-radius: 1.1rem;
+  background: var(--paper);
   color: var(--ink);
-  font-size: var(--text-large);
-  font-weight: 700;
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  word-spacing: 0.12em;
+}
+
+/* One kind of food for each topic, so it is easy to find the same one again. */
+.help-topics svg {
+  flex: none;
+  width: 3.4rem;
+  height: 3.6rem;
 }
 
 .help-picture {
   width: 100%;
   height: auto;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 1.1rem;
 }
