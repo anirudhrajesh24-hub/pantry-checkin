@@ -1,4 +1,4 @@
-import { type ComponentProps, useCallback, useEffect, useState } from 'react';
+import { type ComponentProps, useCallback, useEffect, useRef, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry, useSettings } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
@@ -39,13 +39,23 @@ const DONE_MESSAGE_MS = 4000;
 type View =
   | { name: 'typing'; noFamily?: string }
   // The visit's id is made here, so pressing Check in twice still saves one visit.
-  | { name: 'found'; family: Family; visitId: string; cameOn: LocalDate | null }
+  | {
+      name: 'found';
+      family: Family;
+      visitId: string;
+      cameOn: LocalDate | null;
+      typedAt: number | null;
+    }
   | { name: 'finding' }
   | { name: 'done'; family: Family; visitId: string };
 
 function latestOf(visits: Visit[]): Visit | null {
   return visits.toSorted((a, b) => a.at.localeCompare(b.at)).at(-1) ?? null;
 }
+
+/** Never below 0, even if the tablet's clock was just set back. */
+const secondsSince = (start: number, now: Date) =>
+  Math.max(0, Math.round((now.getTime() - start) / 1000));
 
 /** The number pad comes back right where Check in was, so it rests for a moment. */
 function RestedNumberPad(props: ComponentProps<typeof NumberPad>) {
@@ -73,8 +83,12 @@ export function CheckIn({ startWith = '' }: Props) {
     setView({ name: 'typing' });
   };
 
+  /** When the first digit was typed. Finding by name has no such moment. */
+  const firstDigitAt = useRef<number | null>(null);
+
   const keys = {
     onDigit: (digit: string) => {
+      if (digits === '') firstDigitAt.current = Date.now();
       setView({ name: 'typing' });
       setDigits((typed) => (typed + digit).slice(0, ID_LENGTH));
     },
@@ -85,13 +99,13 @@ export function CheckIn({ startWith = '' }: Props) {
 
   /** Finds the family, along with whether they have already come. */
   const lookUp = useCallback(
-    async (id: string): Promise<View | null> => {
+    async (id: string, typedAt: number | null): Promise<View | null> => {
       const family = await pantry.getFamily(id);
       if (!family) return null;
       const { from, to } = limitSpan(visitLimit, today);
       const visits = await pantry.listFamilyVisits(id, from, to);
       const cameOn = alreadyCame(visitLimit, today, visits);
-      return { name: 'found', family, visitId: crypto.randomUUID(), cameOn };
+      return { name: 'found', family, visitId: crypto.randomUUID(), cameOn, typedAt };
     },
     [pantry, today, visitLimit],
   );
@@ -107,7 +121,7 @@ export function CheckIn({ startWith = '' }: Props) {
   useEffect(() => {
     if (digits.length < ID_LENGTH) return;
     let current = true;
-    void lookUp(digits).then((found) => {
+    void lookUp(digits, firstDigitAt.current).then((found) => {
       if (!current) return;
       setDigits('');
       setView(found ?? { name: 'typing', noFamily: digits });
@@ -146,7 +160,7 @@ export function CheckIn({ startWith = '' }: Props) {
   );
 
   if (view.name === 'found') {
-    const { family, visitId, cameOn } = view;
+    const { family, visitId, cameOn, typedAt } = view;
     let warning: string | null = null;
     if (family.notComing) warning = words.checkIn.notComing;
     else if (cameOn === today) warning = words.checkIn.cameToday;
@@ -160,6 +174,7 @@ export function CheckIn({ startWith = '' }: Props) {
         familyId: family.id,
         now,
         anyway: warning !== null,
+        seconds: typedAt === null ? undefined : secondsSince(typedAt, now),
       });
       setView({ name: 'done', family, visitId });
     };
@@ -179,7 +194,7 @@ export function CheckIn({ startWith = '' }: Props) {
     return (
       <Frame corner={count} spoken={spoken()}>
         <FindFamily
-          onPick={(id) => void lookUp(id).then((found) => found && setView(found))}
+          onPick={(id) => void lookUp(id, null).then((found) => found && setView(found))}
           onBack={() => setView({ name: 'typing' })}
         />
       </Frame>
