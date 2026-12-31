@@ -16,7 +16,7 @@ test('change the name and the visit limit', async ({ page }) => {
   await page.getByText('How often a family can come').click();
   await page.getByLabel('No limit').check();
   await button(page, 'Back to check-in').click();
-  await expect(page.getByText('Renamed Pantry')).toBeVisible();
+  await expect(page.getByRole('banner')).toContainText('Renamed Pantry');
   await tapNumber(page, '1002');
   await expect(button(page, 'Check in')).toBeVisible();
   await expect(page.getByRole('alert')).toBeHidden();
