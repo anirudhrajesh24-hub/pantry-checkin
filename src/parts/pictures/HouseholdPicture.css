@@ -1,0 +1,10 @@
+.household {
+  display: flex;
+  justify-content: center;
+}
+
+.household svg {
+  flex: 0 1 2.9rem;
+  min-width: 0;
+  max-height: 5rem;
+}
