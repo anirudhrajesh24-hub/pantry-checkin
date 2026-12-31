@@ -1,0 +1,25 @@
+.camera-view {
+  position: relative;
+  width: fit-content;
+  max-width: 34rem;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--ink);
+}
+
+.camera-view video {
+  /* Never stretched, so the box below always matches the picture. */
+  display: block;
+  max-width: 100%;
+  max-height: 42dvh;
+}
+
+/* Where to hold the card. The same part of the picture is looked at. */
+.camera-view::after {
+  position: absolute;
+  inset: 30% 10%;
+  border: 5px solid var(--paper);
+  border-radius: var(--round);
+  outline: 3px solid var(--ink);
+  content: '';
+}

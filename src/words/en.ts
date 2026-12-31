@@ -583,6 +583,11 @@ export const en = {
       name: 'Inventory',
       about: 'Count what comes in and goes out, and see what is running low.',
     },
+    camera: {
+      name: 'Scan with the camera',
+      about:
+        "For a device without a USB scanner. Pictures are never saved, and they don't leave this device.",
+    },
   },
 
   hours: {
@@ -693,6 +698,15 @@ export const en = {
     yesRemove: 'Yes, take it off',
     keep: 'No, keep it',
     back: 'Back to the list',
+  },
+
+  camera: {
+    title: 'Hold the card up to the camera',
+    hint: 'Keep the bars inside the box, flat and steady.',
+    back: 'Back to the number pad',
+    refused:
+      "The browser is not letting this site use the camera. Allow it in the browser's settings, or type the number.",
+    none: 'We could not find a camera that works. Type the number instead.',
   },
 };
 

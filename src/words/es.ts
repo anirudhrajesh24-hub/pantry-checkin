@@ -589,6 +589,11 @@ export const es = {
       name: 'Inventario',
       about: 'Cuente lo que entra y sale, y vea qué se está acabando.',
     },
+    camera: {
+      name: 'Escanear con la cámara',
+      about:
+        'Para un dispositivo sin escáner USB. Las imágenes nunca se guardan ni salen de este dispositivo.',
+    },
   },
 
   hours: {
@@ -700,5 +705,14 @@ export const es = {
     yesRemove: 'Sí, quitarlo',
     keep: 'No, dejarlo',
     back: 'Volver a la lista',
+  },
+
+  camera: {
+    title: 'Muestre la tarjeta a la cámara',
+    hint: 'Mantenga las barras dentro del cuadro, derechas y sin moverlas.',
+    back: 'Volver a los números',
+    refused:
+      'El navegador no permite que este sitio use la cámara. Permítalo en los ajustes del navegador o escriba el número.',
+    none: 'No encontramos una cámara que funcione. Escriba el número.',
   },
 } satisfies Words;
