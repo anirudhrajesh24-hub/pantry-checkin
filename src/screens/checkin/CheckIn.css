@@ -17,8 +17,9 @@
 /* Wide, short screens put the number pad beside the number, so nothing scrolls. */
 @media (min-width: 850px) and (max-height: 900px) {
   .checkin {
-    grid-template-columns: auto auto;
-    column-gap: 5rem;
+    /* A fixed width, so the number pad never moves when a message appears. */
+    grid-template-columns: 24rem auto;
+    column-gap: 3rem;
     align-items: center;
   }
 }
