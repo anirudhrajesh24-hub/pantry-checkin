@@ -168,6 +168,17 @@ export const en = {
     from: 'First day',
     to: 'Last day',
     wrongDates: 'The last day can not be before the first day.',
+    visits: { label: 'Visits', meaning: 'Every check-in that was not undone' },
+    familiesServed: { label: 'Families served', meaning: 'Each family counted once' },
+    peopleServed: {
+      label: 'People served',
+      meaning: 'Household size added up over every visit',
+    },
+    differentPeople: {
+      label: 'Different people',
+      meaning:
+        'Each family counted once, using the household size from its latest visit in these dates',
+    },
   },
 };
 

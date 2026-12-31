@@ -1,14 +1,38 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Frame } from '../../parts/Frame.tsx';
 import { Tabs } from '../../parts/Tabs.tsx';
-import { RANGE_NAMES, type RangeName, rangeFor } from '../../rules/range.ts';
+import { type Range, RANGE_NAMES, type RangeName, rangeFor } from '../../rules/range.ts';
 import { useToday } from '../../useToday.ts';
 import { formatRange } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
 import { Notice } from '../../parts/Notice.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { isLocalDate } from '../../rules/dates.ts';
+import { useLive } from '../../data/useLive.ts';
+import { usePantry } from '../../pantryContext.ts';
+import { buildReport } from '../../rules/report.ts';
+import { ReportBody } from './ReportBody.tsx';
 import './Reports.css';
+
+function ReportFor({ range: { from, to } }: { range: Range }) {
+  const words = useWords();
+  const pantry = usePantry();
+  const askReport = useCallback(async () => {
+    const [families, visits] = await Promise.all([
+      pantry.listFamilies(),
+      pantry.listVisits(from, to),
+    ]);
+    return buildReport({ families, visits, from, to });
+  }, [pantry, from, to]);
+  const report = useLive(askReport);
+
+  return (
+    <>
+      <h2>{formatRange(words, { from, to })}</h2>
+      {report ? <ReportBody report={report} /> : <p>{words.oneMoment}</p>}
+    </>
+  );
+}
 
 export function Reports() {
   const words = useWords();
@@ -53,7 +77,7 @@ export function Reports() {
           </div>
         )}
         {rangeIsRight ? (
-          <h2>{formatRange(words, range)}</h2>
+          <ReportFor range={range} />
         ) : (
           <Notice>{words.reports.wrongDates}</Notice>
         )}
