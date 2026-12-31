@@ -1,3 +1,4 @@
+import type { CopyContents } from '../rules/copy.ts';
 import { DEFAULT_SETTINGS, type Settings } from '../rules/settings.ts';
 import { openCopy, writeCopy } from './copyFile.ts';
 import type { PantryDatabase, WhichPantry } from './database.ts';
@@ -27,5 +28,16 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
     },
 
     openCopy,
+
+    /** Swaps everything at once, or changes nothing. The PIN here stays the same. */
+    bringBack: ({ settings, families, visits }: CopyContents) =>
+      db.transaction('rw', db.families, db.visits, db.saved, async () => {
+        await Promise.all([db.families.clear(), db.visits.clear()]);
+        await db.families.bulkAdd(families);
+        await db.visits.bulkAdd(visits);
+        await db.saved.put({ key: 'settings', value: settings });
+        // It belonged to the families that were just replaced.
+        await db.saved.delete('lastImport');
+      }),
   };
 }

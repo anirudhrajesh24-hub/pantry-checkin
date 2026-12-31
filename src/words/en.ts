@@ -442,6 +442,11 @@ export const en = {
     insideTitle: 'What is in this copy',
     savedOn: (day: string, year: number) => `Saved on ${day}, ${year}`,
     visits: (number: number) => count(number, 'visit', 'visits'),
+    replaceExplained: (families: string) =>
+      `This replaces everything on this device now, which is ${families}. A copy of what is here now is saved first, in your downloads.`,
+    replace: 'Replace what is here with this copy',
+    replaced: 'The copy is back',
+    replaceFailed: 'The copy could not be brought back. Nothing was changed.',
   },
 };
 

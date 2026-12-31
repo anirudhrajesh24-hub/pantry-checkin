@@ -3,6 +3,13 @@ import { Button } from '../../parts/Button.tsx';
 import { toLocalDate } from '../../rules/dates.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
+import { useCallback, useState } from 'react';
+import { useLive } from '../../data/useLive.ts';
+import { usePantry } from '../../pantryContext.ts';
+import { GoodNews } from '../../parts/GoodNews.tsx';
+import { Notice } from '../../parts/Notice.tsx';
+import { saveFile } from '../../saveFile.ts';
+import { copyFileName } from './copyFileName.ts';
 
 interface Props {
   copy: OpenedCopy;
@@ -13,6 +20,31 @@ export function WhatIsInside({ copy, onStop }: Props) {
   const words = useWords();
   const { settings, families, visits } = copy.contents;
   const savedOn = formatDay(words, toLocalDate(copy.savedAt));
+  const pantry = usePantry();
+  const askHere = useCallback(() => pantry.listFamilies(), [pantry]);
+  const here = useLive(askHere) ?? [];
+  const [result, setResult] = useState<'working' | 'done' | 'failed' | null>(null);
+
+  const replace = async () => {
+    setResult('working');
+    try {
+      const now = new Date();
+      saveFile(copyFileName(pantry.which, now, 'before'), await pantry.makeCopy(now));
+      await pantry.bringBack(copy.contents);
+      setResult('done');
+    } catch {
+      setResult('failed');
+    }
+  };
+
+  if (result === 'done') {
+    return (
+      <GoodNews>
+        <p>{words.copies.replaced}</p>
+        <p>{words.families(families.length)}</p>
+      </GoodNews>
+    );
+  }
   return (
     <section className="step">
       <h2>{words.copies.insideTitle}</h2>
@@ -22,9 +54,18 @@ export function WhatIsInside({ copy, onStop }: Props) {
         <li>{words.families(families.length)}</li>
         <li>{words.copies.visits(visits.length)}</li>
       </ul>
+      <Notice>{words.copies.replaceExplained(words.families(here.length))}</Notice>
+      {result === 'failed' && <Notice>{words.copies.replaceFailed}</Notice>}
       <div className="actions">
-        <Button icon="back" onClick={onStop}>
+        <Button look="main" icon="back" onClick={onStop}>
           {words.copies.stop}
+        </Button>
+        <Button
+          look="remove"
+          disabled={result === 'working'}
+          onClick={() => void replace()}
+        >
+          {words.copies.replace}
         </Button>
       </div>
     </section>
