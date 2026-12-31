@@ -1,0 +1,23 @@
+.chart svg {
+  display: block;
+  width: 100%;
+}
+
+.chart rect {
+  fill: var(--green);
+}
+
+.chart line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.chart text {
+  fill: var(--ink);
+  font-size: 20px;
+  text-anchor: middle;
+}
+
+.chart .chart-number {
+  font-weight: 700;
+}

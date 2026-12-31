@@ -189,6 +189,9 @@ export const en = {
       meaning:
         'Families added in these dates. Families from a list count only if it had a join date',
     },
+    byDay: 'Visits by day',
+    byMonth: 'Visits by month',
+    chartLabel: 'Bar chart of visits. The same numbers are in the table below.',
   },
 };
 
