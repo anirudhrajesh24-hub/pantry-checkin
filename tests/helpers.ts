@@ -40,7 +40,7 @@ export const prints = (page: Page) =>
 
 /** Opens the coordinator screens with the practice PIN. */
 export async function openCoordinator(page: Page) {
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await expect(page.getByRole('heading', { name: 'Coordinator PIN' })).toBeVisible();
   await page.keyboard.type('1234');
   await button(page, 'Open').click();
@@ -66,4 +66,10 @@ export async function typePin(page: Page, title: string, pin: string, action: st
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await page.keyboard.type(pin);
   await button(page, action).click();
+}
+
+/** Goes to one of the places on Home, such as Coordinator. */
+export async function fromHome(page: Page, place: string) {
+  await button(page, 'Home').click();
+  await page.getByRole('link', { name: new RegExp(`^${place}`) }).click();
 }

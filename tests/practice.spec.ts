@@ -6,6 +6,7 @@ import {
   setUpPantry,
   tapNumber,
   todayCount,
+  fromHome,
 } from './helpers.ts';
 
 test('practice remembers where you were, starts over, and lets you leave', async ({
@@ -38,7 +39,7 @@ test('practice remembers where you were, starts over, and lets you leave', async
 
 test('a real pantry can practice and come back to its own families', async ({ page }) => {
   await setUpPantry(page);
-  await button(page, 'Help').click();
+  await fromHome(page, 'Get help');
   await button(page, 'Practice with made-up families').click();
   await expect(page.getByRole('heading', { name: 'Three things to try' })).toBeVisible();
   await button(page, 'Leave practice').click();

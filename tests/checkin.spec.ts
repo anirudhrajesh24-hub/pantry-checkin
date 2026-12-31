@@ -56,3 +56,14 @@ test('"Checked in" makes way for the next family', async ({ page }) => {
   await page.keyboard.type('10');
   await expect(page.getByTestId('digit')).toHaveText(['1', '0', '', '']);
 });
+
+test('Home is one tap away right after a check-in, and leads back', async ({ page }) => {
+  await tapNumber(page, '1001');
+  await button(page, 'Check in').click();
+  await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
+  await button(page, 'Home').click();
+  await expect(page.getByRole('heading', { name: 'What do you need?' })).toBeVisible();
+  await page.getByRole('link', { name: /^Check families in/ }).click();
+  await expect(prompt(page)).toBeVisible();
+  await expect(page.getByText('Last: 1001')).toBeVisible();
+});

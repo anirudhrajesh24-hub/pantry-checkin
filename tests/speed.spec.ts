@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { button, prompt, setUpPantry, THURSDAY, typePin } from './helpers.ts';
+import { button, prompt, setUpPantry, THURSDAY, typePin, fromHome } from './helpers.ts';
 
 const FAMILIES = 2500;
 const VISITS = 26_000;
@@ -96,7 +96,7 @@ test('stays quick with 2,500 families and 26,000 visits', async ({ page }) => {
   const lookUp = await timeUntil(page, '2', 'Test Family 3492');
   await button(page, 'Not this family').click();
 
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await typePin(page, 'Coordinator PIN', '4821', 'Open');
   await page.getByRole('link', { name: 'Reports' }).click();
   await button(page, 'Choose dates').click();

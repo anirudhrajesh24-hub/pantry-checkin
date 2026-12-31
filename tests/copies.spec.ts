@@ -6,6 +6,7 @@ import {
   openPractice,
   setUpPantry,
   typePin,
+  fromHome,
 } from './helpers.ts';
 
 async function saveCopy(page: Page) {
@@ -89,7 +90,7 @@ test('practice copies are refused in a real pantry', async ({ page }) => {
   await expect(button(page, 'Set up my pantry')).toBeVisible();
 
   await setUpPantry(page);
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await typePin(page, 'Coordinator PIN', '4821', 'Open');
   await page.goto('/#copies');
   await choose(page, copy.path);
@@ -102,7 +103,7 @@ test('a coordinator is reminded after a week, and volunteers never are', async (
   await page.clock.install({ time: new Date('2027-01-07T11:00:00-05:00') });
   await setUpPantry(page);
   const openWithPin = async () => {
-    await button(page, 'Coordinator').click();
+    await fromHome(page, 'Coordinator');
     await typePin(page, 'Coordinator PIN', '4821', 'Open');
     await expect(page.getByRole('heading', { name: 'Families' })).toBeVisible();
   };
@@ -119,7 +120,7 @@ test('a coordinator is reminded after a week, and volunteers never are', async (
   await page.clock.setSystemTime(new Date('2027-01-14T11:00:00-05:00'));
   await page.goto('/');
   await page.reload();
-  await expect(button(page, 'Coordinator')).toBeVisible();
+  await expect(button(page, 'Home')).toBeVisible();
   await expect(reminder).toBeHidden();
   await openWithPin();
   await expect(reminder).toBeVisible();

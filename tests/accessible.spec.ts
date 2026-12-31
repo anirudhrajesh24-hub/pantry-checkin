@@ -1,6 +1,13 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
-import { button, openCoordinator, openPractice, prompt, tapNumber } from './helpers.ts';
+import {
+  button,
+  openCoordinator,
+  openPractice,
+  prompt,
+  tapNumber,
+  fromHome,
+} from './helpers.ts';
 
 /** WCAG AA rules, plus the stricter 7 to 1 contrast this site promises. */
 async function check(page: Page, screen: string) {
@@ -58,6 +65,9 @@ test('check-in screens', async ({ page }) => {
     await expect(prompt(page)).toBeHidden();
     await check(page, `help${topic}`);
   }
+  await page.goto('/#home');
+  await expect(page.getByRole('heading', { name: 'What do you need?' })).toBeVisible();
+  await check(page, 'home');
   await page.goto('/#practice');
   await expect(page.getByRole('heading', { name: 'Three things to try' })).toBeVisible();
   await check(page, 'things to try');
@@ -65,7 +75,7 @@ test('check-in screens', async ({ page }) => {
 
 test('coordinator screens', async ({ page }) => {
   await openPractice(page);
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await button(page, 'Forgot the PIN?').click();
   await check(page, 'forgot PIN');
   await page.goto('/#');

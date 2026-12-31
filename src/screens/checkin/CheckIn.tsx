@@ -132,14 +132,11 @@ export function CheckIn({ startWith = '' }: Props) {
     return digits && words.checkIn.typedSoFar(digits);
   };
   const count = visitsToday && <TodayCount visits={visitsToday} today={today} />;
-  const countAndCoordinator = (
+  const countAndHome = (
     <div className="checkin-corner">
       {count}
-      <Button icon="info" onClick={() => go('help')}>
-        {words.help.open}
-      </Button>
-      <Button icon="lock" onClick={() => go('families')}>
-        {words.checkIn.coordinator}
+      <Button icon="home" onClick={() => go('home')}>
+        {words.home.open}
       </Button>
     </div>
   );
@@ -186,7 +183,7 @@ export function CheckIn({ startWith = '' }: Props) {
   }
 
   return (
-    <Frame corner={countAndCoordinator} spoken={spoken()}>
+    <Frame corner={countAndHome} spoken={spoken()}>
       <div className="checkin">
         <section className="checkin-typed">
           {view.name === 'done' ? (

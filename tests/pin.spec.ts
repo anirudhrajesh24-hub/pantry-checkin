@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { button, openPractice, prompt, setUpPantry, typePin } from './helpers.ts';
+import {
+  button,
+  openPractice,
+  prompt,
+  setUpPantry,
+  typePin,
+  fromHome,
+} from './helpers.ts';
 
 test('set up a pantry, and it is still there after a reload', async ({ page }) => {
   await setUpPantry(page);
@@ -37,7 +44,7 @@ test('volunteers can not get past the PIN, even by typing an address', async ({
 
 test('wrong PINs slow down, and reloading does not help', async ({ page }) => {
   await setUpPantry(page);
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   for (let tries = 1; tries <= 4; tries += 1) {
     await typePin(page, 'Coordinator PIN', '1111', 'Open');
     await expect(page.getByRole('alert')).toContainText('not the PIN');
@@ -51,7 +58,7 @@ test('wrong PINs slow down, and reloading does not help', async ({ page }) => {
 
 test('a forgotten PIN can be replaced with the recovery code', async ({ page }) => {
   const code = await setUpPantry(page);
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await button(page, 'Forgot the PIN?').click();
   await page.getByLabel('Type your recovery code').fill('AAAA');
   await button(page, 'Next').click();
@@ -65,7 +72,7 @@ test('a forgotten PIN can be replaced with the recovery code', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Families' })).toBeVisible();
 
   await button(page, 'Back to check-in').click();
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await typePin(page, 'Coordinator PIN', '9876', 'Open');
   await expect(page.getByRole('heading', { name: 'Families' })).toBeVisible();
 });
@@ -73,7 +80,7 @@ test('a forgotten PIN can be replaced with the recovery code', async ({ page }) 
 test('coordinator screens lock after 10 minutes without use', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-01-07T10:30:00') });
   await openPractice(page);
-  await button(page, 'Coordinator').click();
+  await fromHome(page, 'Coordinator');
   await typePin(page, 'Coordinator PIN', '1234', 'Open');
   await expect(page.getByRole('heading', { name: 'Families' })).toBeVisible();
   await page.clock.fastForward('09:00');
