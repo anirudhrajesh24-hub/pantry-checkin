@@ -11,8 +11,8 @@
 .stepper-buttons button {
   width: 3.6rem;
   height: 3.6rem;
-  border: 2px solid var(--green);
-  border-radius: var(--round);
+  border: 2px solid var(--line);
+  border-radius: 50%;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -28,7 +28,7 @@
 }
 
 .stepper-buttons button:disabled {
-  border-color: var(--line);
+  border-color: var(--hair);
   color: var(--line);
   cursor: default;
 }

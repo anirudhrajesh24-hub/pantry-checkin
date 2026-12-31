@@ -23,9 +23,9 @@
 }
 
 .pick-option:has(:checked) {
-  background: var(--shade);
-  border: 3px solid var(--green);
-  font-weight: 700;
+  border-color: var(--green);
+  background: var(--mint);
+  font-weight: 650;
 }
 
 .pick-option input {

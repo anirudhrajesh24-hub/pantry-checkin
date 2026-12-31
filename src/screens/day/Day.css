@@ -4,14 +4,13 @@
   grid-template-columns: minmax(9rem, auto) 1fr;
   align-items: center;
   gap: 0.9rem 1.4rem;
-  padding: 1rem 1.4rem;
-  border: 2px solid var(--green);
-  border-radius: 1.1rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--round-large);
+  background: var(--ground);
 }
 
 .line-people {
   grid-row: 2 / 4;
-  color: var(--green);
   font-size: 5rem;
   font-weight: 700;
   line-height: 1;
@@ -23,4 +22,12 @@
 
 .line .button {
   grid-column: 2;
+}
+
+/* An upright tablet has no room for the words of the button beside the number. */
+@media (max-width: 850px) {
+  .line .button-huge {
+    padding-inline: 1.2rem;
+    font-size: 1.7rem;
+  }
 }
