@@ -396,6 +396,15 @@ export const en = {
     printCards: 'Print their cards',
     seeFamilies: 'See all families',
     needName: 'Choose which column has the name.',
+    undo: (file: string) => `Undo bringing in ${file}`,
+    undoExplained: (families: number, file: string) =>
+      `This takes out the ${count(families, 'family', 'families')} that came from ${file}. Families that have already visited stay, so your reports don't change.`,
+    undoYes: 'Yes, take them out',
+    undoNo: 'No, keep them',
+    undone: (removed: number) =>
+      `${count(removed, 'family was', 'families were')} taken out`,
+    undoneKept: (kept: number) =>
+      `${count(kept, 'family', 'families')} stayed, because they have already visited.`,
   },
 };
 
