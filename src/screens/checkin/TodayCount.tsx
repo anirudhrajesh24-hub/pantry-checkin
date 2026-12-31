@@ -8,7 +8,8 @@ export function TodayCount({ visits, today }: { visits: Visit[]; today: LocalDat
   const report = buildReport({ families: [], visits, from: today, to: today });
   return (
     <p className="today">
-      {words.checkIn.today}: <strong>{words.families(report.familiesServed)}</strong>,{' '}
+      {words.checkIn.today}: <strong>{words.families(report.familiesServed)}</strong>
+      <br />
       <strong>{words.people(countPeople(report.peopleServed))}</strong>
     </p>
   );

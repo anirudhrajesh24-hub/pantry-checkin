@@ -15,7 +15,10 @@
 }
 
 .frame-name {
+  /* A long pantry name wraps here, so the buttons beside it stay in place. */
+  flex: 1 1 11rem;
   font-size: var(--text-large);
+  line-height: 1.2;
   font-weight: 700;
 }
 
