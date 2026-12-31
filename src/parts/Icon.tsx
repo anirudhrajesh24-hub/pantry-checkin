@@ -5,6 +5,7 @@ const DRAWINGS = {
   undo: 'M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3',
   home: 'M3 12l9-9 9 9M5.5 10v11h13V10M10 21v-6h4v6',
   add: 'M12 4v16M4 12h16',
+  out: 'M4 12h16',
   back: 'M14 5l-7 7 7 7',
   search: 'M16 16l5 5M18 11a7 7 0 11-14 0 7 7 0 0114 0z',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',
@@ -12,6 +13,7 @@ const DRAWINGS = {
   info: 'M12 11v6M12 7v.5M22 12a10 10 0 11-20 0 10 10 0 0120 0z',
   clock: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0zM12 6v6l4 3',
   day: 'M4 5h16v16H4zM4 10h16M8 2v4M16 2v4',
+  box: 'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',
 } as const;
 
 export type IconName = keyof typeof DRAWINGS;
