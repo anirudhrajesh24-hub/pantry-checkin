@@ -289,4 +289,153 @@ export const es = {
     month: 'Una vez al mes',
     none: 'Sin límite',
   },
+
+  pin: {
+    chooseTitle: 'Elija un PIN de coordinación',
+    chooseExplained:
+      'De 4 a 6 números. Evita que los voluntarios entren a los informes, los datos de las familias y los ajustes.',
+    againTitle: 'Escriba el mismo PIN otra vez',
+    save: 'Guardar este PIN',
+    different: 'No coinciden. Elija su PIN otra vez.',
+    tooShort: 'Un PIN tiene de 4 a 6 números.',
+    typed: (digits: number) => `${count(digits, 'número escrito', 'números escritos')}`,
+    title: 'PIN de coordinación',
+    open: 'Abrir',
+    back: 'Volver al registro',
+    wrong: 'Ese no es el PIN. Intente otra vez.',
+    practicePin: (pin: string) => `El PIN de práctica es ${pin}.`,
+    wait: (time: string) => `Demasiados intentos. Intente otra vez a las ${time}.`,
+    forgot: '¿Olvidó el PIN?',
+  },
+
+  recovery: {
+    title: 'Imprima su código de recuperación',
+    explained:
+      'Si se olvida el PIN de coordinación, este código permite poner uno nuevo.',
+    once: 'Guárdelo en un lugar seguro, lejos de este dispositivo. Solo se muestra ahora.',
+    print: 'Imprimir el código',
+    done: 'Ya tengo una copia',
+    forgotTitle: 'Poner un PIN nuevo',
+    type: 'Escriba su código de recuperación',
+    typeHint: 'Tiene 12 letras y números, y se imprimió cuando se creó el PIN.',
+    wrong: 'Ese no es el código de recuperación. Revíselo e intente otra vez.',
+  },
+
+  settings: {
+    title: 'Ajustes',
+    change: 'Cambiar',
+    close: 'Cerrar',
+    limit: 'Cada cuánto puede venir una familia',
+    newName: 'Nombre nuevo de la despensa',
+    save: 'Guardar',
+    saved: 'Guardado',
+    openTitle: 'Días y horas',
+    openExplained:
+      'Se imprimen en las tarjetas, para que las familias sepan cuándo venir.',
+    opensAt: 'Abre a las',
+    closesAt: 'Cierra a las',
+    notSet: 'Sin elegir',
+    volunteersTitle: 'Los voluntarios pueden agregar familias',
+    volunteersExplained:
+      'Pone un botón "Agregar una familia nueva" en el registro, donde se busca por nombre. Los voluntarios siguen sin poder ver ni cambiar los datos de otras familias.',
+    volunteersAdd: 'Permitir que los voluntarios agreguen familias',
+    yes: 'Sí',
+    no: 'No',
+    languagesTitle: 'Idiomas que hablan las familias',
+    languagesExplained: 'Un idioma en cada línea',
+    pinTitle: 'PIN de coordinación',
+    pinExplained:
+      'El PIN evita que los voluntarios entren a las pantallas de coordinación. No cifra los datos guardados, así que ponga también una contraseña en este dispositivo.',
+    pinPractice: 'El PIN de práctica no cambia, para que cualquiera pueda probarlo.',
+    pinChange: 'Cambiar el PIN',
+    copiesTitle: 'Copias guardadas',
+    copiesOpen: 'Guardar una copia o recuperar una',
+    newVersion:
+      'Hay una versión nueva de este sitio. Sus familias y visitas quedan como están.',
+    updateNow: 'Actualizar ahora',
+    keepTitle: 'Protegido para que no se borre',
+    keepYes: 'Sí',
+    keepNo: 'No es seguro',
+    keepYesExplained:
+      'El navegador aceptó no borrar sus familias y visitas por su cuenta. Alguien todavía puede borrarlas a mano, así que siga guardando copias.',
+    keepNoExplained:
+      'Este navegador no ha prometido conservar sus datos si el dispositivo se queda sin espacio. Suele ayudar agregar este sitio a la pantalla de inicio o instalarlo. Guarde una copia cada semana.',
+    keepAsk: 'Preguntar otra vez al navegador',
+  },
+
+  bringIn: {
+    title: 'Traiga su lista de familias',
+    explained:
+      'Elija un archivo de Excel (.xlsx) o CSV. No se guarda nada hasta que usted lo revise.',
+    firstRow: 'La primera fila debe tener los títulos, como Nombre y Adultos.',
+    choose: 'Elegir un archivo',
+    fileProblems: {
+      oldExcel:
+        'Este es un archivo de Excel antiguo (.xls). Ábralo en Excel, elija Archivo, luego Guardar como, y escoja "Libro de Excel (.xlsx)". Después elija aquí el archivo nuevo.',
+      unreadable:
+        'No pudimos leer este archivo. Puede estar dañado, tener contraseña o no ser una lista. Elija un archivo .xlsx o .csv.',
+      empty:
+        'Este archivo no tiene familias. Necesita una fila de títulos y después una familia en cada fila.',
+    },
+    matchTitle: '¿Está bien?',
+    matchExplained: 'Adivinamos qué hay en cada columna. Cambie las que estén mal.',
+    columns: {
+      id: 'Número de familia',
+      name: 'Nombre, o apellido',
+      firstName: 'Primer nombre',
+      adults: 'Adultos',
+      children: 'Niños',
+      seniors: 'Mayores',
+      people: 'Total de personas, si no hay edades',
+      phone: 'Teléfono',
+      address: 'Dirección o código postal',
+      language: 'Idioma preferido',
+      notes: 'Notas',
+      joinedOn: 'Fecha en que empezó',
+    },
+    noColumn: 'No está en mi archivo',
+    untitled: (number: number) => `Columna ${number}`,
+    example: (text: string) =>
+      text ? `Por ejemplo: ${text}` : 'Esta columna está vacía',
+    otherFile: 'Elegir otro archivo',
+    ready: (number: number) =>
+      count(number, 'familia está lista', 'familias están listas'),
+    stuck: (number: number) =>
+      `${count(number, 'fila no puede', 'filas no pueden')} entrar. Aparecen primero. Puede corregir el archivo y elegirlo otra vez, o seguir sin ellas.`,
+    save: (number: number) => `Traer ${count(number, 'familia', 'familias')}`,
+    backToColumns: 'Volver a las columnas',
+    rowTitle: 'Fila',
+    nameTitle: 'Nombre',
+    peopleTitle: 'Personas',
+    noteTitle: 'Qué debe saber',
+    leftOut: 'No entra.',
+    problems: {
+      noName: 'Falta el nombre.',
+      noPeople: 'No dice cuántas personas hay en la familia.',
+      badCount: 'El número de personas no parece correcto.',
+      badNumber: 'El número de familia debe tener 4 cifras.',
+      numberTwice: 'Este número está más de una vez en el archivo.',
+      numberTaken: 'Una familia de aquí ya tiene este número.',
+    },
+    notes: {
+      zerosAdded: 'Se pusieron otra vez los ceros al principio del número.',
+      countedAsAdults:
+        'No hay edades, así que todos cuentan como adultos hasta que lo cambie.',
+      dateLeftOut: 'No pudimos leer la fecha en que empezó, así que queda vacía.',
+      newNumber: 'Recibirá el siguiente número libre.',
+    },
+    done: (number: number) =>
+      `${count(number, 'familia está', 'familias están')} en su lista`,
+    printCards: 'Imprimir sus tarjetas',
+    seeFamilies: 'Ver todas las familias',
+    needName: 'Elija qué columna tiene el nombre.',
+    undo: (file: string) => `Deshacer la lista de ${file}`,
+    undoExplained: (families: number, file: string) =>
+      `Esto quita ${count(families, 'familia que vino', 'familias que vinieron')} de ${file}. Las familias que ya han venido se quedan, para que sus informes no cambien.`,
+    undoYes: 'Sí, quitarlas',
+    undoNo: 'No, dejarlas',
+    undone: (removed: number) => `Se quitaron ${count(removed, 'familia', 'familias')}`,
+    undoneKept: (kept: number) =>
+      `${count(kept, 'familia se quedó', 'familias se quedaron')}, porque ya han venido.`,
+  },
 } satisfies Partial<Words>;
