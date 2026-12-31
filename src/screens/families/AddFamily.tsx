@@ -24,7 +24,7 @@ export function AddFamily() {
         ) : (
           <>
             <h1>{words.addTitle}</h1>
-            <FamilyForm onSave={(details) => void save(details)} />
+            <FamilyForm onSave={save} />
           </>
         )}
       </div>

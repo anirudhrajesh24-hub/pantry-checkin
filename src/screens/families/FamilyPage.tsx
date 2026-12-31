@@ -46,7 +46,7 @@ export function FamilyPage({ id }: { id: string }) {
             </>
           )}
           {changesSaved && <GoodNews>{words.familyPage.changesSaved}</GoodNews>}
-          <FamilyForm family={family} onSave={(details) => void save(details)} />
+          <FamilyForm family={family} onSave={save} />
           <section className="family-card">
             <h2>{words.familyPage.card}</h2>
             <FamilyCard family={family} />

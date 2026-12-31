@@ -36,7 +36,7 @@ const AGE_GROUPS = ['adults', 'children', 'seniors'] as const;
 interface Props {
   /** The family being changed. Leave it out to add a new one. */
   family?: Family;
-  onSave: (details: FamilyDetails) => void;
+  onSave: (details: FamilyDetails) => Promise<void>;
 }
 
 /** Only what the form can change, so saving never touches anything else. */
@@ -55,6 +55,7 @@ export function FamilyForm({ family, onSave }: Props) {
   const tidy = tidied(details);
   const [twins, setTwins] = useState<Family[]>([]);
 
+  const saving = useRef(false);
   const nameBox = useRef<HTMLInputElement>(null);
 
   // Nothing is pointed out until someone tries to save.
@@ -67,10 +68,22 @@ export function FamilyForm({ family, onSave }: Props) {
     if (!tidy.name) nameBox.current?.focus();
     if (!tidy.name || countPeople(details.household) === 0) return;
 
+    // A double tap on Save must not add the same family twice.
+    if (saving.current) return;
+    saving.current = true;
     const others = (await pantry.listFamilies()).filter(({ id }) => id !== family?.id);
     const found = findTwins(others, tidy.name, tidy.phone);
     if (found.length > 0) setTwins(found);
-    else onSave(tidy);
+    else await onSave(tidy);
+    saving.current = false;
+  };
+
+  const saveAnyway = async () => {
+    if (saving.current) return;
+    saving.current = true;
+    await onSave(tidy);
+    saving.current = false;
+    setTwins([]);
   };
 
   if (twins.length > 0) {
@@ -88,7 +101,7 @@ export function FamilyForm({ family, onSave }: Props) {
           <Button look="main" icon="back" autoFocus onClick={() => setTwins([])}>
             {words.goBack}
           </Button>
-          <Button onClick={() => onSave(tidy)}>
+          <Button onClick={() => void saveAnyway()}>
             {family ? words.saveChanges : words.saveAnyway}
           </Button>
         </div>
