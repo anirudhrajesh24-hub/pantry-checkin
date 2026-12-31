@@ -579,6 +579,10 @@ export const en = {
       name: 'Flyer',
       about: 'Print your next distribution days, or copy them into a text message.',
     },
+    stock: {
+      name: 'Inventory',
+      about: 'Count what comes in and goes out, and see what is running low.',
+    },
   },
 
   hours: {
@@ -657,6 +661,38 @@ export const en = {
     copied: 'Copied',
     cannotCopy: 'This browser did not let us copy. Select the words above and copy them.',
     noneLeft: 'Choose at least one day.',
+  },
+
+  stock: {
+    runningLow: (names: string) => `Running low: ${names}`,
+    low: 'Running low',
+    left: (amount: number) => `${amount.toLocaleString('en-US')} left`,
+    none: 'Nothing is counted yet. Add the first item.',
+    add: 'Add an item',
+    itemName: 'What is it?',
+    nameMissing: 'Type what it is.',
+    nameTaken: 'That item is already in the list.',
+    startWith: 'How many do you have now?',
+    lowBelow: 'Tell me when there are fewer than',
+    lowHint: 'Leave it empty if you never want to be told.',
+    save: 'Save this item',
+    saveChanges: 'Save changes',
+    howMany: 'How many?',
+    cameIn: 'Came in',
+    wentOut: 'Went out',
+    needAmount: 'Type a whole number, such as 12.',
+    tooMany: (left: number) => `There are only ${left.toLocaleString('en-US')} left.`,
+    history: 'Latest changes',
+    movedIn: (amount: number) => `${amount.toLocaleString('en-US')} came in`,
+    movedOut: (amount: number) => `${amount.toLocaleString('en-US')} went out`,
+    change: 'Change this item',
+    remove: 'Stop counting this item',
+    removeQuestion: (name: string) => `Stop counting ${name}?`,
+    removeExplained:
+      'It is taken off the list, along with everything that came in and went out. This cannot be undone.',
+    yesRemove: 'Yes, take it off',
+    keep: 'No, keep it',
+    back: 'Back to the list',
   },
 };
 

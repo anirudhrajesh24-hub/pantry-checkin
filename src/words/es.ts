@@ -585,6 +585,10 @@ export const es = {
       name: 'Volante',
       about: 'Imprima los próximos días de reparto o cópielos en un mensaje de texto.',
     },
+    stock: {
+      name: 'Inventario',
+      about: 'Cuente lo que entra y sale, y vea qué se está acabando.',
+    },
   },
 
   hours: {
@@ -664,5 +668,37 @@ export const es = {
     cannotCopy:
       'El navegador no permitió copiar. Seleccione el texto de arriba y cópielo.',
     noneLeft: 'Elija al menos un día.',
+  },
+
+  stock: {
+    runningLow: (names: string) => `Se está acabando: ${names}`,
+    low: 'Se está acabando',
+    left: (amount: number) => `Quedan ${amount.toLocaleString('es-US')}`,
+    none: 'Todavía no se cuenta nada. Agregue el primer artículo.',
+    add: 'Agregar un artículo',
+    itemName: '¿Qué es?',
+    nameMissing: 'Escriba qué es.',
+    nameTaken: 'Ese artículo ya está en la lista.',
+    startWith: '¿Cuántos tiene ahora?',
+    lowBelow: 'Avisarme cuando haya menos de',
+    lowHint: 'Déjelo vacío si nunca quiere un aviso.',
+    save: 'Guardar este artículo',
+    saveChanges: 'Guardar cambios',
+    howMany: '¿Cuántos?',
+    cameIn: 'Entraron',
+    wentOut: 'Salieron',
+    needAmount: 'Escriba un número entero, como 12.',
+    tooMany: (left: number) => `Solo quedan ${left.toLocaleString('es-US')}.`,
+    history: 'Últimos cambios',
+    movedIn: (amount: number) => `Entraron ${amount.toLocaleString('es-US')}`,
+    movedOut: (amount: number) => `Salieron ${amount.toLocaleString('es-US')}`,
+    change: 'Cambiar este artículo',
+    remove: 'Dejar de contar este artículo',
+    removeQuestion: (name: string) => `¿Dejar de contar ${name}?`,
+    removeExplained:
+      'Se quita de la lista, junto con todo lo que entró y salió. Esto no se puede deshacer.',
+    yesRemove: 'Sí, quitarlo',
+    keep: 'No, dejarlo',
+    back: 'Volver a la lista',
   },
 } satisfies Words;
