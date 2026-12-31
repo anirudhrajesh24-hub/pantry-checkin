@@ -58,6 +58,10 @@ export const en = {
     familyNumber: (id: string) => `Number ${id}`,
     checkIn: 'Check in',
     checkedIn: 'Checked in',
+    /** Only a screen reader hears these. */
+    typedSoFar: (digits: string) => `Typed ${[...digits].join(' ')}`,
+    checkedInFamily: (name: string) => `Checked in ${name}`,
+    foundFamily: (name: string, people: string) => `${name}, ${people}`,
     last: (id: string, time: string) => `Last: ${id}, checked in at ${time}`,
     undo: 'Undo',
     undone: (id: string) => `Undone. ${id} is not checked in.`,

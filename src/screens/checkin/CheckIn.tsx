@@ -5,7 +5,12 @@ import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { ID_LENGTH } from '../../rules/familyId.ts';
-import type { Family, LocalDate, Visit } from '../../rules/types.ts';
+import {
+  countPeople,
+  type Family,
+  type LocalDate,
+  type Visit,
+} from '../../rules/types.ts';
 import { alreadyCame, limitSpan, type VisitLimit } from '../../rules/visitLimit.ts';
 import { useToday } from '../../useToday.ts';
 import { formatDay } from '../../words/format.ts';
@@ -104,6 +109,15 @@ export function CheckIn() {
     return () => clearTimeout(timer);
   }, [view]);
 
+  /** What just changed, for someone who can't see it. Warnings announce themselves. */
+  const spoken = () => {
+    if (view.name === 'done') return words.checkIn.checkedInFamily(view.family.name);
+    if (view.name === 'found') {
+      const { name, household } = view.family;
+      return words.checkIn.foundFamily(name, words.people(countPeople(household)));
+    }
+    return digits && words.checkIn.typedSoFar(digits);
+  };
   const count = <TodayCount visits={visitsToday} today={today} />;
 
   if (view.name === 'found') {
@@ -125,7 +139,7 @@ export function CheckIn() {
       setView({ name: 'done', family, visitId });
     };
     return (
-      <Frame corner={count}>
+      <Frame corner={count} spoken={spoken()}>
         <FamilyFound
           family={family}
           warning={warning}
@@ -138,7 +152,7 @@ export function CheckIn() {
 
   if (view.name === 'finding') {
     return (
-      <Frame corner={count}>
+      <Frame corner={count} spoken={spoken()}>
         <FindFamily
           onPick={(id) => void lookUp(id).then((found) => found && setView(found))}
           onBack={() => setView({ name: 'typing' })}
@@ -148,7 +162,7 @@ export function CheckIn() {
   }
 
   return (
-    <Frame corner={count}>
+    <Frame corner={count} spoken={spoken()}>
       <div className="checkin">
         <section className="checkin-typed">
           {view.name === 'done' ? (
