@@ -141,6 +141,7 @@ export const en = {
     keepComing: 'No, go back',
     isNotComing: 'Not coming anymore',
     bringBack: 'Bring them back',
+    card: 'Their card',
   },
 };
 

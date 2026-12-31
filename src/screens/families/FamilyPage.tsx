@@ -10,6 +10,8 @@ import { GoodNews } from '../../parts/GoodNews.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { NotComing } from './NotComing.tsx';
 import { Button } from '../../parts/Button.tsx';
+import { FamilyCard } from '../../parts/FamilyCard.tsx';
+import './FamilyPage.css';
 
 export function FamilyPage({ id }: { id: string }) {
   const words = useWords();
@@ -42,6 +44,10 @@ export function FamilyPage({ id }: { id: string }) {
           )}
           {changesSaved && <GoodNews>{words.familyPage.changesSaved}</GoodNews>}
           <FamilyForm family={family} onSave={(details) => void save(details)} />
+          <section className="family-card">
+            <h2>{words.familyPage.card}</h2>
+            <FamilyCard family={family} />
+          </section>
           {!family.notComing && <NotComing family={family} />}
         </div>
       )}

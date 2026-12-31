@@ -1,0 +1,13 @@
+.family-card {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--ink);
+}
+
+.family-card .card {
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+}
