@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  askToKeepData,
   openPantry,
   openPractice,
   type Pantry,
@@ -47,6 +48,7 @@ export function App() {
     const real = openPantry('real');
     const code = await real.setLock(pin);
     await real.saveSettings(settings);
+    void askToKeepData();
     return code;
   };
 
