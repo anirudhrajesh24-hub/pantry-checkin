@@ -476,6 +476,17 @@ export const en = {
     already:
       'Always open it from the Home Screen. The one in Safari is a separate copy and will not show your families.',
   },
+
+  trouble: {
+    title: 'Something went wrong',
+    full: 'This device is out of space, so nothing more can be saved. Delete some photos or files, then try again.',
+    noStorage:
+      'This browser will not let the site save anything. That often happens in a private window. Open the site in a normal window and try again.',
+    unknown: 'The site ran into a problem.',
+    lastThing:
+      'The last thing you did may not be saved. Everything before it is still here.',
+    reload: 'Try again',
+  },
 };
 
 export type Words = typeof en;
