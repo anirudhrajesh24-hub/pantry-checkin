@@ -1,25 +1,32 @@
-.checkedin {
-  display: grid;
-  justify-items: center;
-  gap: 0.6rem;
-  max-width: 24rem;
-  padding: 1rem 1.6rem 1.4rem;
-  border: 4px solid var(--green);
-  border-radius: 0.4rem;
-  text-align: center;
-}
-
-.checkedin-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--green);
-  font-size: var(--name);
-}
-
 .checkedin-name {
   font-size: var(--title);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+/* Like a rubber stamp on the card. */
+.stamp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+  padding: 0.5rem 1.3rem;
+  border: 5px solid var(--green);
+  border-radius: 0.6rem;
+  font-size: var(--name);
+  rotate: -4deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: stamp 0.22s ease-in;
+  }
+
+  @keyframes stamp {
+    from {
+      scale: 1.7;
+      opacity: 0;
+    }
+  }
 }

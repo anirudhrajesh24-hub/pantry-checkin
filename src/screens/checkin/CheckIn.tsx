@@ -16,6 +16,8 @@ import { useToday } from '../../useToday.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
 import { go } from '../../route.ts';
+import { FoodRow } from '../../parts/pictures/Food.tsx';
+import { CardOnTable } from './CardOnTable.tsx';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
@@ -27,6 +29,8 @@ import { TodayCount } from './TodayCount.tsx';
 import { useScannerGuard } from './useScannerGuard.ts';
 import { useSettled } from './useSettled.ts';
 import { useNumberKeys } from './useNumberKeys.ts';
+
+const ON_THE_CARD = ['can', 'carrot', 'milk', 'bread', 'apple'] as const;
 
 /** How long "Checked in" stays if nobody types. */
 const DONE_MESSAGE_MS = 4000;
@@ -189,9 +193,15 @@ export function CheckIn({ startWith = '' }: Props) {
             <CheckedIn family={view.family} />
           ) : (
             <>
-              <h1>{words.checkIn.prompt}</h1>
-              <NumberDisplay digits={digits} />
-              {view.noFamily && <Notice>{words.checkIn.noFamily(view.noFamily)}</Notice>}
+              {/* An explanation is worth more than a picture, so it takes its place. */}
+              {view.noFamily ? (
+                <Notice>{words.checkIn.noFamily(view.noFamily)}</Notice>
+              ) : (
+                <FoodRow foods={ON_THE_CARD} />
+              )}
+              <CardOnTable top={<h1>{words.checkIn.prompt}</h1>}>
+                <NumberDisplay digits={digits} />
+              </CardOnTable>
             </>
           )}
         </section>

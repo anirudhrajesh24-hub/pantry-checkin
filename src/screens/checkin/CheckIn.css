@@ -17,15 +17,24 @@
 .checkin-typed {
   display: grid;
   justify-items: center;
-  gap: 1rem;
+  width: min(100%, 25rem);
   text-align: center;
+}
+
+/* The food stands on the top edge of the card, like on a shelf. */
+.checkin-typed .food {
+  --food: 4.6rem;
+}
+
+.checkin-typed .notice {
+  margin-bottom: 0.8rem;
 }
 
 /* Wide, short screens put the number pad beside the number, so nothing scrolls. */
 @media (min-width: 850px) and (max-height: 900px) {
   .checkin {
     /* A fixed width, so the number pad never moves when a message appears. */
-    grid-template-columns: 24rem auto;
+    grid-template-columns: 25rem auto;
     column-gap: 3rem;
     align-items: center;
   }
@@ -41,6 +50,21 @@
 
   .checkin > .button {
     align-self: start;
+  }
+}
+
+/* An upright tablet needs the height for the number pad. */
+@media (max-height: 1100px) and (orientation: portrait) {
+  .checkin {
+    gap: 1.1rem;
+  }
+
+  .checkin-typed .food {
+    display: none;
+  }
+
+  .checkin-typed .idcard-body {
+    min-height: 0;
   }
 }
 
