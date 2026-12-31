@@ -63,10 +63,10 @@ const TOWNS = ['Ferncliff', 'Maple Hollow', 'Stonebrook', 'East Ferncliff'];
 const AREA_CODES = ['610', '484', '215'];
 const NOTES = [
   'No peanuts',
-  'Diabetic',
+  'Low sugar',
   'No pork',
   'Needs help carrying',
-  'Baby formula',
+  'Needs baby formula',
   'No cooking stove',
   'Vegetarian',
 ];
