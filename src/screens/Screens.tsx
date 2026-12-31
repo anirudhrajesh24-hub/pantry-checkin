@@ -16,6 +16,7 @@ import { Settings } from './settings/Settings.tsx';
 import { ChangePin } from './settings/ChangePin.tsx';
 import { BringIn } from './bringin/BringIn.tsx';
 import { Copies } from './copies/Copies.tsx';
+import { Help } from './help/Help.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
   switch (screen) {
@@ -45,6 +46,7 @@ function Screen() {
   const forCoordinators = coordinatorScreen(screen, detail);
   if (forCoordinators) return <Coordinator>{forCoordinators}</Coordinator>;
   if (screen === 'add' && volunteersAdd) return <AddFamily volunteer />;
+  if (screen === 'help') return <Help topic={detail} />;
   if (screen === 'practice') return <ThingsToTry />;
   // An address we don't know is safest treated as the check-in screen.
   return <CheckIn startWith={isFamilyId(detail) ? detail : ''} />;

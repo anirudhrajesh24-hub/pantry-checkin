@@ -488,6 +488,25 @@ export const en = {
       'The last thing you did may not be saved. Everything before it is still here.',
     reload: 'Try again',
   },
+
+  help: {
+    open: 'Help',
+    title: 'How to',
+    allTopics: 'More help',
+    topics: [
+      {
+        key: 'checkin',
+        title: 'Check a family in',
+        steps: [
+          'Type the 4 digits on their card. You can also scan the card.',
+          'Look at the name. If it is right, press the big green Check in button.',
+          'If you made a mistake, press Undo at the bottom of the screen.',
+          'No card? Press "Find by name or phone" and type their last name.',
+          'If it says they already came, press Go back, or ask your coordinator before you choose "Check in anyway".',
+        ],
+      },
+    ],
+  },
 };
 
 export type Words = typeof en;

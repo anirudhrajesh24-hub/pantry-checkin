@@ -1,0 +1,16 @@
+.help-topics {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.help-topics a {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: var(--text-large);
+  font-weight: 700;
+}

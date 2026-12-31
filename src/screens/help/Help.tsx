@@ -1,0 +1,47 @@
+import { Button } from '../../parts/Button.tsx';
+import { Frame } from '../../parts/Frame.tsx';
+import { go } from '../../route.ts';
+import { useWords } from '../../words/index.ts';
+import './Help.css';
+
+/** Volunteers can open this too, so nothing here shows a real family. */
+export function Help({ topic }: { topic: string }) {
+  const { help: words, tabs } = useWords();
+  const open = words.topics.find(({ key }) => key === topic);
+  return (
+    <Frame
+      corner={
+        <Button icon="back" onClick={() => go('')}>
+          {tabs.checkIn}
+        </Button>
+      }
+    >
+      <div className="page">
+        {open ? (
+          <>
+            <h1>{open.title}</h1>
+            <ol className="steps">
+              {open.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <div className="actions">
+              <Button onClick={() => go('help')}>{words.allTopics}</Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h1>{words.title}</h1>
+            <ul className="help-topics">
+              {words.topics.map(({ key, title }) => (
+                <li key={key}>
+                  <a href={`#help/${key}`}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </Frame>
+  );
+}

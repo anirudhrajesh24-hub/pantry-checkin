@@ -131,6 +131,9 @@ export function CheckIn({ startWith = '' }: Props) {
   const countAndCoordinator = (
     <div className="checkin-corner">
       {count}
+      <Button icon="info" onClick={() => go('help')}>
+        {words.help.open}
+      </Button>
       <Button icon="lock" onClick={() => go('families')}>
         {words.checkIn.coordinator}
       </Button>
