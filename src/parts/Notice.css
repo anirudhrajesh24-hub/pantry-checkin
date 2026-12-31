@@ -1,0 +1,12 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 24rem;
+  padding: 0.7rem 1rem;
+  border: 3px solid var(--amber-line);
+  border-radius: 0.4rem;
+  background: var(--amber);
+  font-weight: 700;
+  text-align: left;
+}

@@ -40,6 +40,8 @@ export const en = {
   checkIn: {
     today: 'Today',
     prompt: "Type the family's number",
+    noFamily: (id: string) =>
+      `No family has the number ${id}. Check the card and try again.`,
     familyNumber: (id: string) => `Number ${id}`,
     checkIn: 'Check in',
     checkedIn: 'Checked in',

@@ -2,6 +2,7 @@ import { type ComponentProps, useCallback, useEffect, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
 import { Frame } from '../../parts/Frame.tsx';
+import { Notice } from '../../parts/Notice.tsx';
 import { ID_LENGTH } from '../../rules/familyId.ts';
 import type { Family, Visit } from '../../rules/types.ts';
 import { useToday } from '../../useToday.ts';
@@ -21,7 +22,7 @@ const DONE_MESSAGE_MS = 4000;
 
 /** What is on the check-in screen right now. */
 type View =
-  | { name: 'typing' }
+  | { name: 'typing'; noFamily?: string }
   // The visit's id is made here, so pressing Check in twice still saves one visit.
   | { name: 'found'; family: Family; visitId: string }
   | { name: 'done'; family: Family; visitId: string };
@@ -68,6 +69,8 @@ export function CheckIn() {
       setDigits('');
       if (family) {
         setView({ name: 'found', family, visitId: crypto.randomUUID() });
+      } else {
+        setView({ name: 'typing', noFamily: digits });
       }
     });
     return () => {
@@ -111,6 +114,7 @@ export function CheckIn() {
             <>
               <h1>{words.checkIn.prompt}</h1>
               <NumberDisplay digits={digits} />
+              {view.noFamily && <Notice>{words.checkIn.noFamily(view.noFamily)}</Notice>}
             </>
           )}
         </section>
