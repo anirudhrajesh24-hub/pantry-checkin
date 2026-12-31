@@ -37,6 +37,8 @@ export interface Visit {
   undoneAt: string | null;
   /** True when a volunteer chose "Check in anyway". */
   anyway: boolean;
+  /** From the first digit to Check in. Missing if the family was found by name. */
+  seconds?: number | undefined;
 }
 
 /** What a person fills in. The number and join date are filled in for them. */

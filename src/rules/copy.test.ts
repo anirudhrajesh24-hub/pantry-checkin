@@ -28,6 +28,7 @@ test('a copy with anything wrong in it is refused', () => {
     { ...good, families: [{ ...family, household: { adults: -1 } }] },
     { ...good, visits: [{ ...visit, date: '2027-02-30' }] },
     { ...good, visits: [{ ...visit, at: 'yesterday' }] },
+    { ...good, visits: [{ ...visit, seconds: 'fast' }] },
     { ...good, shifts: [{ id: 's1', name: 'Rosa Vega' }] },
   ];
   for (const contents of bad) expect(isCopyContents(contents)).toBe(false);

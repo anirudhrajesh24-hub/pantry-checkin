@@ -55,7 +55,8 @@ function isVisit(value: unknown): value is Visit {
     isDay(value.date) &&
     isHousehold(value.household) &&
     (value.undoneAt === null || isMoment(value.undoneAt)) &&
-    typeof value.anyway === 'boolean'
+    typeof value.anyway === 'boolean' &&
+    (value.seconds === undefined || Number(value.seconds) >= 0)
   );
 }
 
