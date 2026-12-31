@@ -41,8 +41,9 @@ export function App() {
     setPlace(await openPractice(new Date()));
   };
 
-  const finishSetup = async (settings: Settings) => {
+  const finishSetup = async (settings: Settings, pin: string) => {
     const real = openPantry('real');
+    await real.setLock(pin);
     await real.saveSettings(settings);
     go('');
     setPlace(real);
@@ -81,7 +82,7 @@ export function App() {
   if (place === 'setup') {
     return (
       <Setup
-        onDone={(settings) => void finishSetup(settings)}
+        onDone={(settings, pin) => void finishSetup(settings, pin)}
         onBack={() => setPlace('welcome')}
       />
     );

@@ -264,6 +264,17 @@ export const en = {
     month: 'Once a month',
     none: 'No limit',
   },
+
+  pin: {
+    chooseTitle: 'Choose a coordinator PIN',
+    chooseExplained:
+      '4 to 6 numbers. It keeps volunteers out of reports, family details and settings.',
+    againTitle: 'Type the same PIN again',
+    save: 'Save this PIN',
+    different: 'Those two did not match. Choose your PIN again.',
+    tooShort: 'A PIN has 4 to 6 numbers.',
+    typed: (digits: number) => `${count(digits, 'digit', 'digits')} typed`,
+  },
 };
 
 export type Words = typeof en;
