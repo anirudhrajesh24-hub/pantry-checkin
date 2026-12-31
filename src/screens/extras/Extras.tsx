@@ -19,6 +19,14 @@ export function Extras() {
             about={words.hours.summary}
           />
         )}
+        {extraTools.includes('flyer') && (
+          <Way
+            to="extras/flyer"
+            icon="print"
+            title={words.tools.flyer.name}
+            about={words.tools.flyer.about}
+          />
+        )}
       </div>
     </CoordinatorFrame>
   );

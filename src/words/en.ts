@@ -575,6 +575,10 @@ export const en = {
       about:
         'Count the people in line, and see how many families came each hour. No names, so volunteers can use it too.',
     },
+    flyer: {
+      name: 'Flyer',
+      about: 'Print your next distribution days, or copy them into a text message.',
+    },
   },
 
   hours: {
@@ -630,6 +634,29 @@ export const en = {
     average: 'Average check-in',
     averageMeaning: 'From the first digit typed to pressing Check in',
     seconds: (seconds: number) => count(seconds, 'second', 'seconds'),
+  },
+
+  flyer: {
+    title: 'Flyer of your next days',
+    noDays:
+      'Choose which days you are open first. They are in Settings, under "Days and hours".',
+    openSettings: 'Open Settings',
+    which: 'Which days?',
+    whichExplained: 'Take off any day you are closed, such as a holiday.',
+    place: 'Where is the pantry?',
+    placeHint: 'Printed on the flyer. Such as a street address.',
+    comeOn: 'Come for groceries on any of these days',
+    hours: (from: string, to: string) => `${from} to ${to}`,
+    print: 'Print the flyer',
+    message: 'Short version, for a text message',
+    messageHint:
+      'This site never sends messages. Copy it, then paste it where you want it.',
+    text: (pantry: string, days: string, hours: string, place: string) =>
+      `${pantry} is open ${days}, ${hours}.${place && ` ${place}`}`,
+    copy: 'Copy the words',
+    copied: 'Copied',
+    cannotCopy: 'This browser did not let us copy. Select the words above and copy them.',
+    noneLeft: 'Choose at least one day.',
   },
 };
 

@@ -65,3 +65,18 @@ export function formatOpenTimes(words: Words, settings: Settings): string {
 export function formatHour(words: Words, hour: number): string {
   return new Date(2027, 0, 3, hour).toLocaleTimeString(words.locale, { hour: 'numeric' });
 }
+
+/** "10:00 AM to 12:00 PM" */
+export function formatHours(words: Words, { opensAt, closesAt }: Settings): string {
+  const time = (clock: string) => formatTime(words, `2027-01-03T${clock}`);
+  return words.flyer.hours(time(opensAt), time(closesAt));
+}
+
+/** "Tue, Jan 5" */
+export function formatShortDay(words: Words, date: LocalDate): string {
+  return atNoon(date).toLocaleDateString(words.locale, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+}

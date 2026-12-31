@@ -1,7 +1,7 @@
 import type { VisitLimit } from './visitLimit.ts';
 
 /** More than most pantries need, so each is off until a coordinator turns it on. */
-export const EXTRA_TOOLS = ['hours', 'day'] as const;
+export const EXTRA_TOOLS = ['hours', 'day', 'flyer'] as const;
 export type ExtraTool = (typeof EXTRA_TOOLS)[number];
 
 export interface Settings {
@@ -17,6 +17,8 @@ export interface Settings {
   /** Off unless a coordinator turns it on. */
   volunteersAdd: boolean;
   extraTools: ExtraTool[];
+  /** Where the pantry is, for the flyer. Asked for only there. */
+  place: string;
 }
 
 /** Setup asks for as little as it can. Everything else starts like this. */
@@ -37,4 +39,5 @@ export const DEFAULT_SETTINGS: Settings = {
   ],
   volunteersAdd: false,
   extraTools: [],
+  place: '',
 };

@@ -581,6 +581,10 @@ export const es = {
       about:
         'Cuente las personas en la fila y vea cuántas familias vinieron cada hora. No muestra nombres, así que los voluntarios también pueden usarla.',
     },
+    flyer: {
+      name: 'Volante',
+      about: 'Imprima los próximos días de reparto o cópielos en un mensaje de texto.',
+    },
   },
 
   hours: {
@@ -637,5 +641,28 @@ export const es = {
     average: 'Registro promedio',
     averageMeaning: 'Desde el primer número hasta presionar Registrar',
     seconds: (seconds: number) => count(seconds, 'segundo', 'segundos'),
+  },
+
+  flyer: {
+    title: 'Volante de los próximos días',
+    noDays: 'Primero elija qué días abren. Está en Ajustes, en "Días y horas".',
+    openSettings: 'Abrir Ajustes',
+    which: '¿Qué días?',
+    whichExplained: 'Quite los días en que no abren, como un día feriado.',
+    place: '¿Dónde está la despensa?',
+    placeHint: 'Se imprime en el volante. Por ejemplo, la dirección.',
+    comeOn: 'Venga por alimentos cualquiera de estos días',
+    hours: (from: string, to: string) => `De ${from} a ${to}`,
+    print: 'Imprimir el volante',
+    message: 'Versión corta, para un mensaje de texto',
+    messageHint:
+      'Este sitio nunca envía mensajes. Copie el texto y péguelo donde quiera.',
+    text: (pantry: string, days: string, hours: string, place: string) =>
+      `${pantry} abre ${days}. ${hours}.${place && ` ${place}`}`,
+    copy: 'Copiar el texto',
+    copied: 'Copiado',
+    cannotCopy:
+      'El navegador no permitió copiar. Seleccione el texto de arriba y cópielo.',
+    noneLeft: 'Elija al menos un día.',
   },
 } satisfies Words;
