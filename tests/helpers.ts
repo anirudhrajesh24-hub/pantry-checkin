@@ -7,6 +7,7 @@ export async function openPractice(page: Page) {
   await page.clock.install({ time: THURSDAY });
   await page.goto('/');
   await button(page, 'Try the practice pantry').click();
+  await button(page, 'Go to check-in').click();
   await expect(prompt(page)).toBeVisible();
 }
 

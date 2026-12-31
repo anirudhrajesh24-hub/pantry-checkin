@@ -6,6 +6,7 @@ import { AllCards } from './families/AllCards.tsx';
 import { Families } from './families/Families.tsx';
 import { FamilyPage } from './families/FamilyPage.tsx';
 import { Reports } from './reports/Reports.tsx';
+import { ThingsToTry } from './practice/ThingsToTry.tsx';
 
 /** Every screen of an open pantry, picked by the address. */
 export function Screens() {
@@ -17,6 +18,7 @@ export function Screens() {
   }
   if (screen === 'reports') return <Reports />;
   if (screen === 'cards') return <AllCards />;
+  if (screen === 'practice') return <ThingsToTry />;
   // An address we don't know is safest treated as the check-in screen.
   return <CheckIn startWith={isFamilyId(detail) ? detail : ''} />;
 }

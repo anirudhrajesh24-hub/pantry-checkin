@@ -42,7 +42,7 @@ export function App() {
     return (
       <Welcome
         onPractice={() => {
-          go('');
+          go('practice');
           void startPractice();
         }}
       />

@@ -12,10 +12,6 @@
   color: var(--paper);
 }
 
-.frame-band:empty {
-  display: none;
-}
-
 .report-paper .band {
   flex: none;
   padding: 4pt 8pt;

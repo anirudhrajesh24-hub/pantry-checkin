@@ -231,6 +231,13 @@ export const en = {
 
   practice: {
     band: 'Practice pantry. These families are not real.',
+    title: 'Three things to try',
+    tryCheckIn: (id: string) => `Check in family ${id}. Type ${id}, then press Check in.`,
+    tryAlreadyCame: (id: string) =>
+      `Type ${id}. That family already came this week, so you will see a warning.`,
+    tryReport: "Press Coordinator, then Reports, and print this month's report.",
+    begin: 'Go to check-in',
+    open: 'Things to try',
   },
 };
 

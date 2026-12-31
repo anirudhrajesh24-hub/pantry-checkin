@@ -2,6 +2,8 @@ import { type ReactNode, use } from 'react';
 import { useWords } from '../words/index.ts';
 import { PantryContext } from '../pantryContext.ts';
 import { PracticeBand } from './PracticeBand.tsx';
+import { go } from '../route.ts';
+import { Button } from './Button.tsx';
 import './Frame.css';
 
 interface Props {
@@ -17,9 +19,12 @@ export function Frame({ corner, spoken, children }: Props) {
   const pantry = use(PantryContext);
   return (
     <div className="frame">
-      <div className="frame-band">
-        <PracticeBand />
-      </div>
+      {pantry?.which === 'practice' && (
+        <div className="frame-band">
+          <PracticeBand />
+          <Button onClick={() => go('practice')}>{words.practice.open}</Button>
+        </div>
+      )}
       <header className="frame-top">
         <p className="frame-name">{pantry ? words.practiceName : words.siteName}</p>
         {corner}
