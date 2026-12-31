@@ -85,3 +85,13 @@ Why the project is the way it is. Newest at the bottom.
   the pantry out of its own backup.
 - **Practice copies are refused in a real pantry**, and the other way around.
 - **Days and hours are printed on family cards.** That is their only job in version 1.
+
+## Working offline
+
+- **vite-plugin-pwa** saves the site itself on the device, so it opens without internet.
+- **npm audit shows 4 moderate warnings** from it, checked December 31, 2026. They come from
+  workbox-build and glob, which only run on our computer while building, and are not part
+  of the published site. No fixed version was out yet. `npm audit fix --force` would put in
+  an older workbox-build that this plugin does not accept, so we did not run it.
+- **A new version waits.** It starts the next time the site is opened, or when a
+  coordinator presses "Update now" in Settings.
