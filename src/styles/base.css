@@ -122,6 +122,11 @@ h1 {
   border-bottom: 2px solid var(--green);
 }
 
+.table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
 .table td,
 .table thead th + th {
   text-align: right;
