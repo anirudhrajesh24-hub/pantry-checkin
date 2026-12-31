@@ -102,7 +102,11 @@ export function CheckIn() {
 
   if (view.name === 'found') {
     const { family, visitId, cameOn } = view;
-    const warning = cameOn && words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
+    let warning: string | null = null;
+    if (family.notComing) warning = words.checkIn.notComing;
+    else if (cameOn) {
+      warning = words.checkIn.alreadyCame(LIMIT, formatDay(words, cameOn));
+    }
     const checkIn = async () => {
       const now = new Date();
       await pantry.checkIn({

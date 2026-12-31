@@ -49,6 +49,7 @@ export const en = {
         month: `Already came this month, on ${day}`,
         none: `Already came on ${day}`,
       })[limit],
+    notComing: 'This family is marked "Not coming anymore"',
     goBack: 'Go back',
     checkInAnyway: 'Check in anyway',
     noFamily: (id: string) =>
