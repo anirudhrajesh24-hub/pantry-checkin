@@ -3,8 +3,8 @@ import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
-import { searchFamilies } from '../../rules/search.ts';
-import { countPeople } from '../../rules/types.ts';
+import { lastFourOfPhone, searchFamilies } from '../../rules/search.ts';
+import { countPeople, type Family } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import './FindFamily.css';
 
@@ -23,6 +23,18 @@ export function FindFamily({ onPick, onBack }: Props) {
   const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
   const families = useLive(askFamilies) ?? [];
   const matches = searchFamilies(families, text);
+
+  /** Enough to tell two families apart. Never the whole phone number or address. */
+  const describe = (family: Family) => {
+    const phone = lastFourOfPhone(family);
+    return [
+      words.people(countPeople(family.household)),
+      phone && words.find.phoneEnds(phone),
+      family.notComing && words.find.notComing,
+    ]
+      .filter(Boolean)
+      .join(', ');
+  };
 
   return (
     <div className="find">
@@ -47,7 +59,7 @@ export function FindFamily({ onPick, onBack }: Props) {
               onClick={() => onPick(family.id)}
             >
               <strong>{family.name}</strong>
-              <span>{words.people(countPeople(family.household))}</span>
+              <span>{describe(family)}</span>
             </button>
           </li>
         ))}
