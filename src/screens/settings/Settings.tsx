@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { usePantry, useSettings } from '../../pantryContext.ts';
 import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { type Settings as PantrySettings } from '../../rules/settings.ts';
@@ -46,10 +46,15 @@ function Part({
 export function Settings() {
   const words = useWords();
   const pantry = usePantry();
-  const settings = useSettings();
+  // Changes show at once and are saved right behind, so a tap never seems ignored.
+  const [settings, setSettings] = useState(useSettings());
   const part: PartProps = {
     settings,
-    change: (changes) => pantry.saveSettings({ ...settings, ...changes }),
+    change: (changes) => {
+      const changed = { ...settings, ...changes };
+      setSettings(changed);
+      return pantry.saveSettings(changed);
+    },
   };
   return (
     <CoordinatorFrame>
