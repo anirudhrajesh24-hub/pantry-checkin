@@ -1,55 +1,79 @@
 .home {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(12rem, 22rem) minmax(0, 28rem);
+  grid-template-columns: repeat(2, minmax(0, 24rem));
   place-content: center;
-  align-items: center;
-  gap: 1.4rem 3rem;
-  padding: 1.4rem;
+  gap: 1.4rem;
+  padding: 0.6rem 1.4rem 1.4rem;
 }
 
-.home-ways,
-.home-ways ul {
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+  gap: 1rem;
+}
+
+.home-main {
   display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 24rem;
+  overflow: hidden;
+  padding: 1.8rem 1.4rem 0;
+  border-radius: var(--round-large);
+  background: var(--green);
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+}
+
+.home-main:active {
+  background: var(--green-pressed);
+}
+
+.home-main strong {
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* The bag stands on the bottom edge. */
+.home-main .grocery-bag {
+  align-self: end;
+  height: 16rem;
+  margin-bottom: -0.6rem;
+}
+
+.home-ways {
+  display: grid;
+  grid-auto-rows: 1fr;
   gap: 0.9rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.home-ways > .button {
-  justify-self: start;
-}
-
-/* What nearly everyone is here for. */
-.home-ways li:first-child .way {
-  min-height: 6.6rem;
-  border-color: var(--green-pressed);
-  background: var(--green);
-  color: var(--paper);
-}
-
-.home-ways li:first-child .icon {
-  width: 3.2rem;
-  height: 3.2rem;
-  color: inherit;
-}
-
-.home-ways li:first-child strong {
-  font-size: 1.9rem;
+.home-ways .way {
+  height: 100%;
 }
 
 @media (orientation: portrait) {
   .home {
-    grid-template-columns: minmax(0, 30rem);
-    justify-items: center;
+    grid-template-columns: minmax(0, 34rem);
   }
 
-  .home .grocery-bag {
-    max-height: 24dvh;
+  .home-main {
+    min-height: 0;
+  }
+
+  .home-main .grocery-bag {
+    height: 24dvh;
   }
 
   .home-ways {
-    width: 100%;
+    grid-auto-rows: auto;
   }
 }
