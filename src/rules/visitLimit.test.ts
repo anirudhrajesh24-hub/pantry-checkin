@@ -34,3 +34,22 @@ describe('once a week', () => {
     expect(alreadyCame('week', '2027-01-07', [visit('2027-01-05', true)])).toBeNull();
   });
 });
+
+describe('limits by month', () => {
+  test('once a month warns until the month ends', () => {
+    expect(alreadyCame('month', '2027-01-31', [visit('2027-01-05')])).toBe('2027-01-05');
+    expect(alreadyCame('month', '2027-02-01', [visit('2027-01-31')])).toBeNull();
+  });
+
+  test('twice a month warns on the third visit and names the latest one', () => {
+    const once = [visit('2027-01-05')];
+    const twice = [visit('2027-01-12'), visit('2027-01-05')];
+    expect(alreadyCame('twiceMonth', '2027-01-19', once)).toBeNull();
+    expect(alreadyCame('twiceMonth', '2027-01-19', twice)).toBe('2027-01-12');
+  });
+});
+
+test('no limit never warns', () => {
+  const many = Array.from({ length: 9 }, () => visit('2027-01-05'));
+  expect(alreadyCame('none', '2027-01-05', many)).toBeNull();
+});

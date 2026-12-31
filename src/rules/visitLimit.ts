@@ -1,13 +1,17 @@
-import { weekOf } from './dates.ts';
+import { monthOf, weekOf } from './dates.ts';
 import type { LocalDate, Visit } from './types.ts';
 
-export type VisitLimit = 'day' | 'week';
+export const VISIT_LIMITS = ['day', 'week', 'twiceMonth', 'month', 'none'] as const;
+export type VisitLimit = (typeof VISIT_LIMITS)[number];
 
 type Span = { from: LocalDate; to: LocalDate };
 
 const RULES: Record<VisitLimit, { visits: number; span: (today: LocalDate) => Span }> = {
   day: { visits: 1, span: (today) => ({ from: today, to: today }) },
   week: { visits: 1, span: weekOf },
+  twiceMonth: { visits: 2, span: monthOf },
+  month: { visits: 1, span: monthOf },
+  none: { visits: Infinity, span: (today) => ({ from: today, to: today }) },
 };
 
 /** The days that matter for the limit, so we only load those visits. */
