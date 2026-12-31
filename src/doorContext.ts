@@ -1,0 +1,14 @@
+import { createContext, useContext } from 'react';
+
+/** Ways in and out of a pantry. */
+export interface Door {
+  startPracticeOver: () => Promise<void>;
+}
+
+export const DoorContext = createContext<Door | null>(null);
+
+export function useDoor(): Door {
+  const door = useContext(DoorContext);
+  if (!door) throw new Error('No pantry is open yet');
+  return door;
+}

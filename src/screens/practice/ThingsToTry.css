@@ -25,3 +25,9 @@
   font-weight: 700;
   content: counter(try);
 }
+
+.practice-ways-out {
+  margin-top: 1.5rem;
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--ink);
+}

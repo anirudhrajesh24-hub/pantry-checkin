@@ -3,10 +3,34 @@ import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { go } from '../../route.ts';
 import { useWords } from '../../words/index.ts';
+import { useState } from 'react';
+import { useDoor } from '../../doorContext.ts';
 import './ThingsToTry.css';
 
 export function ThingsToTry() {
   const words = useWords().practice;
+  const door = useDoor();
+  const [asking, setAsking] = useState(false);
+
+  if (asking) {
+    return (
+      <Frame>
+        <div className="page">
+          <h1>{words.startOverQuestion}</h1>
+          <p>{words.startOverExplained}</p>
+          <div className="actions">
+            <Button look="main" icon="back" autoFocus onClick={() => setAsking(false)}>
+              {words.goBack}
+            </Button>
+            <Button look="remove" onClick={() => void door.startPracticeOver()}>
+              {words.yesStartOver}
+            </Button>
+          </div>
+        </div>
+      </Frame>
+    );
+  }
+
   return (
     <Frame>
       <div className="page">
@@ -20,6 +44,9 @@ export function ThingsToTry() {
           <Button look="main" onClick={() => go('')}>
             {words.begin}
           </Button>
+        </div>
+        <div className="actions practice-ways-out">
+          <Button onClick={() => setAsking(true)}>{words.startOver}</Button>
         </div>
       </div>
     </Frame>

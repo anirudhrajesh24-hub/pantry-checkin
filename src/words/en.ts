@@ -238,6 +238,12 @@ export const en = {
     tryReport: "Press Coordinator, then Reports, and print this month's report.",
     begin: 'Go to check-in',
     open: 'Things to try',
+    startOver: 'Start practice over',
+    startOverQuestion: 'Start practice over?',
+    startOverExplained:
+      'Everything you did in the practice pantry will be erased, and the 300 made-up families will be fresh again.',
+    yesStartOver: 'Yes, start over',
+    goBack: 'No, go back',
   },
 };
 
