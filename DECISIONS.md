@@ -102,3 +102,22 @@ Why the project is the way it is. Newest at the bottom.
   also holds every screen to 7 to 1 contrast, not only the usual 4.5 to 1.
 - **Anything that can't be saved takes over the screen.** A quiet failure would let a
   volunteer think a visit was counted.
+
+## The second look
+
+The first version was black lines on white. It was clear, but plain, so we changed it before
+showing it to volunteers.
+
+- **The check-in screen is a drawing of the family's card.** The number fills in on it, then
+  the name, then a stamp. The card on the screen matches the one in the volunteer's hand.
+- **A small figure for each person** makes the household size quick to compare with who is
+  there. The words still give the count, and the figures stop at 9.
+- **Green now only means "check in" on the family screen.** "Go back", on the "already came"
+  warning, used to be the same green in the same place, which was easy to mistake.
+- **A Home page.** Help and Coordinator moved there, so check-in has one button at the top.
+  The site still opens on check-in, and a check-in is still 5 taps.
+- **Sansita for headings.** It was drawn for food packaging. Families' names, numbers and
+  everything else stay in Atkinson Hyperlegible, which is easier to read.
+- **The food is drawn in code,** not photos, so it stays sharp and adds little to download.
+- The sizes and the 7 to 1 contrast did not change, and the same checks still test them.
+  Printouts stay black on white, apart from the green chart bars.
