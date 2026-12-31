@@ -1,31 +1,46 @@
 .checkedin-name {
   font-size: var(--title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-/* Like a rubber stamp on the card. */
-.stamp {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.8rem 0;
-  padding: 0.5rem 1.3rem;
-  border: 5px solid var(--green);
-  border-radius: 0.6rem;
-  font-size: var(--name);
-  rotate: -4deg;
+.checkedin-mark {
+  height: 5rem;
 }
 
+.checkedin-mark circle {
+  fill: var(--green);
+}
+
+.checkedin-mark path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The mark draws itself once, like when a card payment goes through. */
 @media (prefers-reduced-motion: no-preference) {
-  .stamp {
-    animation: stamp 0.22s ease-in;
+  .checkedin-mark {
+    animation: mark-lands 0.3s ease-out;
   }
 
-  @keyframes stamp {
+  .checkedin-mark path {
+    stroke-dasharray: 1;
+    animation: mark-draws 0.35s 0.12s ease-out backwards;
+  }
+
+  @keyframes mark-lands {
     from {
-      scale: 1.5;
+      scale: 0.6;
+    }
+  }
+
+  @keyframes mark-draws {
+    from {
+      stroke-dashoffset: 1;
     }
   }
 }
