@@ -1,4 +1,4 @@
-import { unzipSync, strFromU8 } from 'fflate';
+import readExcelFile from 'read-excel-file/universal-single-thread';
 import { expect, test } from 'vitest';
 import { buildReport } from '../../rules/report.ts';
 import { makeFamily, makeVisit, people } from '../../rules/testData.ts';
@@ -11,12 +11,9 @@ test('Excel gets 0042 as text, and a name can never be a formula', async () => {
   const report = buildReport({ families, visits, from: '2027-01-05', to: '2027-01-05' });
   const file = await excelFile(en, { report, families, visits, title: 'January 5' });
 
-  const parts = unzipSync(new Uint8Array(await file.arrayBuffer()));
-  const all = Object.entries(parts)
-    .filter(([name]) => name.endsWith('.xml'))
-    .map(([, contents]) => strFromU8(contents))
-    .join('\n');
-  expect(all).toContain('>0042<');
-  expect(all).toContain('>=1+1<');
-  expect(all).not.toContain('<f>');
+  // Read it back with a separate reader, the way Excel would open it.
+  const sheets = await readExcelFile(await file.arrayBuffer());
+  const cells = sheets.flatMap(({ data }) => data.flat());
+  expect(cells).toContain('0042');
+  expect(cells).toContain('=1+1');
 });
