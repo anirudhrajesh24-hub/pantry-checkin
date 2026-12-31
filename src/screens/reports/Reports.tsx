@@ -16,6 +16,7 @@ import { Button } from '../../parts/Button.tsx';
 import { writeCsv } from '../../rules/csv.ts';
 import { saveFile } from '../../saveFile.ts';
 import { visitRows } from './visitRows.ts';
+import { excelFile } from './excelFile.ts';
 import './Reports.css';
 
 function ReportFor({ range: { from, to } }: { range: Range }) {
@@ -39,11 +40,19 @@ function ReportFor({ range: { from, to } }: { range: Range }) {
     saveFile(`${fileName}.csv`, file);
   };
 
+  const title = formatRange(words, { from, to });
+  const saveExcel = async () =>
+    saveFile(
+      `${fileName}.xlsx`,
+      await excelFile(words, { ...report, report: report.totals, title }),
+    );
+
   return (
     <>
-      <h2>{formatRange(words, { from, to })}</h2>
+      <h2>{title}</h2>
       <ReportBody report={report.totals} />
       <div className="actions">
+        <Button onClick={() => void saveExcel()}>{words.reports.saveExcel}</Button>
         <Button onClick={saveCsv}>{words.reports.saveCsv}</Button>
       </div>
       <p>{words.reports.filesHaveNames}</p>

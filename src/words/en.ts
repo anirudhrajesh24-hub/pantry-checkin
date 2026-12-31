@@ -213,6 +213,8 @@ export const en = {
     filesHaveNames:
       'Saved files list every visit with family names. Keep them somewhere safe.',
     fileName: (from: string, to: string) => `visits ${from} to ${to}`,
+    saveExcel: 'Save as Excel',
+    sheets: { totals: 'Totals', days: 'Visits by day', visits: 'Every visit' },
   },
 };
 
