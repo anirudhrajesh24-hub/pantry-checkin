@@ -1,7 +1,4 @@
 .last {
-  /* Undo is always in sight, even if a long name leaves too little room above. */
-  position: sticky;
-  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -10,4 +7,13 @@
   min-height: 4.5rem;
   padding: 0.5rem 1.4rem;
   background: var(--paper);
+}
+
+/* Undo is always in sight, even if a long name leaves too little room above. A phone, or a page
+   zoomed in a lot, has no room for that. */
+@media (min-height: 450px) and (min-width: 700px) {
+  .last {
+    position: sticky;
+    bottom: 0;
+  }
 }
