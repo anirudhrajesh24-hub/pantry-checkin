@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { buildReport } from './report.ts';
-import { makeVisit, undone } from './testData.ts';
+import { makeVisit, people, undone } from './testData.ts';
 
 const january = { families: [], from: '2027-01-01', to: '2027-01-31' };
 
@@ -18,5 +18,17 @@ describe('visits', () => {
   test('leave out undone ones', () => {
     const visits = [makeVisit('1001', '2027-01-05', undone)];
     expect(buildReport({ ...january, visits }).visits).toBe(0);
+  });
+});
+
+describe('families and people served', () => {
+  test('a family that came twice is one family, but its people count twice', () => {
+    const visits = [
+      makeVisit('1001', '2027-01-05', { household: people(2, 1) }),
+      makeVisit('1001', '2027-01-12', { household: people(2, 2, 1) }),
+    ];
+    const report = buildReport({ ...january, visits });
+    expect(report.familiesServed).toBe(1);
+    expect(report.peopleServed).toEqual(people(4, 3, 1));
   });
 });
