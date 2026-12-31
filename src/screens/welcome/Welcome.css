@@ -14,7 +14,7 @@
 }
 
 .welcome h1 {
-  font-size: clamp(2.7rem, 5vw, 3.6rem);
+  font-size: clamp(2.7rem, 5vw, 3rem);
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
