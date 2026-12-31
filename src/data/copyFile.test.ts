@@ -1,0 +1,35 @@
+import { expect, test } from 'vitest';
+import { DEFAULT_SETTINGS } from '../rules/settings.ts';
+import { makeFamily, makeVisit } from '../rules/testData.ts';
+import { type CopyTrouble, openCopy, type OpenedCopy, writeCopy } from './copyFile.ts';
+
+const copy: OpenedCopy = {
+  savedAt: new Date(2027, 0, 5, 12, 0),
+  which: 'real',
+  contents: {
+    settings: { ...DEFAULT_SETTINGS, pantryName: 'Test Pantry' },
+    families: [makeFamily('0042', { name: 'Núñez' })],
+    visits: [makeVisit('0042', '2027-01-05')],
+  },
+};
+
+const problemWith = (text: string) =>
+  openCopy(new Blob([text])).then(
+    () => null,
+    (error: CopyTrouble) => error.problem,
+  );
+
+test('a copy opens as it was saved', async () => {
+  expect(await openCopy(await writeCopy(copy))).toEqual(copy);
+});
+
+test('damaged and strange files are refused', async () => {
+  const text = await (await writeCopy(copy)).text();
+  expect(await problemWith(text)).toBeNull();
+  expect(await problemWith(text.slice(0, -40))).toBe('damaged');
+  expect(await problemWith(text.replace('Test Pantry', 'Fest Pantry'))).toBe('damaged');
+  expect(await problemWith(text.replace('"version":1', '"version":2'))).toBe('tooNew');
+  expect(await problemWith('Name,Adults')).toBe('notACopy');
+  expect(await problemWith('{"name":"something else"}')).toBe('notACopy');
+  expect(await problemWith('')).toBe('notACopy');
+});

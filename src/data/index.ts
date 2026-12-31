@@ -11,6 +11,7 @@ import { visitActions } from './visits.ts';
 import { settingsActions } from './settings.ts';
 import { lockActions } from './lock.ts';
 import { importActions } from './imports.ts';
+import { copyActions } from './copies.ts';
 
 /**
  * Everything the screens can do with saved data. Screens only ever use this, so a
@@ -25,6 +26,7 @@ export function openPantry(which: WhichPantry) {
     ...settingsActions(db),
     ...lockActions(db),
     ...importActions(db),
+    ...copyActions(db, which),
     /** Deletes this pantry from the device. */
     erase: () => db.delete({ disableAutoOpen: false }),
   };
@@ -57,3 +59,4 @@ export async function openPractice(now: Date): Promise<Pantry> {
 }
 
 export type { LastImport, UndoneImport } from './imports.ts';
+export { type CopyProblem, CopyTrouble, type OpenedCopy } from './copyFile.ts';
