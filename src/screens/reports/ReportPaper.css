@@ -30,9 +30,24 @@
   font-size: 13pt;
 }
 
+/* One under another on paper, which saves room for the chart. */
+.report-paper .totals {
+  display: block;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
 .report-paper .total {
   grid-template-columns: 0.9in 1fr;
+  align-items: center;
+  column-gap: 0.2in;
   padding: 4pt 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-paper .total :is(dt, .total-meaning) {
+  grid-column: 2;
+  color: #000;
 }
 
 .report-paper .total dt {
@@ -40,7 +55,10 @@
 }
 
 .report-paper .total-number {
+  grid-row: 1 / 3;
   font-size: 20pt;
+  line-height: 1;
+  text-align: right;
 }
 
 .report-paper .age .household {
