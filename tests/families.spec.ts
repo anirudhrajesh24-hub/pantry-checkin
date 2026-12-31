@@ -20,7 +20,7 @@ test('add a family, print the card, then check them in', async ({ page }) => {
   await expect(page.getByText("Type the family's name.")).toBeVisible();
   await expect(page.getByText('Add at least one person.')).toBeVisible();
 
-  await page.getByLabel('Name').fill('Test Newcomer');
+  await page.getByLabel('Name', { exact: true }).fill('Test Newcomer');
   await button(page, 'One more: Adults').click();
   await button(page, 'One more: Adults').click();
   await button(page, 'One fewer: Adults').click();
@@ -50,12 +50,12 @@ test('a family that may already be here gets a warning', async ({ page }) => {
   const known = await page.getByRole('link', { name: /^1003/ }).innerText();
   const name = known.split('\n').find((line) => /[a-z]/i.test(line))!;
   await button(page, 'Add a family').click();
-  await page.getByLabel('Name').fill(name.toLowerCase());
+  await page.getByLabel('Name', { exact: true }).fill(name.toLowerCase());
   await button(page, 'One more: Adults').click();
   await button(page, 'Save this family').click();
   await expect(page.getByRole('alert')).toContainText(`1003, ${name}`);
   await button(page, 'Go back').click();
-  await expect(page.getByLabel('Name')).toHaveValue(name.toLowerCase());
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue(name.toLowerCase());
 });
 
 test('find a family in the list, then change it', async ({ page }) => {
