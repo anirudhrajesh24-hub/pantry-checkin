@@ -332,6 +332,14 @@ export const en = {
     newVersion:
       'A new version of this site is ready. Your families and visits stay as they are.',
     updateNow: 'Update now',
+    keepTitle: 'Protected from being cleared',
+    keepYes: 'Yes',
+    keepNo: 'Not promised',
+    keepYesExplained:
+      'The browser agreed not to clear your families and visits by itself. Someone can still clear them by hand, so keep saving copies.',
+    keepNoExplained:
+      'This browser has not promised to keep your data if the device runs out of space. Adding this site to the home screen, or installing it, often helps. Save a copy every week.',
+    keepAsk: 'Ask the browser again',
   },
 
   bringIn: {

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { usePantry, useSettings } from '../../pantryContext.ts';
 import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
 import { type Settings as PantrySettings } from '../../rules/settings.ts';
@@ -12,36 +12,14 @@ import { Languages } from './Languages.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { go } from '../../route.ts';
 import { NewVersion } from './NewVersion.tsx';
+import { KeepData } from './KeepData.tsx';
+import { Part } from './Part.tsx';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
 export interface PartProps {
   settings: PantrySettings;
   change: (changes: Partial<PantrySettings>) => Promise<void>;
-}
-
-/** One closed line until it is pressed, so the page stays short. */
-function Part({
-  title,
-  now,
-  children,
-}: {
-  title: string;
-  now?: string;
-  children: ReactNode;
-}) {
-  const words = useWords().settings;
-  return (
-    <details className="setting">
-      <summary>
-        <span className="setting-title">{title}</span>
-        {now && <span>{now}</span>}
-        <span className="setting-press">{words.change}</span>
-        <span className="setting-press">{words.close}</span>
-      </summary>
-      <div className="setting-inside">{children}</div>
-    </details>
-  );
 }
 
 export function Settings() {
@@ -95,6 +73,7 @@ export function Settings() {
           <Part title={words.settings.copiesTitle}>
             <Button onClick={() => go('copies')}>{words.settings.copiesOpen}</Button>
           </Part>
+          <KeepData />
           <Part title={words.settings.pinTitle}>
             <p>{words.settings.pinExplained}</p>
             {pantry.which === 'practice' ? (

@@ -60,3 +60,4 @@ export async function openPractice(now: Date): Promise<Pantry> {
 
 export type { LastImport, UndoneImport } from './imports.ts';
 export { type CopyProblem, CopyTrouble, type OpenedCopy } from './copyFile.ts';
+export { askToKeepData, isDataKept } from './keep.ts';
