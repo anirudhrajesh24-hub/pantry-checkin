@@ -22,6 +22,16 @@ test('a saved family can be found by its number', async () => {
   expect(await pantry.getFamily('4821')).toBeUndefined();
 });
 
+test('a family can stop coming, come back, and never loses its number', async () => {
+  await pantry.addFamily(details, '2027-01-05');
+  await pantry.setNotComing('1001', true);
+  expect(await pantry.getFamily('1001')).toMatchObject({ notComing: true });
+  expect((await pantry.addFamily(details, '2027-01-06')).id).toBe('1002');
+
+  await pantry.setNotComing('1001', false);
+  expect(await pantry.getFamily('1001')).toMatchObject({ notComing: false });
+});
+
 test('two families saved at the same moment get different numbers', async () => {
   const both = await Promise.all([
     pantry.addFamily(details, '2027-01-05'),

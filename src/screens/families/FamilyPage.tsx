@@ -9,6 +9,7 @@ import { FamilyForm } from './FamilyForm.tsx';
 import { GoodNews } from '../../parts/GoodNews.tsx';
 import { Notice } from '../../parts/Notice.tsx';
 import { NotComing } from './NotComing.tsx';
+import { Button } from '../../parts/Button.tsx';
 
 export function FamilyPage({ id }: { id: string }) {
   const words = useWords();
@@ -29,7 +30,16 @@ export function FamilyPage({ id }: { id: string }) {
         <div className="page">
           <h1>{family.name}</h1>
           <p>{words.familyPage.number(family.id)}</p>
-          {family.notComing && <Notice>{words.familyPage.isNotComing}</Notice>}
+          {family.notComing && (
+            <>
+              <Notice>{words.familyPage.isNotComing}</Notice>
+              <div className="actions">
+                <Button onClick={() => void pantry.setNotComing(id, false)}>
+                  {words.familyPage.bringBack}
+                </Button>
+              </div>
+            </>
+          )}
           {changesSaved && <GoodNews>{words.familyPage.changesSaved}</GoodNews>}
           <FamilyForm family={family} onSave={(details) => void save(details)} />
           {!family.notComing && <NotComing family={family} />}

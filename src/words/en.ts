@@ -140,6 +140,7 @@ export const en = {
     yesNotComing: 'Yes, not coming anymore',
     keepComing: 'No, go back',
     isNotComing: 'Not coming anymore',
+    bringBack: 'Bring them back',
   },
 };
 
