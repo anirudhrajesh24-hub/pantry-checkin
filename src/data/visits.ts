@@ -2,6 +2,8 @@ import { toLocalDate } from '../rules/dates.ts';
 import type { Visit } from '../rules/types.ts';
 import type { PantryDatabase } from './database.ts';
 
+import { changeLine } from './line.ts';
+
 export interface CheckIn {
   /**
    * Made when the family appears on screen, not when the button is pressed. A second
@@ -12,12 +14,14 @@ export interface CheckIn {
   now: Date;
   /** True when a volunteer chose "Check in anyway". */
   anyway: boolean;
+  /** How long it took, when the number was typed. */
+  seconds?: number | undefined;
 }
 
 export function visitActions(db: PantryDatabase) {
   return {
-    checkIn: ({ visitId, familyId, now, anyway }: CheckIn): Promise<Visit> =>
-      db.transaction('rw', db.families, db.visits, async () => {
+    checkIn: ({ visitId, familyId, now, anyway, seconds }: CheckIn): Promise<Visit> =>
+      db.transaction('rw', db.families, db.visits, db.saved, async () => {
         const alreadySaved = await db.visits.get(visitId);
         if (alreadySaved) return alreadySaved;
 
@@ -31,15 +35,20 @@ export function visitActions(db: PantryDatabase) {
           household: { ...family.household },
           undoneAt: null,
           anyway,
+          ...(seconds !== undefined && { seconds }),
         };
         await db.visits.add(visit);
+        await changeLine(db, visit.date, -1);
         return visit;
       }),
 
     /** Keeps the visit but marks it, so it is never counted and never lost. */
-    undoVisit: async (visitId: string, now: Date) => {
-      await db.visits.update(visitId, { undoneAt: now.toISOString() });
-    },
+    undoVisit: (visitId: string, now: Date) =>
+      db.transaction('rw', db.visits, db.saved, async () => {
+        await db.visits.update(visitId, { undoneAt: now.toISOString() });
+        // They were checked in by mistake, so whoever is next is still waiting.
+        await changeLine(db, toLocalDate(now), 1);
+      }),
 
     listVisits: (from: string, to: string) =>
       db.visits.where('date').between(from, to, true, true).toArray(),

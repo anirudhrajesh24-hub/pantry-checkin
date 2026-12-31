@@ -11,6 +11,7 @@ import { visitActions } from './visits.ts';
 import { settingsActions } from './settings.ts';
 import { lockActions } from './lock.ts';
 import { importActions } from './imports.ts';
+import { lineActions } from './line.ts';
 import { hoursActions } from './hours.ts';
 import { copyActions } from './copies.ts';
 
@@ -29,6 +30,7 @@ export function openPantry(which: WhichPantry) {
     ...importActions(db),
     ...copyActions(db, which),
     ...hoursActions(db),
+    ...lineActions(db),
     /** Deletes this pantry from the device. */
     erase: () => db.delete({ disableAutoOpen: false }),
   };
