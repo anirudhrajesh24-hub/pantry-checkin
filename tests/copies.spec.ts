@@ -95,3 +95,35 @@ test('practice copies are refused in a real pantry', async ({ page }) => {
   await choose(page, copy.path);
   await expect(page.getByRole('alert')).toContainText('only work in the practice pantry');
 });
+
+test('a coordinator is reminded after a week, and volunteers never are', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2027-01-07T11:00:00-05:00') });
+  await setUpPantry(page);
+  const openWithPin = async () => {
+    await button(page, 'Coordinator').click();
+    await typePin(page, 'Coordinator PIN', '4821', 'Open');
+    await expect(page.getByRole('heading', { name: 'Families' })).toBeVisible();
+  };
+  const reminder = page.getByText('since you saved a copy');
+
+  await openWithPin();
+  await button(page, 'Add a family').click();
+  await page.getByLabel('Name', { exact: true }).fill('Test Family');
+  await button(page, 'One more: Adults').click();
+  await button(page, 'Save this family').click();
+  await expect(button(page, 'Check them in now')).toBeVisible();
+  await expect(reminder).toBeHidden();
+
+  await page.clock.setSystemTime(new Date('2027-01-14T11:00:00-05:00'));
+  await page.goto('/');
+  await page.reload();
+  await expect(button(page, 'Coordinator')).toBeVisible();
+  await expect(reminder).toBeHidden();
+  await openWithPin();
+  await expect(reminder).toBeVisible();
+  await button(page, 'Save a copy now').click();
+  await saveCopy(page);
+  await expect(reminder).toBeHidden();
+});
