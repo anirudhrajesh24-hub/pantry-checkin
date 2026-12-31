@@ -83,7 +83,8 @@ test('coordinator screens', async ({ page }) => {
     ['bringin', 'Bring in your family list'],
   ];
   for (const [address, heading] of screens) {
-    await page.goto(`/#${address}`);
+    // Like pressing a link. Opening the same address again reloads in Safari, which locks.
+    await page.evaluate((hash) => (location.hash = hash), address);
     await expect(page.getByRole('heading', { name: heading }).first()).toBeVisible();
     if (address === 'reports') await page.getByText('as a table').click();
     for (const part of await page.locator('.setting summary').all()) await part.click();
