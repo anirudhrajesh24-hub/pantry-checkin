@@ -89,6 +89,7 @@ export const en = {
   familyList: {
     title: 'Families',
     add: 'Add a family',
+    more: 'Show more families',
   },
 
   familyForm: {

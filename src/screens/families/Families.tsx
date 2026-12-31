@@ -3,9 +3,22 @@ import { Tabs } from '../../parts/Tabs.tsx';
 import { useWords } from '../../words/index.ts';
 import { Button } from '../../parts/Button.tsx';
 import { go } from '../../route.ts';
+import { useCallback, useState } from 'react';
+import { useLive } from '../../data/useLive.ts';
+import { usePantry } from '../../pantryContext.ts';
+import { countPeople } from '../../rules/types.ts';
+import './Families.css';
+
+/** Drawing thousands of rows at once would make an older tablet stumble. */
+const ROWS_AT_A_TIME = 40;
 
 export function Families() {
   const words = useWords();
+  const pantry = usePantry();
+  const [rows, setRows] = useState(ROWS_AT_A_TIME);
+  const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
+  const families = useLive(askFamilies);
+  const shown = families ?? [];
   return (
     <Frame corner={<Tabs />}>
       <div className="page">
@@ -15,6 +28,23 @@ export function Families() {
             {words.familyList.add}
           </Button>
         </div>
+        {families && <p role="status">{words.families(shown.length)}</p>}
+        <ul className="family-list">
+          {shown.slice(0, rows).map((family) => (
+            <li key={family.id}>
+              <a className="family-row" href={`#families/${family.id}`}>
+                <span>{family.id}</span>
+                <strong>{family.name}</strong>
+                <span>{words.people(countPeople(family.household))}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {shown.length > rows && (
+          <Button onClick={() => setRows(rows + ROWS_AT_A_TIME)}>
+            {words.familyList.more}
+          </Button>
+        )}
       </div>
     </Frame>
   );

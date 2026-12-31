@@ -1,0 +1,27 @@
+.family-list {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.family-row {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  min-height: 3.4rem;
+  padding: 0.4rem 0.3rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.family-row strong {
+  font-size: var(--text-large);
+  line-height: 1.2;
+}
+
+.family-row:active {
+  background: var(--shade);
+}
