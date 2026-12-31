@@ -15,8 +15,7 @@ export const es = {
   locale: 'es-US',
 
   otherLanguage: { name: 'English', lang: 'en' },
-  draft:
-    'Traducción en borrador. Todavía no la ha revisado nadie que hable bien español.',
+  draft: 'Traducción en borrador, sin revisar por un hispanohablante.',
 
   siteName: 'Pantry Check-In',
 
