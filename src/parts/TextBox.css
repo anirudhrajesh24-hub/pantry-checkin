@@ -15,8 +15,8 @@
   width: 100%;
   min-height: var(--button);
   padding: 0.4rem 0.8rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
+  border: 2px solid var(--line);
+  border-radius: var(--round);
   background: var(--paper);
   color: var(--ink);
   font: inherit;

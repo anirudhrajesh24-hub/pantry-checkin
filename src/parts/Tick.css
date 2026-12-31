@@ -5,12 +5,13 @@
   min-height: var(--button);
   padding: 0.4rem 1rem;
   border: 2px solid var(--line);
-  border-radius: 0.4rem;
+  border-radius: var(--round);
   cursor: pointer;
 }
 
 .tick:has(:checked) {
-  border: 3px solid var(--ink);
+  background: var(--shade);
+  border: 3px solid var(--green);
   font-weight: 700;
 }
 
@@ -19,5 +20,5 @@
   width: 1.4rem;
   height: 1.4rem;
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--green);
 }

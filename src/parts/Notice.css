@@ -5,7 +5,7 @@
   max-width: 24rem;
   padding: 0.7rem 1rem;
   border: 3px solid var(--amber-line);
-  border-radius: 0.4rem;
+  border-radius: var(--round);
   background: var(--amber);
   font-weight: 700;
   text-align: left;

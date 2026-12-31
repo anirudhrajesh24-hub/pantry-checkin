@@ -11,8 +11,8 @@
 .stepper-buttons button {
   width: 3.6rem;
   height: 3.6rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
+  border: 2px solid var(--green);
+  border-radius: var(--round);
   background: var(--paper);
   color: var(--ink);
   font: inherit;

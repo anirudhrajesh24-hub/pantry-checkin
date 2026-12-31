@@ -1,12 +1,15 @@
 /* Sizes are in rem. The base is 20px, so 1rem is the smallest text on the site. */
 :root {
-  --ink: #1b1b18;
-  --quiet: #45453f;
+  --ink: #16241b;
+  --quiet: #35453a;
   --paper: #ffffff;
-  --shade: #f3f2ed;
-  --line: #85857b;
+  /* The table that everything sits on. */
+  --ground: #dcebcf;
+  --shade: #eef5e7;
+  --line: #6b7f6a;
   --green: #14532d;
-  --green-pressed: #0c3a1e;
+  --green-pressed: #0b3a1e;
+  --plum: #4f1a45;
   --amber: #ffe7ad;
   --amber-line: #a85b00;
   --red: #8c1c13;
@@ -17,7 +20,8 @@
   --title: 1.7rem;
   --name: 2.4rem;
 
-  --gap: 0.8rem;
+  --heading: Sansita, 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --round: 0.7rem;
   --button: 3.2rem;
   --key: 4.4rem;
 }
@@ -33,7 +37,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
   font-size: var(--text);
@@ -48,8 +52,16 @@ p {
 
 h1,
 h2 {
+  font-family: var(--heading);
   font-size: var(--title);
-  line-height: 1.2;
+  font-weight: 800;
+  line-height: 1.15;
+  word-spacing: 0.12em;
+}
+
+h1 {
+  color: var(--green);
+  font-size: 2rem;
 }
 
 :focus-visible {
@@ -67,14 +79,23 @@ h2 {
   white-space: nowrap;
 }
 
-/* The body of every coordinator screen. */
+/* A sheet of paper on the table. */
 .page {
   display: grid;
   align-content: start;
   gap: 1.2rem;
   width: min(100%, 48rem);
-  margin: 0 auto;
-  padding: 1.4rem 1.4rem 3rem;
+  margin: 1.4rem auto;
+  padding: 1.6rem 1.8rem 2rem;
+  border-radius: 1.2rem;
+  background: var(--paper);
+}
+
+@media (max-width: 52rem) {
+  .page {
+    margin: 0;
+    border-radius: 0;
+  }
 }
 
 /* A row of buttons, with enough space that a shaky tap can't hit the wrong one. */
@@ -142,8 +163,10 @@ hr {
   display: grid;
   place-items: center;
   height: 2.6rem;
-  border: 2px solid var(--ink);
   border-radius: 50%;
-  font-weight: 700;
+  background: var(--green);
+  color: var(--paper);
+  font-family: var(--heading);
+  font-weight: 800;
   content: counter(step);
 }

@@ -5,8 +5,10 @@
   gap: 0.5rem;
   min-height: var(--button);
   padding: 0.4rem 1.2rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.4rem;
+  border: 2px solid var(--green);
+  /* A thick bottom edge, so it looks like something to press. */
+  border-bottom-width: 6px;
+  border-radius: var(--round);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -19,11 +21,13 @@
 }
 
 .button:active {
+  border-bottom-width: 2px;
+  margin-top: 4px;
   background: var(--shade);
 }
 
 .button-main {
-  border-color: var(--green);
+  border-color: var(--green-pressed);
   background: var(--green);
   color: var(--paper);
 }
@@ -40,7 +44,11 @@
 .button-huge {
   min-height: 6.5rem;
   padding: 0.8rem 2.5rem;
-  font-size: 2rem;
+  border-bottom-width: 10px;
+  border-radius: 1.1rem;
+  font-family: var(--heading);
+  font-size: 2.3rem;
+  font-weight: 800;
 }
 
 .icon {
