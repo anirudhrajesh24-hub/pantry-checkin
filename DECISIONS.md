@@ -95,3 +95,10 @@ Why the project is the way it is. Newest at the bottom.
   an older workbox-build that this plugin does not accept, so we did not run it.
 - **A new version waits.** It starts the next time the site is opened, or when a
   coordinator presses "Update now" in Settings.
+
+## Checking the site
+
+- **@axe-core/playwright** runs the accessibility checks. It is only used in tests. It
+  also holds every screen to 7 to 1 contrast, not only the usual 4.5 to 1.
+- **Anything that can't be saved takes over the screen.** A quiet failure would let a
+  volunteer think a visit was counted.
