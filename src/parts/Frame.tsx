@@ -23,10 +23,10 @@ export function Frame({ corner, notice, spoken, children }: Props) {
   return (
     <div className="frame">
       {pantry?.which === 'practice' && (
-        <div className="frame-band">
+        <section className="frame-band" aria-label={words.practice.bandLabel}>
           <PracticeBand />
           <Button onClick={() => go('practice')}>{words.practice.open}</Button>
-        </div>
+        </section>
       )}
       <header className="frame-top">
         <p className="frame-name">{pantryName || words.siteName}</p>

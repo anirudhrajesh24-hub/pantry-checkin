@@ -250,6 +250,7 @@ export const en = {
     leave: 'Leave practice',
     tryReport: (pin: string) =>
       `Press Coordinator and type the practice PIN, ${pin}. Then open Reports and print this month's report.`,
+    bandLabel: 'About practice',
   },
 
   setup: {
