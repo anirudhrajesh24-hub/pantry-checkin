@@ -1,6 +1,7 @@
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
 import { useSwitchLanguage, useWords } from '../../words/index.ts';
+import { Facts } from './Facts.tsx';
 import { TabletDemo } from './TabletDemo.tsx';
 import './Welcome.css';
 
@@ -44,6 +45,7 @@ export function Welcome({ onPractice, onSetUp }: Props) {
           </div>
         </div>
       </div>
+      <Facts />
     </Frame>
   );
 }

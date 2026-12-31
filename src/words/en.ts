@@ -250,6 +250,17 @@ export const en = {
     practiceExplained: "300 made-up families to try things on. You can't break anything.",
     setUp: 'Set up my pantry',
     setUpExplained: 'Takes a few minutes. Have a pen ready for your PIN.',
+    factsTitle: 'What else it does',
+    reportFact: 'The monthly report fills itself in',
+    reportFactMore:
+      'One page of totals for a food bank, with no family names on it. Print it, or save it for Excel.',
+    sampleChart: 'A sample chart of visits by day',
+    cardsFact: 'Families can have a card',
+    cardsFactMore: 'It has their number on it. Print one, or 10 to a page.',
+    privateFact: 'Families stay on your device',
+    privateFactMore:
+      'Nothing you type is sent anywhere. Check-in keeps working when the internet is down.',
+    madeUp: 'The names and numbers in these pictures are made up.',
   },
 
   practice: {

@@ -252,6 +252,17 @@ export const es = {
     practiceExplained: '300 familias inventadas para practicar. No puede dañar nada.',
     setUp: 'Preparar mi despensa',
     setUpExplained: 'Toma unos minutos. Tenga a mano un bolígrafo para anotar su PIN.',
+    factsTitle: 'Qué más hace',
+    reportFact: 'El informe del mes se llena solo',
+    reportFactMore:
+      'Una página de totales para un banco de alimentos, sin nombres de familias. Imprímala o guárdela para Excel.',
+    sampleChart: 'Una gráfica de ejemplo de visitas por día',
+    cardsFact: 'Las familias pueden tener una tarjeta',
+    cardsFactMore: 'Lleva su número. Imprima una, o 10 por página.',
+    privateFact: 'Las familias se quedan en su dispositivo',
+    privateFactMore:
+      'Nada de lo que escriba se envía a ningún lugar. El registro sigue funcionando sin internet.',
+    madeUp: 'Los nombres y números de estas imágenes son inventados.',
   },
 
   practice: {
