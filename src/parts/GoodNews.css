@@ -3,8 +3,8 @@
   align-items: center;
   gap: 0.7rem;
   padding: 0.7rem 1rem;
-  border: 3px solid var(--green);
   border-radius: var(--round);
-  color: var(--green);
-  font-weight: 700;
+  background: var(--mint);
+  color: var(--green-pressed);
+  font-weight: 650;
 }

@@ -4,10 +4,9 @@
   gap: 0.7rem;
   max-width: 24rem;
   padding: 0.7rem 1rem;
-  border: 3px solid var(--amber-line);
   border-radius: var(--round);
   background: var(--amber);
-  font-weight: 700;
+  font-weight: 650;
   text-align: left;
 }
 

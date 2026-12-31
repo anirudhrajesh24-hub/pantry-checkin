@@ -1,7 +1,7 @@
 .stock-list {
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--green);
+  border-top: 1px solid var(--hair);
   list-style: none;
 }
 
@@ -14,7 +14,7 @@
   min-height: 3.6rem;
   padding: 0.4rem 0.3rem;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hair);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -36,10 +36,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.2rem 0.6rem;
-  border: 2px solid var(--amber-line);
   border-radius: var(--round);
   background: var(--amber);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .stock-left {
