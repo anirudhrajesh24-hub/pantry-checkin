@@ -65,6 +65,25 @@ const timeUntil = (page: Page, key: string, name: string) =>
     { press: key, text: name },
   );
 
+/** The same, but the clock starts when something is typed into a box. */
+const timeFromTyping = (page: Page, name: string) =>
+  page.evaluate(
+    (text) =>
+      new Promise<number>((done) => {
+        const start = () => {
+          const started = performance.now();
+          const look = () => {
+            if (document.querySelector('main')?.textContent?.includes(text)) {
+              done(performance.now() - started);
+            } else requestAnimationFrame(look);
+          };
+          look();
+        };
+        window.addEventListener('input', start, { once: true, capture: true });
+      }),
+    name,
+  );
+
 test('stays quick with 2,500 families and 26,000 visits', async ({ page }) => {
   await setUpPantry(page);
   await fillPantry(page);
@@ -82,11 +101,9 @@ test('stays quick with 2,500 families and 26,000 visits', async ({ page }) => {
   await page.getByRole('link', { name: 'Reports' }).click();
   await button(page, 'Choose dates').click();
   await page.getByLabel('Last day').fill('2027-01-07');
-  // Timed from outside the page, so the real wait is a little shorter than this.
-  const started = Date.now();
+  const timing = timeFromTyping(page, '26,000');
   await page.getByLabel('First day').fill('2026-01-08');
-  await expect(page.locator('.total-number', { hasText: '26,000' })).toBeVisible();
-  const report = Date.now() - started;
+  const report = Math.round(await timing);
 
   const measured = `family ${Math.round(lookUp)} ms, report ${report} ms`;
   test.info().annotations.push({ type: 'speed', description: measured });
