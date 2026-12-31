@@ -23,6 +23,7 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     timezoneId: 'America/New_York',
     locale: 'en-US',
+    actionTimeout: 5000,
   },
   projects: Object.entries(sizes).flatMap(([size, viewport]) => [
     { name: `chromium ${size}`, use: { ...chrome, viewport } },

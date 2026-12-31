@@ -1,0 +1,25 @@
+import { expect, type Page } from '@playwright/test';
+
+/** A Thursday morning while the practice pantry is open. */
+export const THURSDAY = new Date('2027-01-07T11:00:00-05:00');
+
+export async function openPractice(page: Page) {
+  await page.clock.install({ time: THURSDAY });
+  await page.goto('/');
+  await expect(prompt(page)).toBeVisible();
+}
+
+export const prompt = (page: Page) =>
+  page.getByRole('heading', { name: "Type the family's number" });
+
+export const button = (page: Page, name: string) =>
+  page.getByRole('button', { name, exact: true });
+
+export async function tapNumber(page: Page, number: string) {
+  for (const digit of number) await button(page, digit).click();
+}
+
+export async function todayCount(page: Page): Promise<number> {
+  const text = await page.getByText(/^Today: /).innerText();
+  return Number(/(\d+) famil/.exec(text)?.[1]);
+}
