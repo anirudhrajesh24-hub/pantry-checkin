@@ -72,3 +72,20 @@ test('Undo stays in sight on a screen that is too short', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 520 });
   await expect(button(page, 'Undo')).toBeInViewport({ ratio: 1 });
 });
+
+test('messages never move the number pad', async ({ page }) => {
+  // In whole pixels, because browsers round the same place a little differently.
+  const place = async () => {
+    const box = await button(page, '5').boundingBox();
+    return [Math.round(box!.x), Math.round(box!.y)];
+  };
+  const before = await place();
+  await tapNumber(page, '9998');
+  await expect(page.getByText('No family has the number 9998')).toBeVisible();
+  expect(await place()).toEqual(before);
+
+  await tapNumber(page, '1001');
+  await button(page, 'Check in').click();
+  await expect(page.getByRole('heading', { name: 'Checked in' })).toBeVisible();
+  expect(await place()).toEqual(before);
+});
