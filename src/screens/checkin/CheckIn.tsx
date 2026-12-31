@@ -18,6 +18,7 @@ import { LastVisit } from './LastVisit.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
 import { TodayCount } from './TodayCount.tsx';
+import { useScannerGuard } from './useScannerGuard.ts';
 import { useSettled } from './useSettled.ts';
 import { useNumberKeys } from './useNumberKeys.ts';
 
@@ -80,6 +81,8 @@ export function CheckIn() {
     },
     [pantry, today],
   );
+
+  useScannerGuard();
 
   // The 4th digit is enough. Nobody has to press Enter.
   useEffect(() => {
