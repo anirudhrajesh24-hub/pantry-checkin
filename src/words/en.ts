@@ -91,6 +91,7 @@ export const en = {
     add: 'Add a family',
     more: 'Show more families',
     search: 'Find by name, phone or number',
+    printCards: "Print everyone's cards",
   },
 
   familyForm: {
@@ -146,6 +147,12 @@ export const en = {
 
   cards: {
     printOne: 'Print card',
+    allTitle: "Print everyone's cards",
+    allExplained: (cards: number, pages: number) =>
+      `${count(cards, 'card', 'cards')} on ${count(pages, 'page', 'pages')}, 10 to a page. Families not coming anymore are left out.`,
+    paper:
+      'Use business card paper, 2 cards across and 5 down, or cut plain paper along the lines. In the print window, keep the size at 100%.',
+    printAll: (cards: number) => `Print ${count(cards, 'card', 'cards')}`,
   },
 };
 

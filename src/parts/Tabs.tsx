@@ -5,6 +5,9 @@ import './Tabs.css';
 
 const SCREENS = ['families'] as const;
 
+/** Screens that belong under another tab. */
+const HOME_TAB: Record<string, string> = { cards: 'families' };
+
 /** The way around for a coordinator. Volunteers never see it. */
 export function Tabs() {
   const words = useWords().tabs;
@@ -16,7 +19,7 @@ export function Tabs() {
           key={name}
           className="tab"
           href={`#${name}`}
-          aria-current={screen === name ? 'page' : undefined}
+          aria-current={(HOME_TAB[screen] ?? screen) === name ? 'page' : undefined}
         >
           {words[name]}
         </a>

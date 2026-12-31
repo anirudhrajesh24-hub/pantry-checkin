@@ -46,3 +46,10 @@
 .icon {
   flex: none;
 }
+
+.button:disabled {
+  border-color: var(--line);
+  background: var(--shade);
+  color: var(--quiet);
+  cursor: default;
+}

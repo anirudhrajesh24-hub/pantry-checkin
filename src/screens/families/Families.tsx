@@ -34,6 +34,9 @@ export function Families() {
           <Button look="main" onClick={() => go('families', 'new')}>
             {words.familyList.add}
           </Button>
+          <Button icon="print" onClick={() => go('cards')}>
+            {words.familyList.printCards}
+          </Button>
         </div>
         <TextBox
           label={words.familyList.search}
