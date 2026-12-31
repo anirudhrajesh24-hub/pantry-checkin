@@ -54,3 +54,19 @@ Why the project is the way it is. Newest at the bottom.
 ## Helper packages for tests
 
 - **fake-indexeddb** lets the saving code be tested in a second, without a browser.
+
+## Families and cards
+
+- **Going back to check-in always locks the coordinator screens.** One rule is easier to
+  remember than a "still unlocked" state, and a volunteer can be handed the tablet anytime.
+- **Cards match common business card paper:** letter size, 2 across, 5 down.
+- **The "may already be here" check looks at the name and the phone**, and never blocks
+  saving. Two families can share both.
+
+## Reports
+
+- **"This week" and "This month" stop at today**, so a report doesn't show zeros for days
+  that have not happened.
+- **Past 62 days the chart shows months**, because day bars get too thin to read.
+- **CSV files write family numbers as ="0042".** It is the only way a CSV opened in Excel
+  keeps the zeros. Other typed text gets a mark in front if it could run as a formula.
