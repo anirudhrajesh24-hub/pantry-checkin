@@ -44,6 +44,7 @@ export const en = {
     checkIn: 'Back to check-in',
     reports: 'Reports',
     settings: 'Settings',
+    extras: 'Extras',
   },
 
   numberPad: {
@@ -594,6 +595,19 @@ export const en = {
         .filter(Boolean)
         .join(' ');
     },
+    summary: 'See total hours, and fix a forgotten sign-out',
+    forgotten: 'Forgot to sign out',
+    forgottenExplained: 'These times are not counted until you say when they left.',
+    leftAt: (name: string, day: string) => `When did ${name} leave on ${day}?`,
+    cameAt: (time: string) => `Came at ${time}`,
+    saveTime: 'Save the time',
+    wrongTime: 'That is before they came. Check the time.',
+    person: 'Name',
+    times: 'Times',
+    total: 'Total',
+    hours: 'Hours',
+    none: 'Nobody signed out in these dates.',
+    fileName: (from: string, to: string) => `volunteer hours ${from} to ${to}`,
   },
 };
 

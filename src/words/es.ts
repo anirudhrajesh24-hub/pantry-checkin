@@ -45,6 +45,7 @@ export const es = {
     checkIn: 'Volver al registro',
     reports: 'Informes',
     settings: 'Ajustes',
+    extras: 'Extras',
   },
 
   numberPad: {
@@ -600,5 +601,18 @@ export const es = {
         .filter(Boolean)
         .join(' y ');
     },
+    summary: 'Vea el total de horas y corrija una salida olvidada',
+    forgotten: 'Olvidaron anotar su salida',
+    forgottenExplained: 'Estas horas no cuentan hasta que usted diga cuándo se fueron.',
+    leftAt: (name: string, day: string) => `¿A qué hora se fue ${name} el ${day}?`,
+    cameAt: (time: string) => `Llegó a las ${time}`,
+    saveTime: 'Guardar la hora',
+    wrongTime: 'Eso es antes de que llegara. Revise la hora.',
+    person: 'Nombre',
+    times: 'Veces',
+    total: 'Total',
+    hours: 'Horas',
+    none: 'Nadie anotó su salida en estas fechas.',
+    fileName: (from: string, to: string) => `horas de voluntarios ${from} a ${to}`,
   },
 } satisfies Words;
