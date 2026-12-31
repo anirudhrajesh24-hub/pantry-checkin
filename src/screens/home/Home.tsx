@@ -2,7 +2,8 @@ import { useDoor } from '../../doorContext.ts';
 import { usePantry, useSettings } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
-import { Icon, type IconName } from '../../parts/Icon.tsx';
+import type { IconName } from '../../parts/Icon.tsx';
+import { Way } from '../../parts/Way.tsx';
 import { GroceryBag } from '../../parts/pictures/GroceryBag.tsx';
 import { useWords } from '../../words/index.ts';
 import './Home.css';
@@ -14,16 +15,9 @@ export function Home() {
   const pantry = usePantry();
   const door = useDoor();
 
-  const way = (address: string, icon: IconName, title: string, about: string) => (
+  const way = (to: string, icon: IconName, title: string, about: string) => (
     <li>
-      <a className="home-way" href={`#${address}`}>
-        <Icon name={icon} />
-        <span>
-          <strong>{title}</strong>
-          <br />
-          {about}
-        </span>
-      </a>
+      <Way to={to} icon={icon} title={title} about={about} />
     </li>
   );
 
