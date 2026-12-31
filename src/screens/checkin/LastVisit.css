@@ -1,4 +1,7 @@
 .last {
+  /* Undo is always in sight, even if a long name leaves too little room above. */
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

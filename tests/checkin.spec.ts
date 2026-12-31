@@ -67,3 +67,9 @@ test('Home is one tap away right after a check-in, and leads back', async ({ pag
   await expect(prompt(page)).toBeVisible();
   await expect(page.getByText('Last: 1001')).toBeVisible();
 });
+
+test('Undo stays in sight on a screen that is too short', async ({ page }) => {
+  await openPractice(page);
+  await page.setViewportSize({ width: 1024, height: 520 });
+  await expect(button(page, 'Undo')).toBeInViewport({ ratio: 1 });
+});
