@@ -70,3 +70,18 @@ Why the project is the way it is. Newest at the bottom.
 - **Past 62 days the chart shows months**, because day bars get too thin to read.
 - **CSV files write family numbers as ="0042".** It is the only way a CSV opened in Excel
   keeps the zeros. Other typed text gets a mark in front if it could run as a formula.
+
+## Setup, PIN and saved copies
+
+- **The PIN is saved scrambled** (PBKDF2, 310,000 rounds), never as it is, and never in a
+  saved copy. After 5 wrong tries the wait is 30 seconds, then doubles up to 5 minutes.
+- **A new PIN always comes with a new recovery code**, so an old printout stops working.
+- **Rows with a problem are left out of an import, and the rest can still come in.** One
+  bad row should not hold up 400 good ones.
+- **A list with only a household total counts everyone as adults**, and says so next to
+  each family. Guessing ages would make reports look more exact than they are.
+- **Undoing an import keeps families that have already visited**, so reports don't change.
+- **A copy's password is shown while it is typed.** A typing mistake nobody saw would lock
+  the pantry out of its own backup.
+- **Practice copies are refused in a real pantry**, and the other way around.
+- **Days and hours are printed on family cards.** That is their only job in version 1.
