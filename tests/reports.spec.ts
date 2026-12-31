@@ -69,6 +69,13 @@ test('the printed page has totals and no family names', async ({ page }) => {
   await expect(paper).toContainText('Practice pantry. These families are not real.');
   await expect(paper).toContainText('Totals only.');
   // Everything has to fit, because what is cut off would be lost without a word.
-  const spills = await paper.evaluate((node) => node.scrollHeight > node.clientHeight);
-  expect(spills).toBe(false);
+  // Measured part by part, because Safari's own total is sometimes a pixel off.
+  const roomLeft = await paper.evaluate((sheet) => {
+    const margin = Number.parseFloat(getComputedStyle(sheet).paddingBottom);
+    const ends = [...sheet.querySelectorAll('*')].map(
+      (part) => part.getBoundingClientRect().bottom,
+    );
+    return sheet.getBoundingClientRect().bottom - margin - Math.max(...ends);
+  });
+  expect(roomLeft).toBeGreaterThan(-1);
 });
