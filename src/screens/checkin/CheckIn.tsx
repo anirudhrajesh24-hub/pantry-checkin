@@ -227,13 +227,18 @@ export function CheckIn({ startWith = '' }: Props) {
             <CheckedIn family={view.family} />
           ) : (
             <>
-              {/* An explanation is worth more than a picture, so it takes its place. */}
-              {view.noFamily ? (
-                <Notice>{words.checkIn.noFamily(view.noFamily)}</Notice>
-              ) : (
-                <FoodRow foods={ON_THE_CARD} />
-              )}
-              <CardOnTable top={<h1>{words.checkIn.prompt}</h1>}>
+              <FoodRow foods={ON_THE_CARD} />
+              {/* What went wrong takes the place of the prompt, so nothing else moves. */}
+              <CardOnTable
+                top={
+                  <>
+                    <h1 className={view.noFamily && 'unseen'}>{words.checkIn.prompt}</h1>
+                    {view.noFamily && (
+                      <Notice>{words.checkIn.noFamily(view.noFamily)}</Notice>
+                    )}
+                  </>
+                }
+              >
                 <NumberDisplay digits={digits} />
               </CardOnTable>
             </>

@@ -33,10 +33,6 @@
   --food: 4.6rem;
 }
 
-.checkin-typed .notice {
-  margin-bottom: 0.8rem;
-}
-
 /* Wide, short screens put the number pad beside the number, so nothing scrolls. */
 @media (min-width: 850px) and (max-height: 900px) {
   .checkin {
@@ -80,8 +76,32 @@
     display: none;
   }
 
+  /* The same height for every message, so the number pad never moves. */
+  .checkin-typed .idcard {
+    height: 11rem;
+    padding-block: 1rem;
+  }
+
   .checkin-typed .idcard-body {
+    gap: 0.2rem;
     min-height: 0;
+    padding-top: 0.8rem;
+  }
+
+  .checkin-typed .idcard:has(.checkedin-mark) {
+    align-content: center;
+  }
+
+  .checkin-typed .idcard:has(.checkedin-mark) .idcard-top {
+    display: none;
+  }
+
+  .checkin-typed .checkedin-mark {
+    height: 3.2rem;
+  }
+
+  .checkin-typed .idcard:has(.notice) {
+    padding-top: 0.7rem;
   }
 
   /* The count and two buttons leave little room for the pantry's name. */
