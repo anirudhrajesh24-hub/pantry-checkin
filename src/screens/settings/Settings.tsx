@@ -8,6 +8,7 @@ import { PantryName } from './PantryName.tsx';
 import { VisitLimitChoice } from './VisitLimitChoice.tsx';
 import { OpenTimes } from './OpenTimes.tsx';
 import { formatOpenTimes } from '../../words/format.ts';
+import { Tick } from '../../parts/Tick.tsx';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -64,6 +65,17 @@ export function Settings() {
             now={formatOpenTimes(words, settings) || words.settings.notSet}
           >
             <OpenTimes {...part} />
+          </Part>
+          <Part
+            title={words.settings.volunteersTitle}
+            now={settings.volunteersAdd ? words.settings.yes : words.settings.no}
+          >
+            <p>{words.settings.volunteersExplained}</p>
+            <Tick
+              label={words.settings.volunteersAdd}
+              ticked={settings.volunteersAdd}
+              onChange={(volunteersAdd) => void part.change({ volunteersAdd })}
+            />
           </Part>
         </div>
       </div>

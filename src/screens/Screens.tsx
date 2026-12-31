@@ -9,7 +9,7 @@ import { Reports } from './reports/Reports.tsx';
 import { ThingsToTry } from './practice/ThingsToTry.tsx';
 import { type ReactNode, useCallback } from 'react';
 import { useLive } from '../data/useLive.ts';
-import { SettingsContext, usePantry } from '../pantryContext.ts';
+import { SettingsContext, usePantry, useSettings } from '../pantryContext.ts';
 import { useWords } from '../words/index.ts';
 import { Coordinator } from './pin/Coordinator.tsx';
 import { Settings } from './settings/Settings.tsx';
@@ -34,8 +34,10 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
 /** Every screen of an open pantry, picked by the address. */
 function Screen() {
   const { screen, detail } = useRoute();
+  const { volunteersAdd } = useSettings();
   const forCoordinators = coordinatorScreen(screen, detail);
   if (forCoordinators) return <Coordinator>{forCoordinators}</Coordinator>;
+  if (screen === 'add' && volunteersAdd) return <AddFamily volunteer />;
   if (screen === 'practice') return <ThingsToTry />;
   // An address we don't know is safest treated as the check-in screen.
   return <CheckIn startWith={isFamilyId(detail) ? detail : ''} />;

@@ -7,17 +7,25 @@ import type { Family, FamilyDetails } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import { FamilyForm } from './FamilyForm.tsx';
 import { FamilySaved } from './FamilySaved.tsx';
+import { Button } from '../../parts/Button.tsx';
+import { go } from '../../route.ts';
 
-export function AddFamily() {
-  const words = useWords().familyForm;
+/** Volunteers get the same form without the way to the coordinator screens. */
+export function AddFamily({ volunteer = false }: { volunteer?: boolean }) {
+  const { familyForm: words, tabs } = useWords();
   const pantry = usePantry();
   const [saved, setSaved] = useState<Family | null>(null);
 
   const save = async (details: FamilyDetails) =>
     setSaved(await pantry.addFamily(details, toLocalDate(new Date())));
 
+  const backToCheckIn = (
+    <Button icon="back" onClick={() => go('')}>
+      {tabs.checkIn}
+    </Button>
+  );
   return (
-    <Frame corner={<Tabs />}>
+    <Frame corner={volunteer ? backToCheckIn : <Tabs />}>
       <div className="page">
         {saved ? (
           <FamilySaved family={saved} onAddAnother={() => setSaved(null)} />

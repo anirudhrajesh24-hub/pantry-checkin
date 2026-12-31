@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
-import { usePantry } from '../../pantryContext.ts';
+import { usePantry, useSettings } from '../../pantryContext.ts';
 import { Button } from '../../parts/Button.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { lastFourOfPhone, searchFamilies } from '../../rules/search.ts';
 import { countPeople, type Family } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
+import { go } from '../../route.ts';
 import './FindFamily.css';
 
 /** More than this and it is quicker to type another letter than to read the list. */
@@ -19,6 +20,7 @@ interface Props {
 export function FindFamily({ onPick, onBack }: Props) {
   const words = useWords();
   const pantry = usePantry();
+  const { volunteersAdd } = useSettings();
   const [text, setText] = useState('');
   const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
   const families = useLive(askFamilies) ?? [];
@@ -68,6 +70,7 @@ export function FindFamily({ onPick, onBack }: Props) {
         {matches.length > MOST_SHOWN && words.find.more(matches.length - MOST_SHOWN)}
         {matches.length === 0 && text.trim().length > 2 && words.find.nobody}
       </p>
+      {volunteersAdd && <Button onClick={() => go('add')}>{words.find.addNew}</Button>}
     </div>
   );
 }

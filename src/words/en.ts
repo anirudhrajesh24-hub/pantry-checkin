@@ -87,6 +87,7 @@ export const en = {
     more: (number: number) => `${number} more. Keep typing to see fewer.`,
     nobody: 'No family matches. Check it and try again.',
     back: 'Back to the number pad',
+    addNew: 'Add a new family',
   },
 
   familyList: {
@@ -312,6 +313,12 @@ export const en = {
     opensAt: 'Opens at',
     closesAt: 'Closes at',
     notSet: 'Not set',
+    volunteersTitle: 'Volunteers can add families',
+    volunteersExplained:
+      'Adds an "Add a new family" button to the check-in screen, under "Find by name or phone". Volunteers still can\'t see or change the details of other families.',
+    volunteersAdd: 'Let volunteers add families',
+    yes: 'Yes',
+    no: 'No',
   },
 };
 
