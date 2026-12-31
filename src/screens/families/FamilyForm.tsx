@@ -1,4 +1,4 @@
-import { type SubmitEvent, useCallback, useState } from 'react';
+import { type SubmitEvent, useCallback, useRef, useState } from 'react';
 import { Stepper } from '../../parts/Stepper.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { ageRange } from '../../rules/ages.ts';
@@ -51,6 +51,8 @@ export function FamilyForm({ onSave }: Props) {
   const twins = findTwins(families, tidy.name, tidy.phone);
   const [showTwins, setShowTwins] = useState(false);
 
+  const nameBox = useRef<HTMLInputElement>(null);
+
   // Nothing is pointed out until someone tries to save.
   const [tried, setTried] = useState(false);
   const nameMissing = tried && !details.name.trim();
@@ -59,7 +61,8 @@ export function FamilyForm({ onSave }: Props) {
   const save = (event: SubmitEvent) => {
     event.preventDefault();
     setTried(true);
-    if (!details.name.trim() || countPeople(details.household) === 0) return;
+    if (!tidy.name) nameBox.current?.focus();
+    if (!tidy.name || countPeople(details.household) === 0) return;
     if (twins.length > 0) setShowTwins(true);
     else onSave(tidy);
   };
@@ -91,6 +94,7 @@ export function FamilyForm({ onSave }: Props) {
         label={words.name}
         autoFocus
         aria-required
+        ref={nameBox}
         value={details.name}
         onChange={(event) => change({ name: event.target.value })}
       />

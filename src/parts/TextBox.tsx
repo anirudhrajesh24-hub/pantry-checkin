@@ -1,10 +1,11 @@
-import { type InputHTMLAttributes, useId } from 'react';
+import { type InputHTMLAttributes, type Ref, useId } from 'react';
 import './TextBox.css';
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   /** A few words under the label, only when they are needed. */
   hint?: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
 export function TextBox({ label, hint, ...rest }: Props) {
