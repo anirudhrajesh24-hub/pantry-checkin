@@ -1,8 +1,10 @@
-import { type ComponentProps, useEffect, useState } from 'react';
+import { type ComponentProps, useCallback, useEffect, useState } from 'react';
+import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
-import { toLocalDate } from '../../rules/dates.ts';
+import { Frame } from '../../parts/Frame.tsx';
 import { ID_LENGTH } from '../../rules/familyId.ts';
 import type { Family, Visit } from '../../rules/types.ts';
+import { useToday } from '../../useToday.ts';
 import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
@@ -10,6 +12,7 @@ import { FamilyFound } from './FamilyFound.tsx';
 import { LastVisit } from './LastVisit.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
+import { TodayCount } from './TodayCount.tsx';
 import { useSettled } from './useSettled.ts';
 import { useNumberKeys } from './useNumberKeys.ts';
 
@@ -23,6 +26,10 @@ type View =
   | { name: 'found'; family: Family; visitId: string }
   | { name: 'done'; family: Family; visitId: string };
 
+function latestOf(visits: Visit[]): Visit | null {
+  return visits.toSorted((a, b) => a.at.localeCompare(b.at)).at(-1) ?? null;
+}
+
 /** The number pad comes back right where Check in was, so it rests for a moment. */
 function RestedNumberPad(props: ComponentProps<typeof NumberPad>) {
   return <NumberPad {...props} resting={!useSettled()} />;
@@ -33,15 +40,12 @@ export function CheckIn() {
   const pantry = usePantry();
   const [digits, setDigits] = useState('');
   const [view, setView] = useState<View>({ name: 'typing' });
-  const [last, setLast] = useState<Visit | null>(null);
-
-  useEffect(() => {
-    void pantry.latestVisit(toLocalDate(new Date())).then(setLast);
-  }, [pantry]);
+  const today = useToday();
+  const askToday = useCallback(() => pantry.listVisits(today, today), [pantry, today]);
+  const visitsToday = useLive(askToday) ?? [];
 
   const undo = async (visit: Visit) => {
     await pantry.undoVisit(visit.id, new Date());
-    setLast(await pantry.latestVisit(visit.date));
     setView({ name: 'typing' });
   };
 
@@ -77,24 +81,28 @@ export function CheckIn() {
     return () => clearTimeout(timer);
   }, [view]);
 
+  const count = <TodayCount visits={visitsToday} today={today} />;
+
   if (view.name === 'found') {
     const { family, visitId } = view;
     const checkIn = async () => {
       const now = new Date();
-      setLast(await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false }));
+      await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
       setView({ name: 'done', family, visitId });
     };
     return (
-      <FamilyFound
-        family={family}
-        onCheckIn={() => void checkIn()}
-        onNotThisFamily={() => setView({ name: 'typing' })}
-      />
+      <Frame corner={count}>
+        <FamilyFound
+          family={family}
+          onCheckIn={() => void checkIn()}
+          onNotThisFamily={() => setView({ name: 'typing' })}
+        />
+      </Frame>
     );
   }
 
   return (
-    <>
+    <Frame corner={count}>
       <div className="checkin">
         <section className="checkin-typed">
           {view.name === 'done' ? (
@@ -108,7 +116,7 @@ export function CheckIn() {
         </section>
         <RestedNumberPad {...keys} />
       </div>
-      <LastVisit visit={last} onUndo={(visit) => void undo(visit)} />
-    </>
+      <LastVisit visit={latestOf(visitsToday)} onUndo={(visit) => void undo(visit)} />
+    </Frame>
   );
 }

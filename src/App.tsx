@@ -16,7 +16,7 @@ export function App() {
 
   if (!pantry) {
     return (
-      <Frame pantryName={words.siteName}>
+      <Frame>
         <p role="status">{words.oneMoment}</p>
       </Frame>
     );
@@ -24,9 +24,7 @@ export function App() {
 
   return (
     <PantryContext value={pantry}>
-      <Frame pantryName={words.practiceName}>
-        <CheckIn />
-      </Frame>
+      <CheckIn />
     </PantryContext>
   );
 }

@@ -15,6 +15,7 @@ export const en = {
 
   oneMoment: 'One moment',
 
+  families: (number: number) => count(number, 'family', 'families'),
   people: (number: number) => count(number, 'person', 'people'),
   adults: (number: number) => count(number, 'adult', 'adults'),
   children: (number: number) => count(number, 'child', 'children'),
@@ -37,6 +38,7 @@ export const en = {
   },
 
   checkIn: {
+    today: 'Today',
     prompt: "Type the family's number",
     familyNumber: (id: string) => `Number ${id}`,
     checkIn: 'Check in',
