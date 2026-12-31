@@ -9,7 +9,7 @@
 
 .chart line {
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 3;
 }
 
 .chart text {

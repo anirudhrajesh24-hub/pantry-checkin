@@ -1,7 +1,7 @@
-/* Ruled lines like a paper form. The number comes first because people look for it. */
+/* The number comes first because people look for it. */
 .totals {
   margin: 0;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--green);
 }
 
 .total {
@@ -27,7 +27,8 @@
 .total-number {
   grid-row: 1 / 3;
   grid-column: 1;
-  font-size: 2.2rem;
+  color: var(--green);
+  font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
   text-align: right;
@@ -35,4 +36,19 @@
 
 .total-meaning {
   grid-column: 2;
+}
+
+.age {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.age .household {
+  flex: none;
+  width: 2rem;
+}
+
+.age .household svg {
+  height: 2.6rem;
 }

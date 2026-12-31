@@ -4,7 +4,10 @@ import { useWords } from '../../words/index.ts';
 import { ageRange } from '../../rules/ages.ts';
 import { barsFor } from '../../rules/chart.ts';
 import { VisitsChart, VisitsTable } from './VisitsChart.tsx';
+import { HouseholdPicture } from '../../parts/pictures/HouseholdPicture.tsx';
 import './ReportBody.css';
+
+const NOBODY = { adults: 0, children: 0, seniors: 0 };
 
 /** The numbers, each with what it means. The same on screen and on paper. */
 export function ReportBody({ report }: { report: Report }) {
@@ -42,7 +45,12 @@ export function ReportBody({ report }: { report: Report }) {
         <tbody>
           {(['adults', 'children', 'seniors'] as const).map((group) => (
             <tr key={group}>
-              <th scope="row">{words[group](ageRange(group))}</th>
+              <th scope="row">
+                <span className="age">
+                  <HouseholdPicture household={{ ...NOBODY, [group]: 1 }} />
+                  {words[group](ageRange(group))}
+                </span>
+              </th>
               <td>{report.peopleServed[group].toLocaleString()}</td>
               <td>{report.differentPeople[group].toLocaleString()}</td>
             </tr>

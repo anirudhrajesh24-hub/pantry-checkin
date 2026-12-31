@@ -17,6 +17,10 @@
   font-weight: 700;
 }
 
+.report-paper :is(h1, .total-number) {
+  color: #000;
+}
+
 .report-paper h1 {
   font-size: 21pt;
 }
@@ -37,6 +41,10 @@
 
 .report-paper .total-number {
   font-size: 20pt;
+}
+
+.report-paper .age .household {
+  display: none;
 }
 
 .report-paper .chart svg {
