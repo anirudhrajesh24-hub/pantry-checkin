@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from 'react';
+import { useEffectEvent, useLayoutEffect } from 'react';
 
 interface Keys {
   onDigit: (digit: string) => void;
@@ -12,15 +12,17 @@ interface Keys {
  */
 export function useNumberKeys(listening: boolean, keys: Keys) {
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!listening || event.ctrlKey || event.metaKey || event.altKey) return;
     if (/^\d$/.test(event.key)) keys.onDigit(event.key);
     else if (event.key === 'Backspace') keys.onBack();
     else if (event.key === 'Escape') keys.onClear();
   });
 
-  useEffect(() => {
-    if (!listening) return;
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [listening]);
+  // Starts listening before the screen is even painted, and never stops. Adding and
+  // removing this as screens change would drop the first digits of a fast scan.
+  useLayoutEffect(() => {
+    const listener = (event: KeyboardEvent) => onKey(event);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
 }
