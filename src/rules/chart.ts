@@ -29,10 +29,10 @@ export function barsFor(days: DayCount[]): Bars {
  * Labels every bar that has a visit, and skips some only when they would crowd.
  * `apart` is how many places there must be between two labels.
  */
-export function pickLabels(bars: Bar[], apart: number): boolean[] {
+export function pickLabels(values: number[], apart: number): boolean[] {
   let last = -Infinity;
-  return bars.map((bar, place) => {
-    if (bar.visits === 0 || place - last < apart) return false;
+  return values.map((value, place) => {
+    if (value === 0 || place - last < apart) return false;
     last = place;
     return true;
   });

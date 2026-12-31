@@ -20,7 +20,7 @@ test('a year is drawn month by month, and no visit is lost', () => {
 });
 
 test('quiet days get no label, and crowded ones take turns', () => {
-  const bars = [1, 0, 1, 1, 1].map((visits, day) => ({ date: `day ${day}`, visits }));
-  expect(pickLabels(bars, 1)).toEqual([true, false, true, true, true]);
-  expect(pickLabels(bars, 2)).toEqual([true, false, true, false, true]);
+  const values = [1, 0, 1, 1, 1];
+  expect(pickLabels(values, 1)).toEqual([true, false, true, true, true]);
+  expect(pickLabels(values, 2)).toEqual([true, false, true, false, true]);
 });
