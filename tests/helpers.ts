@@ -41,6 +41,7 @@ export const prints = (page: Page) =>
 /** Opens the coordinator screens with the practice PIN. */
 export async function openCoordinator(page: Page) {
   await button(page, 'Coordinator').click();
+  await expect(page.getByRole('heading', { name: 'Coordinator PIN' })).toBeVisible();
   await page.keyboard.type('1234');
   await button(page, 'Open').click();
   await expect(page.getByRole('link', { name: 'Reports' })).toBeVisible();
