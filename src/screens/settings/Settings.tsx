@@ -6,6 +6,8 @@ import { type Settings as PantrySettings } from '../../rules/settings.ts';
 import { useWords } from '../../words/index.ts';
 import { PantryName } from './PantryName.tsx';
 import { VisitLimitChoice } from './VisitLimitChoice.tsx';
+import { OpenTimes } from './OpenTimes.tsx';
+import { formatOpenTimes } from '../../words/format.ts';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -56,6 +58,12 @@ export function Settings() {
           </Part>
           <Part title={words.settings.limit} now={words.limits[settings.visitLimit]}>
             <VisitLimitChoice {...part} />
+          </Part>
+          <Part
+            title={words.settings.openTitle}
+            now={formatOpenTimes(words, settings) || words.settings.notSet}
+          >
+            <OpenTimes {...part} />
           </Part>
         </div>
       </div>

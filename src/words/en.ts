@@ -15,6 +15,8 @@ export const en = {
 
   oneMoment: 'One moment',
 
+  openTimes: (days: string, from: string, to: string) => `${days}, ${from} to ${to}`,
+
   families: (number: number) => count(number, 'family', 'families'),
   people: (number: number) => count(number, 'person', 'people'),
   adults: (number: number) => count(number, 'adult', 'adults'),
@@ -305,6 +307,11 @@ export const en = {
     newName: 'New pantry name',
     save: 'Save',
     saved: 'Saved',
+    openTitle: 'Days and hours',
+    openExplained: 'Printed on family cards, so families know when to come.',
+    opensAt: 'Opens at',
+    closesAt: 'Closes at',
+    notSet: 'Not set',
   },
 };
 

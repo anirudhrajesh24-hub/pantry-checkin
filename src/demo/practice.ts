@@ -11,7 +11,7 @@ const SEED = 2027;
 export const PRACTICE_PIN = '1234';
 
 /** Raise this when practice data changes, so devices that practiced before get it too. */
-const VERSION = 2;
+const VERSION = 3;
 
 export interface Filled {
   at: string;
@@ -38,7 +38,7 @@ export function inventPractice(now: Date): Practice {
   return {
     families,
     visits: inventVisits(random, families, now),
-    settings: { ...DEFAULT_SETTINGS, pantryName: NAME },
+    settings: { ...DEFAULT_SETTINGS, pantryName: NAME, openDays: [2, 4] },
   };
 }
 
