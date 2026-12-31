@@ -25,7 +25,7 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
     case 'bringin':
       return <BringIn />;
     case 'cards':
-      return <AllCards />;
+      return <AllCards importId={detail} />;
     case 'reports':
       return <Reports />;
     case 'settings':

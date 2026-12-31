@@ -55,3 +55,5 @@ export async function openPractice(now: Date): Promise<Pantry> {
   if (practiceIsStale(filled, now)) await startPracticeOver(now);
   return openPantry('practice');
 }
+
+export type { LastImport, UndoneImport } from './imports.ts';

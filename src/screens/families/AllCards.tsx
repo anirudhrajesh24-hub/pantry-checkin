@@ -7,13 +7,20 @@ import { CARDS_PER_PAGE, PrintCards } from '../../parts/PrintCards.tsx';
 import { Tabs } from '../../parts/Tabs.tsx';
 import { useWords } from '../../words/index.ts';
 
+interface Props {
+  /** Only the families from this list that was brought in. */
+  importId?: string;
+}
+
 /** Prints a card for everyone who still comes. */
-export function AllCards() {
+export function AllCards({ importId }: Props) {
   const words = useWords().cards;
   const pantry = usePantry();
   const [printing, setPrinting] = useState(false);
   const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
-  const families = useLive(askFamilies)?.filter((family) => !family.notComing);
+  const families = useLive(askFamilies)?.filter(
+    (family) => !family.notComing && (!importId || family.importId === importId),
+  );
 
   return (
     <Frame corner={<Tabs />}>

@@ -363,6 +363,39 @@ export const en = {
     untitled: (number: number) => `Column ${number}`,
     example: (text: string) => (text ? `For example: ${text}` : 'This column is empty'),
     otherFile: 'Choose another file',
+    ready: (number: number) =>
+      number === 1
+        ? '1 family is ready'
+        : `${number.toLocaleString('en-US')} families are ready`,
+    stuck: (number: number) =>
+      `${count(number, 'row', 'rows')} can't come in. They are listed first. You can fix the file and choose it again, or go on without them.`,
+    save: (number: number) => `Bring in ${count(number, 'family', 'families')}`,
+    backToColumns: 'Back to the columns',
+    rowTitle: 'Row',
+    nameTitle: 'Name',
+    peopleTitle: 'People',
+    noteTitle: 'What to know',
+    leftOut: 'Left out.',
+    problems: {
+      noName: 'The name is missing.',
+      noPeople: 'It does not say how many people are in the family.',
+      badCount: 'The number of people does not look right.',
+      badNumber: 'The family number should have 4 digits.',
+      numberTwice: 'This number is in the file more than once.',
+      numberTaken: 'A family here already has this number.',
+    },
+    notes: {
+      zerosAdded: 'Zeros put back at the front of the number.',
+      countedAsAdults:
+        'No ages given, so everyone counts as an adult until you change it.',
+      dateLeftOut: 'We could not read the date they joined, so it is left empty.',
+      newNumber: 'Will get the next free number.',
+    },
+    done: (number: number) =>
+      `${count(number, 'family is', 'families are')} in your list`,
+    printCards: 'Print their cards',
+    seeFamilies: 'See all families',
+    needName: 'Choose which column has the name.',
   },
 };
 

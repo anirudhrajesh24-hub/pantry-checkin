@@ -3,17 +3,19 @@ import { Choice } from '../../parts/Choice.tsx';
 import { COLUMN_KINDS, type Columns } from '../../rules/importColumns.ts';
 import type { Rows } from '../../rules/importFile.ts';
 import { useWords } from '../../words/index.ts';
+import { Notice } from '../../parts/Notice.tsx';
 import './MatchColumns.css';
 
 interface Props {
   rows: Rows;
   columns: Columns;
   onChange: (columns: Columns) => void;
+  onNext: () => void;
   onBack: () => void;
 }
 
-export function MatchColumns({ rows, columns, onChange, onBack }: Props) {
-  const words = useWords().bringIn;
+export function MatchColumns({ rows, columns, onChange, onNext, onBack }: Props) {
+  const { bringIn: words, setup } = useWords();
   const [titles = [], ...families] = rows;
   /** The first thing in a column, so people can see that they matched the right one. */
   const example = (column: number) =>
@@ -49,7 +51,11 @@ export function MatchColumns({ rows, columns, onChange, onBack }: Props) {
           );
         })}
       </div>
+      {columns.name === undefined && <Notice>{words.needName}</Notice>}
       <div className="actions">
+        <Button look="main" disabled={columns.name === undefined} onClick={onNext}>
+          {setup.next}
+        </Button>
         <Button icon="back" onClick={onBack}>
           {words.otherFile}
         </Button>
