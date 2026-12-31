@@ -1,6 +1,6 @@
 import { Button } from '../../parts/Button.tsx';
 import { Frame } from '../../parts/Frame.tsx';
-import { useWords } from '../../words/index.ts';
+import { useSwitchLanguage, useWords } from '../../words/index.ts';
 import { GroceryBag } from '../../parts/pictures/GroceryBag.tsx';
 import './Welcome.css';
 
@@ -11,9 +11,16 @@ interface Props {
 
 /** The first thing anybody sees on a new device. */
 export function Welcome({ onPractice, onSetUp }: Props) {
-  const words = useWords().welcome;
+  const { welcome: words, otherLanguage } = useWords();
+  const switchLanguage = useSwitchLanguage();
   return (
-    <Frame>
+    <Frame
+      corner={
+        <Button lang={otherLanguage.lang} onClick={switchLanguage}>
+          {otherLanguage.name}
+        </Button>
+      }
+    >
       <div className="welcome">
         <div className="welcome-hello">
           <h1>{words.title}</h1>

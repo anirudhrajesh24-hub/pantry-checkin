@@ -14,7 +14,7 @@ import {
 import { alreadyCame, limitSpan } from '../../rules/visitLimit.ts';
 import { useToday } from '../../useToday.ts';
 import { formatDay } from '../../words/format.ts';
-import { useWords } from '../../words/index.ts';
+import { useSwitchLanguage, useWords } from '../../words/index.ts';
 import { go } from '../../route.ts';
 import { FoodRow } from '../../parts/pictures/Food.tsx';
 import { CardOnTable } from './CardOnTable.tsx';
@@ -59,6 +59,7 @@ interface Props {
 
 export function CheckIn({ startWith = '' }: Props) {
   const words = useWords();
+  const switchLanguage = useSwitchLanguage();
   const pantry = usePantry();
   const { visitLimit } = useSettings();
   const [digits, setDigits] = useState(startWith);
@@ -135,6 +136,9 @@ export function CheckIn({ startWith = '' }: Props) {
   const countAndHome = (
     <div className="checkin-corner">
       {count}
+      <Button lang={words.otherLanguage.lang} onClick={switchLanguage}>
+        {words.otherLanguage.name}
+      </Button>
       <Button icon="home" onClick={() => go('home')}>
         {words.home.open}
       </Button>

@@ -56,7 +56,12 @@
 /* An upright tablet needs the height for the number pad. */
 @media (max-height: 1100px) and (orientation: portrait) {
   .checkin {
-    gap: 1.1rem;
+    gap: 0.8rem;
+    padding-block: 0.7rem;
+  }
+
+  .checkin-corner {
+    column-gap: 0.8rem;
   }
 
   .checkin-typed .food {
