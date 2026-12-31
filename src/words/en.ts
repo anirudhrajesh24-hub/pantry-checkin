@@ -464,6 +464,18 @@ export const en = {
     reminderOpen: 'Save a copy now',
     nothingHere: 'There are no families on this device yet, so nothing will be lost.',
   },
+
+  homeScreen: {
+    title: 'First, put this on your Home Screen',
+    why: 'Safari can erase what a website saved after about a week without a visit. Opened from the Home Screen, your families are kept.',
+    steps: [
+      "Press the Share button. It is a square with an arrow pointing up. If you don't see it, press the three dots first.",
+      'Scroll down and press "Add to Home Screen". Then press Add.',
+      'Close Safari. Open Check-In from your Home Screen, and set up your pantry there.',
+    ],
+    already:
+      'Always open it from the Home Screen. The one in Safari is a separate copy and will not show your families.',
+  },
 };
 
 export type Words = typeof en;

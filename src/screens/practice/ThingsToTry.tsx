@@ -36,7 +36,7 @@ export function ThingsToTry() {
     <Frame>
       <div className="page">
         <h1>{words.title}</h1>
-        <ol className="try">
+        <ol className="steps">
           <li>{words.tryCheckIn(TRY_CHECK_IN)}</li>
           <li>{words.tryAlreadyCame(TRY_ALREADY_CAME)}</li>
           <li>{words.tryReport(PRACTICE_PIN)}</li>

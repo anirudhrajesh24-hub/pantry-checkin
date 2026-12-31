@@ -1,31 +1,3 @@
-.try {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: try;
-}
-
-.try li {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  align-items: center;
-  gap: 1rem;
-  font-size: var(--text-large);
-  counter-increment: try;
-}
-
-.try li::before {
-  display: grid;
-  place-items: center;
-  height: 2.6rem;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  font-weight: 700;
-  content: counter(try);
-}
-
 .practice-ways-out {
   margin-top: 1.5rem;
   padding-top: 1.6rem;

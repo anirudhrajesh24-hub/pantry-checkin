@@ -14,6 +14,8 @@ import { Screens } from './screens/Screens.tsx';
 import { Setup } from './screens/setup/Setup.tsx';
 import { Welcome } from './screens/welcome/Welcome.tsx';
 import { useWords } from './words/index.ts';
+import { needsHomeScreen } from './screens/setup/homeScreen.ts';
+import { HomeScreenSteps } from './screens/setup/HomeScreenSteps.tsx';
 
 /** Remembers that this device was practicing, so reloading does not lose the place. */
 const PRACTICING = 'pantry-checkin:practicing';
@@ -79,6 +81,7 @@ export function App() {
     );
   }
   if (place === 'setup') {
+    if (needsHomeScreen()) return <HomeScreenSteps onBack={() => setPlace('welcome')} />;
     return (
       <Setup
         onSave={finishSetup}
