@@ -9,6 +9,8 @@ export interface Report {
   peopleServed: Household;
   /** Each family counted once, with the household size from its latest visit. */
   differentPeople: Household;
+  /** Families that joined in these dates. Ones with no join date are left out. */
+  newFamilies: number;
 }
 
 export interface ReportInput {
@@ -45,11 +47,15 @@ function latestVisits(visits: Visit[]): Visit[] {
 }
 
 export function buildReport(input: ReportInput): Report {
+  const { families, from, to } = input;
   const visits = countedVisits(input);
   return {
     visits: visits.length,
     familiesServed: new Set(visits.map((visit) => visit.familyId)).size,
     peopleServed: addUp(visits.map((visit) => visit.household)),
     differentPeople: addUp(latestVisits(visits).map((visit) => visit.household)),
+    newFamilies: families.filter(
+      ({ joinedOn }) => joinedOn !== null && joinedOn >= from && joinedOn <= to,
+    ).length,
   };
 }

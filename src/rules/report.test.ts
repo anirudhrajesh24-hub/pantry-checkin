@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { buildReport } from './report.ts';
-import { makeVisit, people, undone } from './testData.ts';
+import { makeFamily, makeVisit, people, undone } from './testData.ts';
 
 const january = { families: [], from: '2027-01-01', to: '2027-01-31' };
 
@@ -40,4 +40,14 @@ test('different people uses the latest visit, whatever order visits arrive in', 
     makeVisit('1001', '2027-01-19', { household: people(9), ...undone }),
   ];
   expect(buildReport({ ...january, visits }).differentPeople).toEqual(people(2, 2));
+});
+
+test('new families are the ones with a join date in these dates', () => {
+  const families = [
+    makeFamily('1001', { joinedOn: '2027-01-01' }),
+    makeFamily('1002', { joinedOn: '2027-01-31', notComing: true }),
+    makeFamily('1003', { joinedOn: '2026-12-31' }),
+    makeFamily('1004', { joinedOn: null, importId: 'a list with no join dates' }),
+  ];
+  expect(buildReport({ ...january, families, visits: [] }).newFamilies).toBe(2);
 });
