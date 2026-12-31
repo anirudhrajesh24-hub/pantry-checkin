@@ -133,6 +133,13 @@ export const en = {
   familyPage: {
     number: (id: string) => `Number ${id}`,
     changesSaved: 'Changes saved',
+    markNotComing: 'Mark as "Not coming anymore"',
+    notComingQuestion: (name: string) => `Is ${name} not coming anymore?`,
+    notComingExplained: (id: string) =>
+      `Their number, ${id}, will show a warning at check-in. Nothing is deleted, past visits still count in reports, and you can bring them back anytime.`,
+    yesNotComing: 'Yes, not coming anymore',
+    keepComing: 'No, go back',
+    isNotComing: 'Not coming anymore',
   },
 };
 

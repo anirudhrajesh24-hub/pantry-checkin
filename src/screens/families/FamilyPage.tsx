@@ -7,6 +7,8 @@ import type { FamilyDetails } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import { FamilyForm } from './FamilyForm.tsx';
 import { GoodNews } from '../../parts/GoodNews.tsx';
+import { Notice } from '../../parts/Notice.tsx';
+import { NotComing } from './NotComing.tsx';
 
 export function FamilyPage({ id }: { id: string }) {
   const words = useWords();
@@ -27,8 +29,10 @@ export function FamilyPage({ id }: { id: string }) {
         <div className="page">
           <h1>{family.name}</h1>
           <p>{words.familyPage.number(family.id)}</p>
+          {family.notComing && <Notice>{words.familyPage.isNotComing}</Notice>}
           {changesSaved && <GoodNews>{words.familyPage.changesSaved}</GoodNews>}
           <FamilyForm family={family} onSave={(details) => void save(details)} />
+          {!family.notComing && <NotComing family={family} />}
         </div>
       )}
     </Frame>

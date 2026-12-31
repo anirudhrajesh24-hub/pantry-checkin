@@ -50,7 +50,11 @@ export function Families() {
               <a className="family-row" href={`#families/${family.id}`}>
                 <span>{family.id}</span>
                 <strong>{family.name}</strong>
-                <span>{words.people(countPeople(family.household))}</span>
+                <span>
+                  {family.notComing
+                    ? words.familyPage.isNotComing
+                    : words.people(countPeople(family.household))}
+                </span>
               </a>
             </li>
           ))}

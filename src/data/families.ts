@@ -15,6 +15,11 @@ export function familyActions(db: PantryDatabase) {
       await db.families.update(id, details);
     },
 
+    /** Nothing is deleted. Old reports still need the family. */
+    setNotComing: async (id: string, notComing: boolean) => {
+      await db.families.update(id, { notComing });
+    },
+
     /** One transaction, so two quick saves can never share a number. */
     addFamily: (details: FamilyDetails, joinedOn: LocalDate) =>
       db.transaction('rw', db.families, async () => {
