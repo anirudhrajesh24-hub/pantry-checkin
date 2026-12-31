@@ -244,6 +244,7 @@ export const en = {
       'Everything you did in the practice pantry will be erased, and the 300 made-up families will be fresh again.',
     yesStartOver: 'Yes, start over',
     goBack: 'No, go back',
+    leave: 'Leave practice',
   },
 };
 

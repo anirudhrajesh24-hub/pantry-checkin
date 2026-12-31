@@ -46,6 +46,7 @@ export function ThingsToTry() {
           </Button>
         </div>
         <div className="actions practice-ways-out">
+          <Button onClick={door.leavePractice}>{words.leave}</Button>
           <Button onClick={() => setAsking(true)}>{words.startOver}</Button>
         </div>
       </div>

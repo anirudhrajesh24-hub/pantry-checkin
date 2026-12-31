@@ -3,6 +3,8 @@ import { createContext, useContext } from 'react';
 /** Ways in and out of a pantry. */
 export interface Door {
   startPracticeOver: () => Promise<void>;
+  /** Goes back to the welcome screen. Nothing is erased. */
+  leavePractice: () => void;
 }
 
 export const DoorContext = createContext<Door | null>(null);

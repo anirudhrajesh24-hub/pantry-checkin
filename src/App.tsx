@@ -50,6 +50,11 @@ export function App() {
     );
   }
   const ways = {
+    leavePractice: () => {
+      localStorage.removeItem(PRACTICING);
+      go('');
+      setDoor('welcome');
+    },
     startPracticeOver: async () => {
       setDoor('opening');
       await startPracticeOver(new Date());
