@@ -9,6 +9,10 @@ export const en = {
   practiceName: 'Practice pantry',
 
   oneMoment: 'One moment',
+
+  checkIn: {
+    prompt: "Type the family's number",
+  },
 };
 
 export type Words = typeof en;
