@@ -7,6 +7,7 @@
 - A first page that shows a whole check-in, and what else the site does
 - Report totals as large numbers, a bar for each age group, and Print at the top
 - The number pad stays still when a message appears
+- Leaving practice while it is still opening goes back to the real pantry
 - Settings says when the last copy was saved
 - A small figure for each person in a family
 - A Home page, one tap from check-in

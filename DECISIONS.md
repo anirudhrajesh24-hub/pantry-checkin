@@ -171,3 +171,13 @@ We read Apple's three pages directly. The other three we know from search summar
 - **The first page plays one check-in on a drawn tablet,** once, in under 5 seconds. Someone
   who turned motion off sees a still picture.
 - **We have not measured whether this look is easier.** The volunteer test will show that.
+
+## Shadows and Safari
+
+The third look first had soft shadows around the number keys. In Safari's test engine, on our
+test computer, the check-in screen then went from about 61 drawings a second to about 26. With a
+crisp edge it is back to 61. We have not measured this on a real iPad.
+
+The same engine froze about a third of the videos our camera test made up, with none of the
+site's code involved. In that engine, the test now gives the scanner the picture without a
+video. The test in Chromium still uses the video.
