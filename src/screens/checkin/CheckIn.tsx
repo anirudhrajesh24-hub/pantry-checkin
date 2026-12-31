@@ -10,6 +10,9 @@ import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
 import { useNumberKeys } from './useNumberKeys.ts';
 
+/** How long "Checked in" stays if nobody types. */
+const DONE_MESSAGE_MS = 4000;
+
 /** What is on the check-in screen right now. */
 type View =
   | { name: 'typing' }
@@ -45,6 +48,12 @@ export function CheckIn() {
       current = false;
     };
   }, [digits, pantry]);
+
+  useEffect(() => {
+    if (view.name !== 'done') return;
+    const timer = setTimeout(() => setView({ name: 'typing' }), DONE_MESSAGE_MS);
+    return () => clearTimeout(timer);
+  }, [view]);
 
   if (view.name === 'found') {
     const { family, visitId } = view;
