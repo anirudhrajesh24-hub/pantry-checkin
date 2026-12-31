@@ -15,6 +15,7 @@ test('a copy brings back families, visits and settings, but not the PIN', async 
   await pantry.setLock('1111');
   await pantry.addFamily(details, '2027-01-01');
   await pantry.checkIn({ visitId: 'v1', familyId: '1001', now, anyway: false });
+  await pantry.signIn('Rosa Vega', now);
   const { contents } = await pantry.openCopy(await pantry.makeCopy(now));
   expect(await pantry.getLastCopy()).toEqual(now);
 
@@ -25,6 +26,7 @@ test('a copy brings back families, visits and settings, but not the PIN', async 
 
   expect(await pantry.listFamilies()).toHaveLength(1);
   expect(await pantry.listVisits('2027-01-05', '2027-01-05')).toHaveLength(1);
+  expect(await pantry.listShifts('2027-01-05', '2027-01-05')).toHaveLength(1);
   expect((await pantry.getSettings())?.pantryName).toBe('Before');
   expect((await pantry.tryPin('2222', now)).opened).toBe(true);
 });
@@ -32,7 +34,7 @@ test('a copy brings back families, visits and settings, but not the PIN', async 
 test('if bringing a copy back fails, what was here stays', async () => {
   await pantry.addFamily(details, '2027-01-01');
   const twice = [makeVisit('1001', '2027-01-05'), makeVisit('1001', '2027-01-05')];
-  const broken = { settings: DEFAULT_SETTINGS, families: [], visits: twice };
+  const broken = { settings: DEFAULT_SETTINGS, families: [], visits: twice, shifts: [] };
   await expect(pantry.bringBack(broken)).rejects.toThrow();
   expect(await pantry.listFamilies()).toHaveLength(1);
 });

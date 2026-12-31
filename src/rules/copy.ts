@@ -1,5 +1,6 @@
 import { addDays, isLocalDate } from './dates.ts';
 import { isFamilyId } from './familyId.ts';
+import type { Shift } from './hours.ts';
 import type { Settings } from './settings.ts';
 import type { Family, Household, LocalDate, Visit } from './types.ts';
 import { VISIT_LIMITS } from './visitLimit.ts';
@@ -9,7 +10,11 @@ export interface CopyContents {
   settings: Settings;
   families: Family[];
   visits: Visit[];
+  shifts: Shift[];
 }
+
+/** What an older copy may be missing, because it was saved before these existed. */
+export const NOT_IN_OLD_COPIES = { shifts: [] } satisfies Partial<CopyContents>;
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -54,6 +59,17 @@ function isVisit(value: unknown): value is Visit {
   );
 }
 
+function isShift(value: unknown): value is Shift {
+  if (!isObject(value)) return false;
+  return (
+    isText(value.id) &&
+    isText(value.name) &&
+    isDay(value.date) &&
+    isMoment(value.start) &&
+    (value.end === null || isMoment(value.end))
+  );
+}
+
 function isSettings(value: unknown): value is Settings {
   return (
     isObject(value) &&
@@ -62,20 +78,24 @@ function isSettings(value: unknown): value is Settings {
   );
 }
 
-const areDifferent = (ids: string[]) => new Set(ids).size === ids.length;
+/** A list where everything is the right shape and nothing is there twice. */
+function isListOf<T extends { id: string }>(
+  value: unknown,
+  isRight: (each: unknown) => each is T,
+): value is T[] {
+  if (!Array.isArray(value) || !value.every(isRight)) return false;
+  return new Set(value.map(({ id }) => id)).size === value.length;
+}
 
 /** Checks every family and visit, so a bad file is refused before anything changes. */
 export function isCopyContents(value: unknown): value is CopyContents {
   if (!isObject(value)) return false;
-  const { settings, families, visits } = value;
+  const { settings, families, visits, shifts } = value;
   return (
     isSettings(settings) &&
-    Array.isArray(families) &&
-    families.every(isFamily) &&
-    areDifferent(families.map(({ id }) => id)) &&
-    Array.isArray(visits) &&
-    visits.every(isVisit) &&
-    areDifferent(visits.map(({ id }) => id))
+    isListOf(families, isFamily) &&
+    isListOf(visits, isVisit) &&
+    isListOf(shifts, isShift)
   );
 }
 

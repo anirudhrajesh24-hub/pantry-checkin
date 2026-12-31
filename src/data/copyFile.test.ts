@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { CopyContents } from '../rules/copy.ts';
 import { DEFAULT_SETTINGS } from '../rules/settings.ts';
 import { makeFamily, makeVisit } from '../rules/testData.ts';
 import { type CopyTrouble, openCopy, type OpenedCopy, writeCopy } from './copyFile.ts';
@@ -10,6 +11,7 @@ const copy: OpenedCopy = {
     settings: { ...DEFAULT_SETTINGS, pantryName: 'Test Pantry' },
     families: [makeFamily('0042', { name: 'Núñez' })],
     visits: [makeVisit('0042', '2027-01-05')],
+    shifts: [],
   },
 };
 
@@ -28,7 +30,7 @@ test('damaged and strange files are refused', async () => {
   expect(await problemWith(text)).toBeNull();
   expect(await problemWith(text.slice(0, -40))).toBe('damaged');
   expect(await problemWith(text.replace('Test Pantry', 'Fest Pantry'))).toBe('damaged');
-  expect(await problemWith(text.replace('"version":1', '"version":2'))).toBe('tooNew');
+  expect(await problemWith(text.replace('"version":2', '"version":3'))).toBe('tooNew');
   expect(await problemWith('Name,Adults')).toBe('notACopy');
   expect(await problemWith('{"name":"something else"}')).toBe('notACopy');
   expect(await problemWith('')).toBe('notACopy');
@@ -43,4 +45,14 @@ test('a copy with a password only opens with that password', async () => {
   expect(await problemWith(text, 'plum')).toBe('wrongPassword');
   const changed = text.replace(/"locked":"(.{8})/, '"locked":"AAAAAAAA');
   expect(await problemWith(changed, 'plum jam')).toBe('damaged');
+});
+
+test('a copy from before the extra tools still opens', async () => {
+  const { settings, families, visits } = copy.contents;
+  const old = { ...copy, contents: { settings, families, visits } as CopyContents };
+  const text = (await (await writeCopy(old)).text()).replace(
+    '"version":2',
+    '"version":1',
+  );
+  expect(await openCopy(new Blob([text]))).toEqual(copy);
 });

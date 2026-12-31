@@ -19,6 +19,7 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
         },
         families: await db.families.toArray(),
         visits: await db.visits.toArray(),
+        shifts: await db.shifts.toArray(),
       }));
       const file = await writeCopy({ savedAt: now, which, contents }, password);
       await db.saved.put({ key: LAST_COPY, value: now.toISOString() });
@@ -40,11 +41,12 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
     openCopy,
 
     /** Swaps everything at once, or changes nothing. The PIN here stays the same. */
-    bringBack: ({ settings, families, visits }: CopyContents) =>
-      db.transaction('rw', db.families, db.visits, db.saved, async () => {
-        await Promise.all([db.families.clear(), db.visits.clear()]);
+    bringBack: ({ settings, families, visits, shifts }: CopyContents) =>
+      db.transaction('rw', db.tables, async () => {
+        await Promise.all([db.families.clear(), db.visits.clear(), db.shifts.clear()]);
         await db.families.bulkAdd(families);
         await db.visits.bulkAdd(visits);
+        await db.shifts.bulkAdd(shifts);
         await db.saved.put({ key: 'settings', value: settings });
         // It belonged to the families that were just replaced.
         await db.saved.delete('lastImport');

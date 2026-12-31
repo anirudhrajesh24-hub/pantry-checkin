@@ -1,4 +1,4 @@
-import { type CopyContents, isCopyContents } from '../rules/copy.ts';
+import { type CopyContents, isCopyContents, NOT_IN_OLD_COPIES } from '../rules/copy.ts';
 import type { WhichPantry } from './database.ts';
 import { toText } from './base64.ts';
 import { type LockedText, lockText, unlockText } from './lockedText.ts';
@@ -6,7 +6,7 @@ import { type LockedText, lockText, unlockText } from './lockedText.ts';
 /** Tells our files apart from any other JSON file. */
 const APP = 'pantry-checkin copy';
 /** Raise this when the shape of a copy changes in a way older versions can't read. */
-const VERSION = 1;
+const VERSION = 2;
 
 /** The outside of the file, readable even when what is inside is locked. */
 interface Envelope {
@@ -98,7 +98,7 @@ export async function openCopy(file: Blob, password = ''): Promise<OpenedCopy> {
     const same = (await fingerprintOf(text)) === envelope.fingerprint;
     if (!same) throw new CopyTrouble('damaged');
   }
-  const contents = parse(text);
+  const contents = { ...NOT_IN_OLD_COPIES, ...(parse(text) as object) };
   if (!isCopyContents(contents)) throw new CopyTrouble('damaged');
   return { savedAt: new Date(envelope.savedAt), which: envelope.which, contents };
 }

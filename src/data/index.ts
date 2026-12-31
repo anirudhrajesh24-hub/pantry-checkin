@@ -40,8 +40,8 @@ export type Pantry = ReturnType<typeof openPantry>;
 export async function startPracticeOver(now: Date): Promise<void> {
   const db = new PantryDatabase('practice');
   const { families, visits, settings } = inventPractice(now);
-  await db.transaction('rw', db.families, db.visits, db.saved, async () => {
-    await Promise.all([db.families.clear(), db.visits.clear(), db.saved.clear()]);
+  await db.transaction('rw', db.tables, async () => {
+    await Promise.all(db.tables.map((table) => table.clear()));
     await db.families.bulkAdd(families);
     await db.visits.bulkAdd(visits);
     await db.saved.put({ key: 'filled', value: filledNow(now) });
