@@ -46,3 +46,14 @@ test('undo keeps the visit and marks it', async () => {
   const [visit] = await pantry.listFamilyVisits('1001', '2027-01-03', '2027-01-09');
   expect(visit).toMatchObject({ id: 'first', undoneAt: later.toISOString() });
 });
+
+test('the latest visit is the newest one that day', async () => {
+  expect(await pantry.latestVisit('2027-01-05')).toBeNull();
+  await pantry.checkIn({
+    ...checkIn,
+    visitId: 'later',
+    now: new Date(2027, 0, 5, 11, 0),
+  });
+  await pantry.checkIn(checkIn);
+  expect(await pantry.latestVisit('2027-01-05')).toMatchObject({ id: 'later' });
+});

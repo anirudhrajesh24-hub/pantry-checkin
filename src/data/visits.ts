@@ -41,6 +41,12 @@ export function visitActions(db: PantryDatabase) {
       await db.visits.update(visitId, { undoneAt: now.toISOString() });
     },
 
+    /** The newest visit on that day, undone or not. */
+    latestVisit: async (date: string) => {
+      const visits = await db.visits.where('date').equals(date).sortBy('at');
+      return visits.at(-1) ?? null;
+    },
+
     listVisits: (from: string, to: string) =>
       db.visits.where('date').between(from, to, true, true).toArray(),
 
