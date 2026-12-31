@@ -1,0 +1,25 @@
+.checkedin {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 24rem;
+  padding: 1rem 1.6rem 1.4rem;
+  border: 4px solid var(--green);
+  border-radius: 0.4rem;
+  text-align: center;
+}
+
+.checkedin-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--green);
+  font-size: var(--name);
+}
+
+.checkedin-name {
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

@@ -4,6 +4,7 @@ import { ID_LENGTH } from '../../rules/familyId.ts';
 import type { Family } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
+import { CheckedIn } from './CheckedIn.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
@@ -13,7 +14,8 @@ import { useNumberKeys } from './useNumberKeys.ts';
 type View =
   | { name: 'typing' }
   // The visit's id is made here, so pressing Check in twice still saves one visit.
-  | { name: 'found'; family: Family; visitId: string };
+  | { name: 'found'; family: Family; visitId: string }
+  | { name: 'done'; family: Family; visitId: string };
 
 export function CheckIn() {
   const words = useWords();
@@ -26,7 +28,7 @@ export function CheckIn() {
     onBack: () => setDigits((typed) => typed.slice(0, -1)),
     onClear: () => setDigits(''),
   };
-  useNumberKeys(view.name === 'typing', keys);
+  useNumberKeys(view.name !== 'found', keys);
 
   // The 4th digit is enough. Nobody has to press Enter.
   useEffect(() => {
@@ -49,7 +51,7 @@ export function CheckIn() {
     const checkIn = async () => {
       const now = new Date();
       await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
-      setView({ name: 'typing' });
+      setView({ name: 'done', family, visitId });
     };
     return (
       <FamilyFound
@@ -63,8 +65,14 @@ export function CheckIn() {
   return (
     <div className="checkin">
       <section className="checkin-typed">
-        <h1>{words.checkIn.prompt}</h1>
-        <NumberDisplay digits={digits} />
+        {view.name === 'done' ? (
+          <CheckedIn family={view.family} />
+        ) : (
+          <>
+            <h1>{words.checkIn.prompt}</h1>
+            <NumberDisplay digits={digits} />
+          </>
+        )}
       </section>
       <NumberPad {...keys} />
     </div>
