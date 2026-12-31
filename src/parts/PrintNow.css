@@ -11,6 +11,11 @@
 }
 
 @media print {
+  /* Nobody wants to pay for a page of green ink. */
+  body {
+    background: #fff;
+  }
+
   body:has(.paper) #root {
     display: none;
   }
