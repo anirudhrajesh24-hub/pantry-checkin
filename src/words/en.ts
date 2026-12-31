@@ -218,6 +218,15 @@ export const en = {
     print: 'Print this report',
     noNames: 'Totals only. This page does not name any family.',
   },
+
+  welcome: {
+    title: 'Check families in, and count visits',
+    about:
+      'For small food pantries. Free, with no account. What you type stays on this device.',
+    practice: 'Try the practice pantry',
+    practiceExplained:
+      '300 made-up families to try things on. You can not break anything.',
+  },
 };
 
 export type Words = typeof en;

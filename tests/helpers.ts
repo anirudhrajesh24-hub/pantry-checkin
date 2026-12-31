@@ -6,6 +6,7 @@ export const THURSDAY = new Date('2027-01-07T11:00:00-05:00');
 export async function openPractice(page: Page) {
   await page.clock.install({ time: THURSDAY });
   await page.goto('/');
+  await button(page, 'Try the practice pantry').click();
   await expect(prompt(page)).toBeVisible();
 }
 

@@ -1,0 +1,23 @@
+.welcome {
+  display: grid;
+  align-content: center;
+  gap: 1.4rem;
+  width: min(100%, 42rem);
+  min-height: 80dvh;
+  margin: 0 auto;
+  padding: 1.4rem;
+}
+
+.welcome h1 {
+  font-size: var(--name);
+}
+
+.welcome-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.welcome-choice .button {
+  min-height: 5rem;
+  font-size: 1.5rem;
+}

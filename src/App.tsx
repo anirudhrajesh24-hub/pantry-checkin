@@ -2,44 +2,55 @@ import { useEffect, useState } from 'react';
 import { openPractice, type Pantry } from './data/index.ts';
 import { PantryContext } from './pantryContext.ts';
 import { Frame } from './parts/Frame.tsx';
-import { useRoute } from './route.ts';
-import { CheckIn } from './screens/checkin/CheckIn.tsx';
-import { Families } from './screens/families/Families.tsx';
+import { go } from './route.ts';
+import { Screens } from './screens/Screens.tsx';
+import { Welcome } from './screens/welcome/Welcome.tsx';
 import { useWords } from './words/index.ts';
-import { AddFamily } from './screens/families/AddFamily.tsx';
-import { FamilyPage } from './screens/families/FamilyPage.tsx';
-import { isFamilyId } from './rules/familyId.ts';
-import { AllCards } from './screens/families/AllCards.tsx';
-import { Reports } from './screens/reports/Reports.tsx';
+
+/** Remembers that this device was practicing, so reloading does not lose the place. */
+const PRACTICING = 'pantry-checkin:practicing';
+
+type Door = 'opening' | 'welcome' | Pantry;
 
 export function App() {
   const words = useWords();
-  const { screen, detail } = useRoute();
-  const [pantry, setPantry] = useState<Pantry | null>(null);
+  const [door, setDoor] = useState<Door>(() =>
+    localStorage.getItem(PRACTICING) ? 'opening' : 'welcome',
+  );
 
-  // Until there is a setup screen, the site always opens the practice pantry.
+  const startPractice = async () => {
+    localStorage.setItem(PRACTICING, 'yes');
+    setDoor('opening');
+    setDoor(await openPractice(new Date()));
+  };
+
   useEffect(() => {
-    void openPractice(new Date()).then(setPantry);
+    if (!localStorage.getItem(PRACTICING)) return;
+    void openPractice(new Date()).then(setDoor);
   }, []);
 
-  if (!pantry) {
+  if (door === 'opening') {
     return (
       <Frame>
-        <p role="status">{words.oneMoment}</p>
+        <p className="page" role="status">
+          {words.oneMoment}
+        </p>
       </Frame>
     );
   }
-
+  if (door === 'welcome') {
+    return (
+      <Welcome
+        onPractice={() => {
+          go('');
+          void startPractice();
+        }}
+      />
+    );
+  }
   return (
-    <PantryContext value={pantry}>
-      {screen === 'families' && detail === 'new' && <AddFamily />}
-      {screen === 'families' && isFamilyId(detail) && (
-        <FamilyPage key={detail} id={detail} />
-      )}
-      {screen === 'families' && !detail && <Families />}
-      {screen === 'reports' && <Reports />}
-      {screen === 'cards' && <AllCards />}
-      {['', 'checkin'].includes(screen) && <CheckIn startWith={detail} />}
+    <PantryContext value={door}>
+      <Screens />
     </PantryContext>
   );
 }
