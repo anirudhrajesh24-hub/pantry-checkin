@@ -57,7 +57,7 @@ export function CheckIn() {
   const [view, setView] = useState<View>({ name: 'typing' });
   const today = useToday();
   const askToday = useCallback(() => pantry.listVisits(today, today), [pantry, today]);
-  const visitsToday = useLive(askToday) ?? [];
+  const visitsToday = useLive(askToday);
 
   const undo = async (visit: Visit) => {
     await pantry.undoVisit(visit.id, new Date());
@@ -118,7 +118,7 @@ export function CheckIn() {
     }
     return digits && words.checkIn.typedSoFar(digits);
   };
-  const count = <TodayCount visits={visitsToday} today={today} />;
+  const count = visitsToday && <TodayCount visits={visitsToday} today={today} />;
 
   if (view.name === 'found') {
     const { family, visitId, cameOn } = view;
@@ -180,7 +180,10 @@ export function CheckIn() {
           {words.checkIn.find}
         </Button>
       </div>
-      <LastVisit visit={latestOf(visitsToday)} onUndo={(visit) => void undo(visit)} />
+      <LastVisit
+        visit={latestOf(visitsToday ?? [])}
+        onUndo={(visit) => void undo(visit)}
+      />
     </Frame>
   );
 }
