@@ -559,6 +559,42 @@ export const en = {
     practiceExplained:
       'A separate practice pantry. Nothing you do there changes your real one.',
   },
+
+  tools: {
+    title: 'Extra tools',
+    explained:
+      'Leave these off unless you need them. Each one adds something more to look at.',
+    noneOn: 'None on',
+    hours: {
+      name: 'Volunteer hours',
+      about: 'Volunteers sign in and out from Home, and you see their total hours.',
+    },
+  },
+
+  hours: {
+    title: 'Volunteer hours',
+    homeAbout: 'Sign in, and sign out when you leave',
+    yourName: 'Your name',
+    nameMissing: 'Type your name.',
+    signIn: 'Sign in',
+    signOut: 'Sign out',
+    signOutName: (name: string) => `Sign out ${name}`,
+    signedIn: (name: string) => `${name} is signed in. Thank you for helping!`,
+    alreadyIn: (name: string) => `${name} is already signed in.`,
+    signedOut: (name: string, length: string) => `${name} helped for ${length}.`,
+    hereNow: 'Here now',
+    nobody: 'Nobody is signed in.',
+    since: (time: string) => `since ${time}`,
+    length: (minutes: number) => {
+      const hours = Math.floor(minutes / 60);
+      return [
+        hours > 0 && count(hours, 'hour', 'hours'),
+        (minutes % 60 > 0 || hours === 0) && count(minutes % 60, 'minute', 'minutes'),
+      ]
+        .filter(Boolean)
+        .join(' ');
+    },
+  },
 };
 
 export type Words = typeof en;

@@ -564,4 +564,41 @@ export const es = {
     practiceExplained:
       'Una despensa de práctica aparte. Nada de lo que haga allí cambia la real.',
   },
+
+  tools: {
+    title: 'Herramientas adicionales',
+    explained:
+      'Déjelas apagadas si no las necesita. Cada una agrega algo más en la pantalla.',
+    noneOn: 'Ninguna',
+    hours: {
+      name: 'Horas de voluntarios',
+      about:
+        'Los voluntarios anotan su entrada y salida desde Inicio, y usted ve el total de horas.',
+    },
+  },
+
+  hours: {
+    title: 'Horas de voluntarios',
+    homeAbout: 'Anote su entrada y su salida',
+    yourName: 'Su nombre',
+    nameMissing: 'Escriba su nombre.',
+    signIn: 'Anotar entrada',
+    signOut: 'Anotar salida',
+    signOutName: (name: string) => `Anotar salida de ${name}`,
+    signedIn: (name: string) => `Se anotó la entrada de ${name}. ¡Gracias por ayudar!`,
+    alreadyIn: (name: string) => `${name} ya tiene anotada su entrada.`,
+    signedOut: (name: string, length: string) => `${name} ayudó ${length}.`,
+    hereNow: 'Aquí ahora',
+    nobody: 'Nadie ha anotado su entrada.',
+    since: (time: string) => `desde las ${time}`,
+    length: (minutes: number) => {
+      const hours = Math.floor(minutes / 60);
+      return [
+        hours > 0 && count(hours, 'hora', 'horas'),
+        (minutes % 60 > 0 || hours === 0) && count(minutes % 60, 'minuto', 'minutos'),
+      ]
+        .filter(Boolean)
+        .join(' y ');
+    },
+  },
 } satisfies Words;
