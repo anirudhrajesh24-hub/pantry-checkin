@@ -11,6 +11,7 @@ import { Tick } from '../../parts/Tick.tsx';
 import { Languages } from './Languages.tsx';
 import { Button } from '../../parts/Button.tsx';
 import { go } from '../../route.ts';
+import { NewVersion } from './NewVersion.tsx';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -60,6 +61,7 @@ export function Settings() {
     <CoordinatorFrame>
       <div className="page">
         <h1>{words.settings.title}</h1>
+        <NewVersion />
         <div className="settings">
           <Part title={words.setup.nameLabel} now={settings.pantryName}>
             <PantryName {...part} />

@@ -329,6 +329,9 @@ export const en = {
     pinChange: 'Change the PIN',
     copiesTitle: 'Saved copies',
     copiesOpen: 'Save a copy, or bring one back',
+    newVersion:
+      'A new version of this site is ready. Your families and visits stay as they are.',
+    updateNow: 'Update now',
   },
 
   bringIn: {
