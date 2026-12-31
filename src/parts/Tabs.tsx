@@ -8,7 +8,7 @@ import './Tabs.css';
 const SCREENS = ['families', 'reports', 'settings'] as const;
 
 /** The tools with something for a coordinator to see. */
-const HAS_A_SIDE: ExtraTool[] = ['hours', 'flyer'];
+const HAS_A_SIDE: ExtraTool[] = ['hours', 'flyer', 'stock'];
 
 /** Screens that belong under another tab. */
 const HOME_TAB: Record<string, string> = {

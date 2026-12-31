@@ -1,7 +1,7 @@
 import type { VisitLimit } from './visitLimit.ts';
 
 /** More than most pantries need, so each is off until a coordinator turns it on. */
-export const EXTRA_TOOLS = ['hours', 'day', 'flyer'] as const;
+export const EXTRA_TOOLS = ['hours', 'day', 'flyer', 'stock'] as const;
 export type ExtraTool = (typeof EXTRA_TOOLS)[number];
 
 export interface Settings {
