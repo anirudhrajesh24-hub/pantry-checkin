@@ -321,6 +321,11 @@ export const en = {
     no: 'No',
     languagesTitle: 'Languages families speak',
     languagesExplained: 'One language on each line',
+    pinTitle: 'Coordinator PIN',
+    pinExplained:
+      'The PIN keeps volunteers out of the coordinator screens. It does not scramble the saved families, so give this device its own passcode too.',
+    pinPractice: 'The practice PIN stays the same, so anyone can try it.',
+    pinChange: 'Change the PIN',
   },
 };
 

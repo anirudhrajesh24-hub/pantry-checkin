@@ -13,6 +13,7 @@ import { SettingsContext, usePantry, useSettings } from '../pantryContext.ts';
 import { useWords } from '../words/index.ts';
 import { Coordinator } from './pin/Coordinator.tsx';
 import { Settings } from './settings/Settings.tsx';
+import { ChangePin } from './settings/ChangePin.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
   switch (screen) {
@@ -25,7 +26,7 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
     case 'reports':
       return <Reports />;
     case 'settings':
-      return <Settings />;
+      return detail === 'pin' ? <ChangePin /> : <Settings />;
     default:
       return null;
   }

@@ -10,6 +10,8 @@ import { OpenTimes } from './OpenTimes.tsx';
 import { formatOpenTimes } from '../../words/format.ts';
 import { Tick } from '../../parts/Tick.tsx';
 import { Languages } from './Languages.tsx';
+import { Button } from '../../parts/Button.tsx';
+import { go } from '../../route.ts';
 import './Settings.css';
 
 /** Each part saves by itself, so there is no big Save button to forget. */
@@ -83,6 +85,16 @@ export function Settings() {
               ticked={settings.volunteersAdd}
               onChange={(volunteersAdd) => void part.change({ volunteersAdd })}
             />
+          </Part>
+          <Part title={words.settings.pinTitle}>
+            <p>{words.settings.pinExplained}</p>
+            {pantry.which === 'practice' ? (
+              <p>{words.settings.pinPractice}</p>
+            ) : (
+              <Button icon="lock" onClick={() => go('settings', 'pin')}>
+                {words.settings.pinChange}
+              </Button>
+            )}
           </Part>
         </div>
       </div>
