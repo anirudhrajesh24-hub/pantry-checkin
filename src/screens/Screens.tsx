@@ -20,6 +20,7 @@ import { Help } from './help/Help.tsx';
 import { SignIn } from './hours/SignIn.tsx';
 import { Extras } from './extras/Extras.tsx';
 import { Hours } from './hours/Hours.tsx';
+import { Day } from './day/Day.tsx';
 import { Home } from './home/Home.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
@@ -53,6 +54,7 @@ function Screen() {
   if (forCoordinators) return <Coordinator>{forCoordinators}</Coordinator>;
   if (screen === 'add' && volunteersAdd) return <AddFamily volunteer />;
   if (screen === 'signin' && extraTools.includes('hours')) return <SignIn />;
+  if (screen === 'day' && extraTools.includes('day')) return <Day />;
   if (screen === 'home') return <Home />;
   if (screen === 'help') return <Help topic={detail} />;
   if (screen === 'practice') return <ThingsToTry />;
