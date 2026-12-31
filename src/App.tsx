@@ -40,8 +40,12 @@ export function App() {
 
   const startPractice = async () => {
     localStorage.setItem(PRACTICING, 'yes');
+    // Nothing can be tapped until practice is open. It used to open late, on top of someone
+    // who had already left.
+    setPlace('opening');
+    const practice = await openPractice(new Date());
     go('practice');
-    setPlace(await openPractice(new Date()));
+    setPlace(practice);
   };
 
   const finishSetup = async (settings: Settings, pin: string) => {

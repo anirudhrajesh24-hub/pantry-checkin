@@ -47,3 +47,24 @@ test('a real pantry can practice and come back to its own families', async ({ pa
   await expect(page.getByRole('banner')).toContainText('Test Pantry');
   expect(await todayCount(page)).toBe(0);
 });
+
+test('leaving practice at the very first moment still goes back', async ({ page }) => {
+  await setUpPantry(page);
+  await fromHome(page, 'Get help');
+  // Faster than a person, so it finds out what happens while the pantry is still opening.
+  await page.evaluate(() => {
+    const watcher = new MutationObserver(() => {
+      const all = [...document.querySelectorAll('button')];
+      const leave = all.find((one) => one.textContent === 'Leave practice');
+      if (!leave) return;
+      watcher.disconnect();
+      leave.click();
+    });
+    watcher.observe(document.body, { childList: true, subtree: true });
+  });
+  await button(page, 'Practice with made-up families').click();
+  await expect(prompt(page)).toBeVisible();
+  // Long enough for a pantry that opens late to take over.
+  await page.waitForTimeout(2500);
+  await expect(page.getByRole('banner')).toContainText('Test Pantry');
+});
