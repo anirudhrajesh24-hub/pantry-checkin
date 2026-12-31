@@ -14,6 +14,7 @@ import { useWords } from '../words/index.ts';
 import { Coordinator } from './pin/Coordinator.tsx';
 import { Settings } from './settings/Settings.tsx';
 import { ChangePin } from './settings/ChangePin.tsx';
+import { BringIn } from './bringin/BringIn.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
   switch (screen) {
@@ -21,6 +22,8 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
       if (detail === 'new') return <AddFamily />;
       if (isFamilyId(detail)) return <FamilyPage key={detail} id={detail} />;
       return <Families />;
+    case 'bringin':
+      return <BringIn />;
     case 'cards':
       return <AllCards />;
     case 'reports':

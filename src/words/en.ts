@@ -96,6 +96,7 @@ export const en = {
     more: 'Show more families',
     search: 'Find by name, phone or number',
     printCards: "Print everyone's cards",
+    bringIn: 'Bring in a list',
   },
 
   familyForm: {
@@ -326,6 +327,42 @@ export const en = {
       'The PIN keeps volunteers out of the coordinator screens. It does not scramble the saved families, so give this device its own passcode too.',
     pinPractice: 'The practice PIN stays the same, so anyone can try it.',
     pinChange: 'Change the PIN',
+  },
+
+  bringIn: {
+    title: 'Bring in your family list',
+    explained:
+      'Choose an Excel (.xlsx) or CSV file. Nothing is saved until you have looked it over.',
+    firstRow: 'The first row should have column titles, such as Name and Adults.',
+    choose: 'Choose a file',
+    fileProblems: {
+      oldExcel:
+        'This is an older kind of Excel file (.xls). Open it in Excel, choose File, then Save As, and pick "Excel Workbook (.xlsx)". Then choose the new file here.',
+      unreadable:
+        'We could not read this file. It may be damaged, locked with a password, or not a list. Choose an .xlsx or .csv file.',
+      empty:
+        'This file has no families in it. It needs a row of titles and then one family on each row.',
+    },
+    matchTitle: 'Is this right?',
+    matchExplained: 'We guessed which column holds what. Change any that are wrong.',
+    columns: {
+      id: 'Family number',
+      name: 'Name, or last name',
+      firstName: 'First name',
+      adults: 'Adults',
+      children: 'Children',
+      seniors: 'Seniors',
+      people: 'Household size, if there are no ages',
+      phone: 'Phone',
+      address: 'Address or ZIP',
+      language: 'Preferred language',
+      notes: 'Notes',
+      joinedOn: 'Date they joined',
+    },
+    noColumn: 'Not in my file',
+    untitled: (number: number) => `Column ${number}`,
+    example: (text: string) => (text ? `For example: ${text}` : 'This column is empty'),
+    otherFile: 'Choose another file',
   },
 };
 
