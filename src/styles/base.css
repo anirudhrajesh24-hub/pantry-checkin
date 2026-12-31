@@ -105,3 +105,9 @@ h2 {
 .table thead th + th {
   text-align: right;
 }
+
+/* One question of the setup. */
+.step {
+  display: grid;
+  gap: 1.4rem;
+}

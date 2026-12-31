@@ -3,8 +3,13 @@ import { Frame } from '../../parts/Frame.tsx';
 import { useWords } from '../../words/index.ts';
 import './Welcome.css';
 
+interface Props {
+  onPractice: () => void;
+  onSetUp: () => void;
+}
+
 /** The first thing anybody sees on a new device. */
-export function Welcome({ onPractice }: { onPractice: () => void }) {
+export function Welcome({ onPractice, onSetUp }: Props) {
   const words = useWords().welcome;
   return (
     <Frame>
@@ -16,6 +21,12 @@ export function Welcome({ onPractice }: { onPractice: () => void }) {
             {words.practice}
           </Button>
           <p>{words.practiceExplained}</p>
+        </div>
+        <div className="welcome-choice">
+          <Button huge onClick={onSetUp}>
+            {words.setUp}
+          </Button>
+          <p>{words.setUpExplained}</p>
         </div>
       </div>
     </Frame>

@@ -224,6 +224,8 @@ export const en = {
       'For small food pantries. Free, with no account. What you type stays on this device.',
     practice: 'Try the practice pantry',
     practiceExplained: "300 made-up families to try things on. You can't break anything.",
+    setUp: 'Set up my pantry',
+    setUpExplained: 'Takes a few minutes. Have a pen ready for your PIN.',
   },
 
   practice: {
@@ -242,6 +244,14 @@ export const en = {
     yesStartOver: 'Yes, start over',
     goBack: 'No, go back',
     leave: 'Leave practice',
+  },
+
+  setup: {
+    nameTitle: 'What is your pantry called?',
+    nameLabel: 'Pantry name',
+    nameMissing: 'Type the name of your pantry.',
+    next: 'Next',
+    back: 'Go back',
   },
 };
 

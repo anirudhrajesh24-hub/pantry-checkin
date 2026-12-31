@@ -1,36 +1,67 @@
 import { useEffect, useState } from 'react';
-import { openPractice, type Pantry, startPracticeOver } from './data/index.ts';
+import {
+  openPantry,
+  openPractice,
+  type Pantry,
+  startPracticeOver,
+} from './data/index.ts';
+import { DoorContext } from './doorContext.ts';
 import { PantryContext } from './pantryContext.ts';
 import { Frame } from './parts/Frame.tsx';
 import { go } from './route.ts';
+import type { Settings } from './rules/settings.ts';
 import { Screens } from './screens/Screens.tsx';
+import { Setup } from './screens/setup/Setup.tsx';
 import { Welcome } from './screens/welcome/Welcome.tsx';
 import { useWords } from './words/index.ts';
-import { DoorContext } from './doorContext.ts';
 
 /** Remembers that this device was practicing, so reloading does not lose the place. */
 const PRACTICING = 'pantry-checkin:practicing';
 
-type Door = 'opening' | 'welcome' | Pantry;
+type Place = 'opening' | 'welcome' | 'setup' | Pantry;
+
+/** Practice if that is what this device was doing, then the real pantry if there is one. */
+async function findPlace(): Promise<Place> {
+  if (localStorage.getItem(PRACTICING)) return openPractice(new Date());
+  const real = openPantry('real');
+  return (await real.getSettings()) ? real : 'welcome';
+}
 
 export function App() {
   const words = useWords();
-  const [door, setDoor] = useState<Door>(() =>
-    localStorage.getItem(PRACTICING) ? 'opening' : 'welcome',
-  );
+  const [place, setPlace] = useState<Place>('opening');
+
+  useEffect(() => {
+    void findPlace().then(setPlace);
+  }, []);
 
   const startPractice = async () => {
     localStorage.setItem(PRACTICING, 'yes');
-    setDoor('opening');
-    setDoor(await openPractice(new Date()));
+    go('practice');
+    setPlace(await openPractice(new Date()));
   };
 
-  useEffect(() => {
-    if (!localStorage.getItem(PRACTICING)) return;
-    void openPractice(new Date()).then(setDoor);
-  }, []);
+  const finishSetup = async (settings: Settings) => {
+    const real = openPantry('real');
+    await real.saveSettings(settings);
+    go('');
+    setPlace(real);
+  };
 
-  if (door === 'opening') {
+  const door = {
+    leavePractice: () => {
+      localStorage.removeItem(PRACTICING);
+      go('');
+      void findPlace().then(setPlace);
+    },
+    startPracticeOver: async () => {
+      setPlace('opening');
+      await startPracticeOver(new Date());
+      setPlace(await openPractice(new Date()));
+    },
+  };
+
+  if (place === 'opening') {
     return (
       <Frame>
         <p className="page" role="status">
@@ -39,31 +70,25 @@ export function App() {
       </Frame>
     );
   }
-  if (door === 'welcome') {
+  if (place === 'welcome') {
     return (
       <Welcome
-        onPractice={() => {
-          go('practice');
-          void startPractice();
-        }}
+        onPractice={() => void startPractice()}
+        onSetUp={() => setPlace('setup')}
       />
     );
   }
-  const ways = {
-    leavePractice: () => {
-      localStorage.removeItem(PRACTICING);
-      go('');
-      setDoor('welcome');
-    },
-    startPracticeOver: async () => {
-      setDoor('opening');
-      await startPracticeOver(new Date());
-      setDoor(await openPractice(new Date()));
-    },
-  };
+  if (place === 'setup') {
+    return (
+      <Setup
+        onDone={(settings) => void finishSetup(settings)}
+        onBack={() => setPlace('welcome')}
+      />
+    );
+  }
   return (
-    <DoorContext value={ways}>
-      <PantryContext value={door}>
+    <DoorContext value={door}>
+      <PantryContext value={place}>
         <Screens />
       </PantryContext>
     </DoorContext>
