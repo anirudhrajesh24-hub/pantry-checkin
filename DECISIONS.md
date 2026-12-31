@@ -121,3 +121,31 @@ showing it to volunteers.
 - **The food is drawn in code,** not photos, so it stays sharp and adds little to download.
 - The sizes and the 7 to 1 contrast did not change, and the same checks still test them.
   Printouts stay black on white, apart from the green chart bars.
+
+## Spanish
+
+- **Every word is in one file for each language**, and the site won't build if one is
+  missing.
+- **The Spanish is marked as a draft on every screen** until a fluent speaker has checked
+  it. To take the mark away, empty the line called `draft` in `src/words/es.ts`.
+- **The language belongs to the device**, not to the pantry, so a saved copy doesn't change
+  it. Family names, notes and the pictures in Help are not translated.
+
+## Extra tools
+
+- **All of them are off** until a coordinator turns them on. A pantry that never does will
+  not see a new button anywhere.
+- **What volunteers use is on Home, and what coordinators use is behind the PIN**, under an
+  "Extras" tab that is only there while a tool needs it.
+- **Volunteers sign in without a PIN**, like on a paper sheet. Someone who forgets to sign
+  out gets no hours until a coordinator says when they left, because a guess would be wrong.
+- **Check-in time starts at the first digit** and ends at Check in. Families found by name
+  or camera are left out, and so is anything over 5 minutes.
+- **Undoing a check-in puts one person back in line**, because the wrong family was checked
+  in and the right one is still waiting.
+- **Inventory never keeps a total.** It adds up everything that came in and went out, so the
+  number can always be explained.
+- **@zxing/library** reads barcodes from the camera. Chrome on some devices can do that
+  by itself, but Safari can't. We load only the part for our kind of barcode, and only when
+  the camera is opened.
+- **Saved copies hold all of this too.** Copies from before the extra tools still open.
