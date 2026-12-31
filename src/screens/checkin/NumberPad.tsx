@@ -5,11 +5,13 @@ interface Props {
   onDigit: (digit: string) => void;
   onBack: () => void;
   onClear: () => void;
+  /** Lets a keyboard or scanner carry on while the keys on screen wait a moment. */
+  resting?: boolean;
 }
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-export function NumberPad({ onDigit, onBack, onClear }: Props) {
+export function NumberPad({ onDigit, onBack, onClear, resting }: Props) {
   const words = useWords().numberPad;
 
   const key = (label: string, press: () => void, extra = '') => (
@@ -17,7 +19,8 @@ export function NumberPad({ onDigit, onBack, onClear }: Props) {
       key={label}
       type="button"
       className={`key ${extra}`}
-      onClick={press}
+      aria-disabled={resting}
+      onClick={() => !resting && press()}
       // Keeps the last key pressed from staying selected. Otherwise the Enter that a
       // scanner sends would press that key again.
       onPointerDown={(event) => event.preventDefault()}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import { usePantry } from '../../pantryContext.ts';
 import { toLocalDate } from '../../rules/dates.ts';
 import { ID_LENGTH } from '../../rules/familyId.ts';
@@ -10,6 +10,7 @@ import { FamilyFound } from './FamilyFound.tsx';
 import { LastVisit } from './LastVisit.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
+import { useSettled } from './useSettled.ts';
 import { useNumberKeys } from './useNumberKeys.ts';
 
 /** How long "Checked in" stays if nobody types. */
@@ -21,6 +22,11 @@ type View =
   // The visit's id is made here, so pressing Check in twice still saves one visit.
   | { name: 'found'; family: Family; visitId: string }
   | { name: 'done'; family: Family; visitId: string };
+
+/** The number pad comes back right where Check in was, so it rests for a moment. */
+function RestedNumberPad(props: ComponentProps<typeof NumberPad>) {
+  return <NumberPad {...props} resting={!useSettled()} />;
+}
 
 export function CheckIn() {
   const words = useWords();
@@ -100,7 +106,7 @@ export function CheckIn() {
             </>
           )}
         </section>
-        <NumberPad {...keys} />
+        <RestedNumberPad {...keys} />
       </div>
       <LastVisit visit={last} onUndo={(visit) => void undo(visit)} />
     </>
