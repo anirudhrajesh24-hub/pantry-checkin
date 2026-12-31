@@ -234,7 +234,6 @@ export const en = {
     tryCheckIn: (id: string) => `Check in family ${id}. Type ${id}, then press Check in.`,
     tryAlreadyCame: (id: string) =>
       `Type ${id}. That family already came this week, so you will see a warning.`,
-    tryReport: "Press Coordinator, then Reports, and print this month's report.",
     begin: 'Go to check-in',
     open: 'Things to try',
     startOver: 'Start practice over',
@@ -244,6 +243,8 @@ export const en = {
     yesStartOver: 'Yes, start over',
     goBack: 'No, go back',
     leave: 'Leave practice',
+    tryReport: (pin: string) =>
+      `Press Coordinator and type the practice PIN, ${pin}. Then open Reports and print this month's report.`,
   },
 
   setup: {
@@ -274,6 +275,11 @@ export const en = {
     different: 'Those two did not match. Choose your PIN again.',
     tooShort: 'A PIN has 4 to 6 numbers.',
     typed: (digits: number) => `${count(digits, 'digit', 'digits')} typed`,
+    title: 'Coordinator PIN',
+    open: 'Open',
+    back: 'Back to check-in',
+    wrong: 'That is not the PIN. Try again.',
+    practicePin: (pin: string) => `The practice PIN is ${pin}.`,
   },
 };
 

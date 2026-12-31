@@ -7,21 +7,32 @@ import { Families } from './families/Families.tsx';
 import { FamilyPage } from './families/FamilyPage.tsx';
 import { Reports } from './reports/Reports.tsx';
 import { ThingsToTry } from './practice/ThingsToTry.tsx';
-import { useCallback } from 'react';
+import { type ReactNode, useCallback } from 'react';
 import { useLive } from '../data/useLive.ts';
 import { SettingsContext, usePantry } from '../pantryContext.ts';
 import { useWords } from '../words/index.ts';
+import { Coordinator } from './pin/Coordinator.tsx';
+
+function coordinatorScreen(screen: string, detail: string): ReactNode {
+  switch (screen) {
+    case 'families':
+      if (detail === 'new') return <AddFamily />;
+      if (isFamilyId(detail)) return <FamilyPage key={detail} id={detail} />;
+      return <Families />;
+    case 'cards':
+      return <AllCards />;
+    case 'reports':
+      return <Reports />;
+    default:
+      return null;
+  }
+}
 
 /** Every screen of an open pantry, picked by the address. */
 function Screen() {
   const { screen, detail } = useRoute();
-  if (screen === 'families') {
-    if (detail === 'new') return <AddFamily />;
-    if (isFamilyId(detail)) return <FamilyPage key={detail} id={detail} />;
-    return <Families />;
-  }
-  if (screen === 'reports') return <Reports />;
-  if (screen === 'cards') return <AllCards />;
+  const forCoordinators = coordinatorScreen(screen, detail);
+  if (forCoordinators) return <Coordinator>{forCoordinators}</Coordinator>;
   if (screen === 'practice') return <ThingsToTry />;
   // An address we don't know is safest treated as the check-in screen.
   return <CheckIn startWith={isFamilyId(detail) ? detail : ''} />;

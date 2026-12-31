@@ -5,6 +5,7 @@ import { go } from '../../route.ts';
 import { useWords } from '../../words/index.ts';
 import { useState } from 'react';
 import { useDoor } from '../../doorContext.ts';
+import { PRACTICE_PIN } from '../../demo/practice.ts';
 import './ThingsToTry.css';
 
 export function ThingsToTry() {
@@ -38,7 +39,7 @@ export function ThingsToTry() {
         <ol className="try">
           <li>{words.tryCheckIn(TRY_CHECK_IN)}</li>
           <li>{words.tryAlreadyCame(TRY_ALREADY_CAME)}</li>
-          <li>{words.tryReport}</li>
+          <li>{words.tryReport(PRACTICE_PIN)}</li>
         </ol>
         <div className="actions">
           <Button look="main" onClick={() => go('')}>

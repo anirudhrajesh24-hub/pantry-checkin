@@ -1,4 +1,10 @@
-import { inventPractice, practiceIsStale } from '../demo/practice.ts';
+import {
+  type Filled,
+  filledNow,
+  inventPractice,
+  PRACTICE_PIN,
+  practiceIsStale,
+} from '../demo/practice.ts';
 import { PantryDatabase, type WhichPantry } from './database.ts';
 import { familyActions } from './families.ts';
 import { visitActions } from './visits.ts';
@@ -32,17 +38,18 @@ export async function startPracticeOver(now: Date): Promise<void> {
     await Promise.all([db.families.clear(), db.visits.clear(), db.saved.clear()]);
     await db.families.bulkAdd(families);
     await db.visits.bulkAdd(visits);
-    await db.saved.put({ key: 'filledAt', value: now.toISOString() });
+    await db.saved.put({ key: 'filled', value: filledNow(now) });
     await settingsActions(db).saveSettings(settings);
   });
+  await lockActions(db).setLock(PRACTICE_PIN);
   db.close();
 }
 
 /** Opens the practice pantry, filling it first if it is new or its dates are old. */
 export async function openPractice(now: Date): Promise<Pantry> {
   const db = new PantryDatabase('practice');
-  const filledAt = await db.saved.get('filledAt');
+  const filled = (await db.saved.get('filled'))?.value as Filled | undefined;
   db.close();
-  if (practiceIsStale(filledAt?.value, now)) await startPracticeOver(now);
+  if (practiceIsStale(filled, now)) await startPracticeOver(now);
   return openPantry('practice');
 }

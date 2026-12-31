@@ -1,10 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { button, openPractice, prints, stubPrint, tapNumber } from './helpers.ts';
+import {
+  button,
+  openCoordinator,
+  openPractice,
+  prints,
+  stubPrint,
+  tapNumber,
+} from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await stubPrint(page);
   await openPractice(page);
-  await button(page, 'Coordinator').click();
+  await openCoordinator(page);
 });
 
 test('add a family, print the card, then check them in', async ({ page }) => {
@@ -75,7 +82,7 @@ test('a family can stop coming and come back', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Not coming anymore');
   await button(page, 'Go back').click();
 
-  await button(page, 'Coordinator').click();
+  await openCoordinator(page);
   await page.getByRole('link', { name: /^1003/ }).click();
   await button(page, 'Bring them back').click();
   await expect(button(page, 'Bring them back')).toBeHidden();

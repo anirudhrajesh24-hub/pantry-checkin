@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type Page, test } from '@playwright/test';
-import { button, openPractice, prints, stubPrint } from './helpers.ts';
+import { button, openCoordinator, openPractice, prints, stubPrint } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await stubPrint(page);
   await openPractice(page);
-  await button(page, 'Coordinator').click();
+  await openCoordinator(page);
   await page.getByRole('link', { name: 'Reports' }).click();
 });
 
