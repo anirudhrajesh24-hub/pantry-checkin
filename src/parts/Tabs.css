@@ -2,37 +2,29 @@
   display: flex;
   flex-wrap: wrap;
   flex: 1 1 auto;
-  align-items: end;
-  align-self: stretch;
+  align-items: center;
   justify-content: flex-end;
-  gap: 0.4rem;
+  gap: 0.2rem;
 }
 
 .tab {
   display: grid;
   place-items: center;
   min-height: var(--button);
-  margin-bottom: -0.6rem;
-  padding: 0.4rem 1.2rem 0.6rem;
-  border-radius: var(--round) var(--round) 0 0;
-  color: var(--paper);
-  font-weight: 700;
+  padding: 0.4rem 1.2rem;
+  border-radius: 10rem;
+  color: var(--ink);
+  font-weight: 650;
   text-decoration: none;
 }
 
-/* Like the tab of a paper folder, joined to the page under it. */
 .tab[aria-current] {
-  background: var(--paper);
-  color: var(--green);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .tabs .button {
-  align-self: center;
   margin-left: 0.8rem;
-}
-
-.frame:has(.tabs) .frame-main {
-  background: var(--paper);
 }
 
 /* When the tabs drop to their own line, they start on the left like the name above. */

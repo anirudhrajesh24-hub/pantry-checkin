@@ -1,6 +1,6 @@
 .band {
   flex: 1;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .frame-band {
@@ -8,12 +8,14 @@
   align-items: center;
   gap: 1rem;
   padding: 0.3rem 1.4rem;
-  background: var(--plum);
-  color: var(--paper);
+  background: var(--plum-pale);
+  color: var(--plum);
 }
 
 .frame-band .button {
   border-color: var(--plum);
+  background: none;
+  color: var(--plum);
 }
 
 .report-paper .band {
