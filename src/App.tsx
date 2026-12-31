@@ -53,6 +53,7 @@ export function App() {
   };
 
   const door = {
+    startPractice,
     leavePractice: () => {
       localStorage.removeItem(PRACTICING);
       go('');

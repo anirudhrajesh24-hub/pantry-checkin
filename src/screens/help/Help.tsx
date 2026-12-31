@@ -3,11 +3,15 @@ import { Frame } from '../../parts/Frame.tsx';
 import { go } from '../../route.ts';
 import { useWords } from '../../words/index.ts';
 import { PICTURES } from './pictures.ts';
+import { useDoor } from '../../doorContext.ts';
+import { usePantry } from '../../pantryContext.ts';
 import './Help.css';
 
 /** Volunteers can open this too, so nothing here shows a real family. */
 export function Help({ topic }: { topic: string }) {
   const { help: words, tabs } = useWords();
+  const pantry = usePantry();
+  const door = useDoor();
   const open = words.topics.find(({ key }) => key === topic);
   return (
     <Frame
@@ -41,6 +45,16 @@ export function Help({ topic }: { topic: string }) {
                 </li>
               ))}
             </ul>
+            {pantry.which === 'real' && (
+              <>
+                <p>{words.practiceExplained}</p>
+                <div className="actions">
+                  <Button onClick={() => void door.startPractice()}>
+                    {words.practice}
+                  </Button>
+                </div>
+              </>
+            )}
           </>
         )}
       </div>

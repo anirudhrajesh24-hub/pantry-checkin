@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { button, openPractice, prompt, tapNumber, todayCount } from './helpers.ts';
+import {
+  button,
+  openPractice,
+  prompt,
+  setUpPantry,
+  tapNumber,
+  todayCount,
+} from './helpers.ts';
 
 test('practice remembers where you were, starts over, and lets you leave', async ({
   page,
@@ -27,4 +34,15 @@ test('practice remembers where you were, starts over, and lets you leave', async
   await button(page, 'Leave practice').click();
   await expect(button(page, 'Try the practice pantry')).toBeVisible();
   await expect(band).toBeHidden();
+});
+
+test('a real pantry can practice and come back to its own families', async ({ page }) => {
+  await setUpPantry(page);
+  await button(page, 'Help').click();
+  await button(page, 'Practice with made-up families').click();
+  await expect(page.getByRole('heading', { name: 'Three things to try' })).toBeVisible();
+  await button(page, 'Leave practice').click();
+  await expect(prompt(page)).toBeVisible();
+  await expect(page.getByRole('banner')).toContainText('Test Pantry');
+  expect(await todayCount(page)).toBe(0);
 });

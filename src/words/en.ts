@@ -538,6 +538,9 @@ export const en = {
       },
     ],
     picture: 'What the screen looks like',
+    practice: 'Practice with made-up families',
+    practiceExplained:
+      'A separate practice pantry. Nothing you do there changes your real one.',
   },
 };
 
