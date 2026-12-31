@@ -7,10 +7,11 @@ on:
 permissions:
   contents: read
 
-# A newer push makes the older run pointless.
+# Let a run finish even when more pushes arrive, so the live site keeps up.
+# Of the pushes that are waiting, GitHub only runs the newest.
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   checks:
