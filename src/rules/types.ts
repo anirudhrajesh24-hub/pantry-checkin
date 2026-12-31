@@ -39,6 +39,12 @@ export interface Visit {
   anyway: boolean;
 }
 
+/** What a person fills in. The number and join date are filled in for them. */
+export type FamilyDetails = Pick<
+  Family,
+  'name' | 'household' | 'phone' | 'address' | 'language' | 'notes'
+>;
+
 export function countPeople(household: Household): number {
   return household.adults + household.children + household.seniors;
 }

@@ -1,12 +1,6 @@
 import { nextFamilyId } from '../rules/familyId.ts';
-import type { Family, LocalDate } from '../rules/types.ts';
+import type { Family, FamilyDetails, LocalDate } from '../rules/types.ts';
 import type { PantryDatabase } from './database.ts';
-
-/** What a person fills in. The number and join date are filled in for them. */
-export type FamilyDetails = Pick<
-  Family,
-  'name' | 'household' | 'phone' | 'address' | 'language' | 'notes'
->;
 
 export class NoNumbersLeft extends Error {}
 

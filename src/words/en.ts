@@ -106,6 +106,9 @@ export const en = {
     noLanguage: 'Not asked',
     notes: 'Notes for the check-in table',
     notesHint: 'Such as "no peanuts". People in line may see this.',
+    save: 'Save this family',
+    nameMissing: "Type the family's name.",
+    peopleMissing: 'Add at least one person.',
   },
 
   stepper: {

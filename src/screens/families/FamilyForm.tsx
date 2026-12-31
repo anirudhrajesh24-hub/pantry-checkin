@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import type { FamilyDetails } from '../../data/families.ts';
+import { type SubmitEvent, useState } from 'react';
 import { Stepper } from '../../parts/Stepper.tsx';
 import { TextBox } from '../../parts/TextBox.tsx';
 import { ageRange } from '../../rules/ages.ts';
 import { useWords } from '../../words/index.ts';
 import { Choice } from '../../parts/Choice.tsx';
+import { Button } from '../../parts/Button.tsx';
+import { Notice } from '../../parts/Notice.tsx';
+import { countPeople, type FamilyDetails } from '../../rules/types.ts';
 import './FamilyForm.css';
 
 const EMPTY: FamilyDetails = {
@@ -29,20 +31,38 @@ const LANGUAGES = [
 
 const AGE_GROUPS = ['adults', 'children', 'seniors'] as const;
 
-export function FamilyForm() {
+interface Props {
+  onSave: (details: FamilyDetails) => void;
+}
+
+export function FamilyForm({ onSave }: Props) {
   const words = useWords().familyForm;
   const [details, setDetails] = useState(EMPTY);
   const change = (changes: Partial<FamilyDetails>) =>
     setDetails((now) => ({ ...now, ...changes }));
 
+  // Nothing is pointed out until someone tries to save.
+  const [tried, setTried] = useState(false);
+  const nameMissing = tried && !details.name.trim();
+  const peopleMissing = tried && countPeople(details.household) === 0;
+
+  const save = (event: SubmitEvent) => {
+    event.preventDefault();
+    setTried(true);
+    if (!details.name.trim() || countPeople(details.household) === 0) return;
+    onSave({ ...details, name: details.name.trim() });
+  };
+
   return (
-    <form className="family-form">
+    <form className="family-form" onSubmit={save} noValidate>
       <TextBox
         label={words.name}
         autoFocus
+        aria-required
         value={details.name}
         onChange={(event) => change({ name: event.target.value })}
       />
+      {nameMissing && <Notice>{words.nameMissing}</Notice>}
       <fieldset className="family-form-people">
         <legend>{words.people}</legend>
         {AGE_GROUPS.map((group) => (
@@ -57,6 +77,7 @@ export function FamilyForm() {
           />
         ))}
       </fieldset>
+      {peopleMissing && <Notice>{words.peopleMissing}</Notice>}
       <p>{words.optional}</p>
       <div className="family-form-pair">
         <TextBox
@@ -87,6 +108,11 @@ export function FamilyForm() {
         value={details.notes}
         onChange={(event) => change({ notes: event.target.value })}
       />
+      <div className="actions">
+        <Button type="submit" look="main">
+          {words.save}
+        </Button>
+      </div>
     </form>
   );
 }

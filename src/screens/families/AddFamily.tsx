@@ -9,7 +9,7 @@ export function AddFamily() {
     <Frame corner={<Tabs />}>
       <div className="page">
         <h1>{words.addTitle}</h1>
-        <FamilyForm />
+        <FamilyForm onSave={() => {}} />
       </div>
     </Frame>
   );
