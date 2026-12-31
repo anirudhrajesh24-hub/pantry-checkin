@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { usePantry } from '../../pantryContext.ts';
+import { toLocalDate } from '../../rules/dates.ts';
 import { ID_LENGTH } from '../../rules/familyId.ts';
-import type { Family } from '../../rules/types.ts';
+import type { Family, Visit } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
+import { LastVisit } from './LastVisit.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
 import { useNumberKeys } from './useNumberKeys.ts';
@@ -25,6 +27,17 @@ export function CheckIn() {
   const pantry = usePantry();
   const [digits, setDigits] = useState('');
   const [view, setView] = useState<View>({ name: 'typing' });
+  const [last, setLast] = useState<Visit | null>(null);
+
+  useEffect(() => {
+    void pantry.latestVisit(toLocalDate(new Date())).then(setLast);
+  }, [pantry]);
+
+  const undo = async (visit: Visit) => {
+    await pantry.undoVisit(visit.id, new Date());
+    setLast(await pantry.latestVisit(visit.date));
+    setView({ name: 'typing' });
+  };
 
   const keys = {
     onDigit: (digit: string) => setDigits((typed) => (typed + digit).slice(0, ID_LENGTH)),
@@ -59,7 +72,7 @@ export function CheckIn() {
     const { family, visitId } = view;
     const checkIn = async () => {
       const now = new Date();
-      await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false });
+      setLast(await pantry.checkIn({ visitId, familyId: family.id, now, anyway: false }));
       setView({ name: 'done', family, visitId });
     };
     return (
@@ -72,18 +85,21 @@ export function CheckIn() {
   }
 
   return (
-    <div className="checkin">
-      <section className="checkin-typed">
-        {view.name === 'done' ? (
-          <CheckedIn family={view.family} />
-        ) : (
-          <>
-            <h1>{words.checkIn.prompt}</h1>
-            <NumberDisplay digits={digits} />
-          </>
-        )}
-      </section>
-      <NumberPad {...keys} />
-    </div>
+    <>
+      <div className="checkin">
+        <section className="checkin-typed">
+          {view.name === 'done' ? (
+            <CheckedIn family={view.family} />
+          ) : (
+            <>
+              <h1>{words.checkIn.prompt}</h1>
+              <NumberDisplay digits={digits} />
+            </>
+          )}
+        </section>
+        <NumberPad {...keys} />
+      </div>
+      <LastVisit visit={last} onUndo={(visit) => void undo(visit)} />
+    </>
   );
 }

@@ -41,6 +41,9 @@ export const en = {
     familyNumber: (id: string) => `Number ${id}`,
     checkIn: 'Check in',
     checkedIn: 'Checked in',
+    last: (id: string, time: string) => `Last: ${id}, checked in at ${time}`,
+    undo: 'Undo',
+    undone: (id: string) => `Undone. ${id} is not checked in.`,
     notThisFamily: 'Not this family',
   },
 };
