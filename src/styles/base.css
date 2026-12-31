@@ -66,3 +66,21 @@ h2 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The body of every coordinator screen. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: 1.2rem;
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: 1.4rem 1.4rem 3rem;
+}
+
+/* A row of buttons, with enough space that a shaky tap can't hit the wrong one. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}

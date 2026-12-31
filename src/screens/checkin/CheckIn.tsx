@@ -15,6 +15,7 @@ import { alreadyCame, limitSpan, type VisitLimit } from '../../rules/visitLimit.
 import { useToday } from '../../useToday.ts';
 import { formatDay } from '../../words/format.ts';
 import { useWords } from '../../words/index.ts';
+import { go } from '../../route.ts';
 import './CheckIn.css';
 import { CheckedIn } from './CheckedIn.tsx';
 import { FamilyFound } from './FamilyFound.tsx';
@@ -119,6 +120,14 @@ export function CheckIn() {
     return digits && words.checkIn.typedSoFar(digits);
   };
   const count = visitsToday && <TodayCount visits={visitsToday} today={today} />;
+  const countAndCoordinator = (
+    <div className="checkin-corner">
+      {count}
+      <Button icon="lock" onClick={() => go('families')}>
+        {words.checkIn.coordinator}
+      </Button>
+    </div>
+  );
 
   if (view.name === 'found') {
     const { family, visitId, cameOn } = view;
@@ -162,7 +171,7 @@ export function CheckIn() {
   }
 
   return (
-    <Frame corner={count} spoken={spoken()}>
+    <Frame corner={countAndCoordinator} spoken={spoken()}>
       <div className="checkin">
         <section className="checkin-typed">
           {view.name === 'done' ? (

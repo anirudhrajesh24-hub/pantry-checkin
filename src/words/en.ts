@@ -32,6 +32,12 @@ export const en = {
       .filter(Boolean)
       .join(', '),
 
+  tabs: {
+    label: 'Coordinator screens',
+    families: 'Families',
+    checkIn: 'Back to check-in',
+  },
+
   numberPad: {
     label: 'Number pad',
     clear: 'Clear',
@@ -40,6 +46,7 @@ export const en = {
 
   checkIn: {
     today: 'Today',
+    coordinator: 'Coordinator',
     prompt: "Type the family's number",
     cameToday: 'Already came today',
     alreadyCame: (limit: VisitLimit, day: string) =>
@@ -77,6 +84,10 @@ export const en = {
     more: (number: number) => `${number} more. Keep typing to see fewer.`,
     nobody: 'No family matches. Check it and try again.',
     back: 'Back to the number pad',
+  },
+
+  familyList: {
+    title: 'Families',
   },
 };
 

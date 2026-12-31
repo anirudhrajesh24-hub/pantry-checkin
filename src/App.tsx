@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { openPractice, type Pantry } from './data/index.ts';
 import { PantryContext } from './pantryContext.ts';
 import { Frame } from './parts/Frame.tsx';
+import { useRoute } from './route.ts';
 import { CheckIn } from './screens/checkin/CheckIn.tsx';
+import { Families } from './screens/families/Families.tsx';
 import { useWords } from './words/index.ts';
 
 export function App() {
   const words = useWords();
+  const { screen } = useRoute();
   const [pantry, setPantry] = useState<Pantry | null>(null);
 
   // Until there is a setup screen, the site always opens the practice pantry.
@@ -24,7 +27,7 @@ export function App() {
 
   return (
     <PantryContext value={pantry}>
-      <CheckIn />
+      {screen === 'families' ? <Families /> : <CheckIn />}
     </PantryContext>
   );
 }

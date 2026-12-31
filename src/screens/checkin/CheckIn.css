@@ -7,6 +7,13 @@
   padding: 1rem;
 }
 
+.checkin-corner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+}
+
 .checkin-typed {
   display: grid;
   justify-items: center;
