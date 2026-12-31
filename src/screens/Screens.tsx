@@ -21,6 +21,7 @@ import { SignIn } from './hours/SignIn.tsx';
 import { Extras } from './extras/Extras.tsx';
 import { Hours } from './hours/Hours.tsx';
 import { Day } from './day/Day.tsx';
+import { Flyer } from './flyer/Flyer.tsx';
 import { Home } from './home/Home.tsx';
 
 function coordinatorScreen(screen: string, detail: string): ReactNode {
@@ -38,7 +39,9 @@ function coordinatorScreen(screen: string, detail: string): ReactNode {
     case 'reports':
       return <Reports />;
     case 'extras':
-      return detail === 'hours' ? <Hours /> : <Extras />;
+      if (detail === 'hours') return <Hours />;
+      if (detail === 'flyer') return <Flyer />;
+      return <Extras />;
     case 'settings':
       return detail === 'pin' ? <ChangePin /> : <Settings />;
     default:
