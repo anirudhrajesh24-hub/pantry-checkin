@@ -8,6 +8,8 @@ const good = {
   families: [makeFamily('0042'), makeFamily('1001')],
   visits: [makeVisit('0042', '2027-01-05')],
   shifts: [],
+  items: [],
+  moves: [],
 };
 
 test('a good copy is accepted', () => {
@@ -30,6 +32,8 @@ test('a copy with anything wrong in it is refused', () => {
     { ...good, visits: [{ ...visit, at: 'yesterday' }] },
     { ...good, visits: [{ ...visit, seconds: 'fast' }] },
     { ...good, shifts: [{ id: 's1', name: 'Rosa Vega' }] },
+    { ...good, items: [{ id: 'i1', lowBelow: 3 }] },
+    { ...good, moves: [{ id: 'm1', itemId: 'i1', change: 'some' }] },
   ];
   for (const contents of bad) expect(isCopyContents(contents)).toBe(false);
 });

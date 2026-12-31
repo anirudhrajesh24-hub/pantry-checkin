@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { CopyContents } from '../rules/copy.ts';
+import { type CopyContents, NOT_IN_OLD_COPIES } from '../rules/copy.ts';
 import { DEFAULT_SETTINGS } from '../rules/settings.ts';
 import { makeFamily, makeVisit } from '../rules/testData.ts';
 import { type CopyTrouble, openCopy, type OpenedCopy, writeCopy } from './copyFile.ts';
@@ -11,7 +11,7 @@ const copy: OpenedCopy = {
     settings: { ...DEFAULT_SETTINGS, pantryName: 'Test Pantry' },
     families: [makeFamily('0042', { name: 'Núñez' })],
     visits: [makeVisit('0042', '2027-01-05')],
-    shifts: [],
+    ...NOT_IN_OLD_COPIES,
   },
 };
 

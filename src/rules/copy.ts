@@ -1,6 +1,7 @@
 import { addDays, isLocalDate } from './dates.ts';
 import { isFamilyId } from './familyId.ts';
 import type { Shift } from './hours.ts';
+import type { StockItem, StockMove } from './stock.ts';
 import type { Settings } from './settings.ts';
 import type { Family, Household, LocalDate, Visit } from './types.ts';
 import { VISIT_LIMITS } from './visitLimit.ts';
@@ -11,10 +12,16 @@ export interface CopyContents {
   families: Family[];
   visits: Visit[];
   shifts: Shift[];
+  items: StockItem[];
+  moves: StockMove[];
 }
 
 /** What an older copy may be missing, because it was saved before these existed. */
-export const NOT_IN_OLD_COPIES = { shifts: [] } satisfies Partial<CopyContents>;
+export const NOT_IN_OLD_COPIES = {
+  shifts: [],
+  items: [],
+  moves: [],
+} satisfies Partial<CopyContents>;
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -71,6 +78,22 @@ function isShift(value: unknown): value is Shift {
   );
 }
 
+function isStockItem(value: unknown): value is StockItem {
+  if (!isObject(value)) return false;
+  return isText(value.id) && isText(value.name) && Number(value.lowBelow) >= 0;
+}
+
+function isStockMove(value: unknown): value is StockMove {
+  if (!isObject(value)) return false;
+  return (
+    isText(value.id) &&
+    isText(value.itemId) &&
+    isDay(value.date) &&
+    isMoment(value.at) &&
+    Number.isInteger(value.change)
+  );
+}
+
 function isSettings(value: unknown): value is Settings {
   return (
     isObject(value) &&
@@ -91,12 +114,14 @@ function isListOf<T extends { id: string }>(
 /** Checks every family and visit, so a bad file is refused before anything changes. */
 export function isCopyContents(value: unknown): value is CopyContents {
   if (!isObject(value)) return false;
-  const { settings, families, visits, shifts } = value;
+  const { settings, families, visits, shifts, items, moves } = value;
   return (
     isSettings(settings) &&
     isListOf(families, isFamily) &&
     isListOf(visits, isVisit) &&
-    isListOf(shifts, isShift)
+    isListOf(shifts, isShift) &&
+    isListOf(items, isStockItem) &&
+    isListOf(moves, isStockMove)
   );
 }
 

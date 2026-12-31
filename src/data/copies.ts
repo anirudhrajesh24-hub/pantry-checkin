@@ -20,6 +20,8 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
         families: await db.families.toArray(),
         visits: await db.visits.toArray(),
         shifts: await db.shifts.toArray(),
+        items: await db.items.toArray(),
+        moves: await db.moves.toArray(),
       }));
       const file = await writeCopy({ savedAt: now, which, contents }, password);
       await db.saved.put({ key: LAST_COPY, value: now.toISOString() });
@@ -41,12 +43,15 @@ export function copyActions(db: PantryDatabase, which: WhichPantry) {
     openCopy,
 
     /** Swaps everything at once, or changes nothing. The PIN here stays the same. */
-    bringBack: ({ settings, families, visits, shifts }: CopyContents) =>
+    bringBack: ({ settings, ...lists }: CopyContents) =>
       db.transaction('rw', db.tables, async () => {
-        await Promise.all([db.families.clear(), db.visits.clear(), db.shifts.clear()]);
-        await db.families.bulkAdd(families);
-        await db.visits.bulkAdd(visits);
-        await db.shifts.bulkAdd(shifts);
+        const tables = [db.families, db.visits, db.shifts, db.items, db.moves];
+        await Promise.all(tables.map((table) => table.clear()));
+        await db.families.bulkAdd(lists.families);
+        await db.visits.bulkAdd(lists.visits);
+        await db.shifts.bulkAdd(lists.shifts);
+        await db.items.bulkAdd(lists.items);
+        await db.moves.bulkAdd(lists.moves);
         await db.saved.put({ key: 'settings', value: settings });
         // It belonged to the families that were just replaced.
         await db.saved.delete('lastImport');
