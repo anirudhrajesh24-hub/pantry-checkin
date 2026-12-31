@@ -43,3 +43,16 @@
     align-self: start;
   }
 }
+
+/* An upright tablet has no room for all of it beside the name, so it gets its own line. */
+@media (max-width: 60rem) and (orientation: portrait) {
+  .checkin-corner {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+
+  .checkin-corner > :first-child:not(.button) {
+    margin-right: auto;
+    text-align: left;
+  }
+}
