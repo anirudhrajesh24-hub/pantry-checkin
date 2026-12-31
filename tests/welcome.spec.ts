@@ -28,3 +28,15 @@ test('people who turned motion off see a still picture', async ({ page }) => {
   await page.waitForTimeout(2500);
   await expect(page.locator('.demo-screen')).not.toContainText('Checked in');
 });
+
+test('nothing overlaps when the page is zoomed to 200%', async ({ page }) => {
+  // Zooming in is the same to a page as a screen of half the size.
+  await page.setViewportSize({ width: 512, height: 384 });
+  await page.goto('/');
+  const card = await page.locator('.fact-cards').boundingBox();
+  const lock = await page.locator('.fact-private').boundingBox();
+  expect(lock!.y).toBeGreaterThanOrEqual(card!.y + card!.height);
+  const sideways = () =>
+    page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(await sideways()).toBe(0);
+});

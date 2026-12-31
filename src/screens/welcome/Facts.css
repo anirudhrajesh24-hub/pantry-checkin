@@ -17,7 +17,7 @@
   display: grid;
   align-content: start;
   gap: 0.7rem;
-  padding: 2rem;
+  padding: clamp(1.2rem, 4vw, 2rem);
   border-radius: var(--round-large);
   background: var(--paper);
 }
@@ -46,6 +46,7 @@
 }
 
 .fact-cards .card {
+  width: min(100%, 3.5in);
   justify-self: center;
   margin-top: 1rem;
   border-radius: 0.1in;
@@ -69,7 +70,7 @@
   color: var(--quiet);
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 850px) {
   .facts {
     grid-template-columns: minmax(0, 32rem);
     justify-content: center;

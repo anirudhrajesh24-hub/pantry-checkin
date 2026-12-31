@@ -60,7 +60,7 @@
   height: 100%;
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 850px) {
   .home {
     grid-template-columns: minmax(0, 34rem);
   }

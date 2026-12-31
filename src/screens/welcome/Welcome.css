@@ -45,7 +45,7 @@
   font-size: 1.45rem;
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 850px) {
   .welcome {
     grid-template-columns: minmax(0, 32rem);
   }
