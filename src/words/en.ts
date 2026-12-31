@@ -164,6 +164,10 @@ export const en = {
     month: 'This month',
     lastMonth: 'Last month',
     range: (from: string, to: string) => `${from} to ${to}`,
+    choose: 'Choose dates',
+    from: 'First day',
+    to: 'Last day',
+    wrongDates: 'The last day can not be before the first day.',
   },
 };
 

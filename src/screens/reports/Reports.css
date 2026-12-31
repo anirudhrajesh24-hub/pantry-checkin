@@ -17,3 +17,9 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+
+.range-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.4rem;
+}
