@@ -526,6 +526,16 @@ export const en = {
           'Press "Save as Excel" if you want the list of visits too. That file has family names in it, so keep it safe.',
         ],
       },
+      {
+        key: 'copies',
+        title: 'Save a copy, in case this device is lost',
+        steps: [
+          'Press Coordinator, type the PIN, and press Settings. Open "Saved copies".',
+          'Press "Save a copy". Do this once a week.',
+          'Move the file off this device, such as onto a USB stick.',
+          'To get everything back on a new device, set up the pantry there. Then open "Saved copies" and press "Choose a saved copy".',
+        ],
+      },
     ],
   },
 };
