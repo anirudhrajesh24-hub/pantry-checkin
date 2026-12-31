@@ -516,6 +516,16 @@ export const en = {
           'Print their card, or write the number down for them.',
         ],
       },
+      {
+        key: 'reports',
+        title: 'Make a report',
+        steps: [
+          'Press Coordinator, type the PIN, and press Reports. This month is already filled in.',
+          'For another time, press "Last month" or "Choose dates".',
+          'Press "Print this report" for one page with totals and no family names, ready for a food bank.',
+          'Press "Save as Excel" if you want the list of visits too. That file has family names in it, so keep it safe.',
+        ],
+      },
     ],
   },
 };
