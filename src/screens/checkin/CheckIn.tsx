@@ -1,23 +1,45 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { usePantry } from '../../pantryContext.ts';
 import { ID_LENGTH } from '../../rules/familyId.ts';
+import type { Family } from '../../rules/types.ts';
 import { useWords } from '../../words/index.ts';
 import './CheckIn.css';
+import { FamilyFound } from './FamilyFound.tsx';
 import { NumberDisplay } from './NumberDisplay.tsx';
 import { NumberPad } from './NumberPad.tsx';
 import { useNumberKeys } from './useNumberKeys.ts';
 
+/** What is on the check-in screen right now. */
+type View = { name: 'typing' } | { name: 'found'; family: Family };
+
 export function CheckIn() {
   const words = useWords();
+  const pantry = usePantry();
   const [digits, setDigits] = useState('');
+  const [view, setView] = useState<View>({ name: 'typing' });
 
-  const addDigit = (digit: string) =>
-    setDigits((typed) => (typed + digit).slice(0, ID_LENGTH));
   const keys = {
-    onDigit: addDigit,
+    onDigit: (digit: string) => setDigits((typed) => (typed + digit).slice(0, ID_LENGTH)),
     onBack: () => setDigits((typed) => typed.slice(0, -1)),
     onClear: () => setDigits(''),
   };
-  useNumberKeys(true, keys);
+  useNumberKeys(view.name === 'typing', keys);
+
+  // The 4th digit is enough. Nobody has to press Enter.
+  useEffect(() => {
+    if (digits.length < ID_LENGTH) return;
+    let current = true;
+    void pantry.getFamily(digits).then((family) => {
+      if (!current) return;
+      setDigits('');
+      if (family) setView({ name: 'found', family });
+    });
+    return () => {
+      current = false;
+    };
+  }, [digits, pantry]);
+
+  if (view.name === 'found') return <FamilyFound family={view.family} />;
 
   return (
     <div className="checkin">

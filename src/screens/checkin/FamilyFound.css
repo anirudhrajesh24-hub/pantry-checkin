@@ -1,0 +1,14 @@
+.found {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.found-name {
+  font-size: var(--name);
+  overflow-wrap: anywhere;
+}
