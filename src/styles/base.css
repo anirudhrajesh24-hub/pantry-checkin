@@ -101,6 +101,7 @@ h2 {
   border-bottom: 2px solid var(--ink);
 }
 
-.table td {
-  font-variant-numeric: tabular-nums;
+.table td,
+.table thead th + th {
+  text-align: right;
 }
