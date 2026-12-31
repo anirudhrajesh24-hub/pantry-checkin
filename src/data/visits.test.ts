@@ -29,3 +29,12 @@ test('a visit at 11:30 p.m. is saved on that day', async () => {
   const late = { ...checkIn, now: new Date(2027, 0, 5, 23, 30) };
   expect((await pantry.checkIn(late)).date).toBe('2027-01-05');
 });
+
+test('pressing Check in twice quickly saves one visit', async () => {
+  const [first, second] = await Promise.all([
+    pantry.checkIn(checkIn),
+    pantry.checkIn({ ...checkIn, now: new Date(january5.getTime() + 80) }),
+  ]);
+  expect(second).toEqual(first);
+  expect(await pantry.listVisits('2027-01-05', '2027-01-05')).toHaveLength(1);
+});
