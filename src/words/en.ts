@@ -90,6 +90,7 @@ export const en = {
     title: 'Families',
     add: 'Add a family',
     more: 'Show more families',
+    search: 'Find by name, phone or number',
   },
 
   familyForm: {

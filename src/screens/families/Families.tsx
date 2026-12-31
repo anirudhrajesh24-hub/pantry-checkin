@@ -7,6 +7,8 @@ import { useCallback, useState } from 'react';
 import { useLive } from '../../data/useLive.ts';
 import { usePantry } from '../../pantryContext.ts';
 import { countPeople } from '../../rules/types.ts';
+import { TextBox } from '../../parts/TextBox.tsx';
+import { searchFamilies } from '../../rules/search.ts';
 import './Families.css';
 
 /** Drawing thousands of rows at once would make an older tablet stumble. */
@@ -18,7 +20,12 @@ export function Families() {
   const [rows, setRows] = useState(ROWS_AT_A_TIME);
   const askFamilies = useCallback(() => pantry.listFamilies(), [pantry]);
   const families = useLive(askFamilies);
-  const shown = families ?? [];
+  const [text, setText] = useState('');
+  const all = families ?? [];
+  const typed = text.trim();
+  // A coordinator may be holding a card, so a number works here too.
+  const byNumber = all.filter((family) => family.id === typed);
+  const shown = typed ? [...new Set([...byNumber, ...searchFamilies(all, typed)])] : all;
   return (
     <Frame corner={<Tabs />}>
       <div className="page">
@@ -28,6 +35,14 @@ export function Families() {
             {words.familyList.add}
           </Button>
         </div>
+        <TextBox
+          label={words.familyList.search}
+          value={text}
+          onChange={(event) => {
+            setText(event.target.value);
+            setRows(ROWS_AT_A_TIME);
+          }}
+        />
         {families && <p role="status">{words.families(shown.length)}</p>}
         <ul className="family-list">
           {shown.slice(0, rows).map((family) => (
