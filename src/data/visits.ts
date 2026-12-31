@@ -36,7 +36,19 @@ export function visitActions(db: PantryDatabase) {
         return visit;
       }),
 
+    /** Keeps the visit but marks it, so it is never counted and never lost. */
+    undoVisit: async (visitId: string, now: Date) => {
+      await db.visits.update(visitId, { undoneAt: now.toISOString() });
+    },
+
     listVisits: (from: string, to: string) =>
       db.visits.where('date').between(from, to, true, true).toArray(),
+
+    /** Uses an index, so it stays quick however many visits there are. */
+    listFamilyVisits: (familyId: string, from: string, to: string) =>
+      db.visits
+        .where('[familyId+date]')
+        .between([familyId, from], [familyId, to], true, true)
+        .toArray(),
   };
 }

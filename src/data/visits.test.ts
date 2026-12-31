@@ -38,3 +38,11 @@ test('pressing Check in twice quickly saves one visit', async () => {
   expect(second).toEqual(first);
   expect(await pantry.listVisits('2027-01-05', '2027-01-05')).toHaveLength(1);
 });
+
+test('undo keeps the visit and marks it', async () => {
+  await pantry.checkIn(checkIn);
+  const later = new Date(2027, 0, 5, 10, 43);
+  await pantry.undoVisit('first', later);
+  const [visit] = await pantry.listFamilyVisits('1001', '2027-01-03', '2027-01-09');
+  expect(visit).toMatchObject({ id: 'first', undoneAt: later.toISOString() });
+});
