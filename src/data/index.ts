@@ -1,5 +1,6 @@
 import { PantryDatabase, type WhichPantry } from './database.ts';
 import { familyActions } from './families.ts';
+import { visitActions } from './visits.ts';
 
 /**
  * Everything the screens can do with saved data. Screens only ever use this, so a
@@ -10,6 +11,7 @@ export function openPantry(which: WhichPantry) {
   return {
     which,
     ...familyActions(db),
+    ...visitActions(db),
     /** Deletes this pantry from the device. */
     erase: () => db.delete({ disableAutoOpen: false }),
   };
