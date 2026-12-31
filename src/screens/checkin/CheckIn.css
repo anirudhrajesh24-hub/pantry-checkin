@@ -13,3 +13,12 @@
   gap: 1rem;
   text-align: center;
 }
+
+/* Wide, short screens put the number pad beside the number, so nothing scrolls. */
+@media (min-width: 850px) and (max-height: 900px) {
+  .checkin {
+    grid-template-columns: auto auto;
+    column-gap: 5rem;
+    align-items: center;
+  }
+}

@@ -1,0 +1,29 @@
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 5.8rem);
+  gap: 0.7rem;
+}
+
+.key {
+  min-height: var(--key);
+  border: 2px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.key:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.key-word {
+  background: var(--shade);
+  font-size: 1.2rem;
+}

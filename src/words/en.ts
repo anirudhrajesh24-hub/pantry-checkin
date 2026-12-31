@@ -10,6 +10,12 @@ export const en = {
 
   oneMoment: 'One moment',
 
+  numberPad: {
+    label: 'Number pad',
+    clear: 'Clear',
+    back: 'Back',
+  },
+
   checkIn: {
     prompt: "Type the family's number",
   },
