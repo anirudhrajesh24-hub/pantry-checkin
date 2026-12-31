@@ -1,0 +1,25 @@
+import { useSettings } from '../../pantryContext.ts';
+import { CoordinatorFrame } from '../../parts/CoordinatorFrame.tsx';
+import { Way } from '../../parts/Way.tsx';
+import { useWords } from '../../words/index.ts';
+
+/** The coordinator's side of whichever extra tools are on. */
+export function Extras() {
+  const words = useWords();
+  const { extraTools } = useSettings();
+  return (
+    <CoordinatorFrame>
+      <div className="page">
+        <h1>{words.tools.title}</h1>
+        {extraTools.includes('hours') && (
+          <Way
+            to="extras/hours"
+            icon="clock"
+            title={words.hours.title}
+            about={words.hours.summary}
+          />
+        )}
+      </div>
+    </CoordinatorFrame>
+  );
+}

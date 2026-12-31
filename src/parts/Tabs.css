@@ -40,6 +40,12 @@
   .tabs {
     flex-basis: 100%;
     justify-content: flex-start;
+    gap: 0.4rem 0;
+  }
+
+  /* Four tabs and the button have to share one line. */
+  .tab {
+    padding-inline: 0.8rem;
   }
 
   .tabs .button {
