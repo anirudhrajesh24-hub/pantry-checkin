@@ -11,7 +11,7 @@ const PLAIN: Record<string, string> = {
 };
 
 /** "Núñez-O'Brien" becomes ["nunez", "obrien"]. */
-function plainWords(text: string): string[] {
+export function plainWords(text: string): string[] {
   return text
     .toLowerCase()
     .normalize('NFD')
