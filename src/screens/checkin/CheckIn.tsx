@@ -93,6 +93,11 @@ export function CheckIn({ startWith = '' }: Props) {
     [pantry, today],
   );
 
+  // Reloading the page later should open the number pad, not this family again.
+  useEffect(() => {
+    if (startWith) history.replaceState(null, '', '#');
+  }, [startWith]);
+
   useScannerGuard();
 
   // The 4th digit is enough. Nobody has to press Enter.

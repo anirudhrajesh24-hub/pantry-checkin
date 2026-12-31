@@ -30,8 +30,7 @@ export function App() {
     <PantryContext value={pantry}>
       {screen === 'families' && detail === 'new' && <AddFamily />}
       {screen === 'families' && !detail && <Families />}
-      {!screen && <CheckIn />}
-      {screen === 'checkin' && <CheckIn startWith={detail} />}
+      {['', 'checkin'].includes(screen) && <CheckIn startWith={detail} />}
     </PantryContext>
   );
 }
