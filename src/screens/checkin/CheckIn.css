@@ -88,15 +88,15 @@
     padding-top: 0.8rem;
   }
 
-  .checkin-typed .idcard:has(.checkedin-mark) {
+  .checkin-typed .idcard:has(.donemark) {
     align-content: center;
   }
 
-  .checkin-typed .idcard:has(.checkedin-mark) .idcard-top {
+  .checkin-typed .idcard:has(.donemark) .idcard-top {
     display: none;
   }
 
-  .checkin-typed .checkedin-mark {
+  .checkin-typed .donemark {
     height: 3.2rem;
   }
 

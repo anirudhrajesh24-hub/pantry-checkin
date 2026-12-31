@@ -1,0 +1,39 @@
+.donemark {
+  height: 5rem;
+}
+
+.donemark circle {
+  fill: var(--green);
+}
+
+.donemark path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The mark draws itself once, like when a card payment goes through. */
+@media (prefers-reduced-motion: no-preference) {
+  .donemark {
+    animation: mark-lands 0.3s ease-out;
+  }
+
+  .donemark path {
+    stroke-dasharray: 1;
+    animation: mark-draws 0.35s 0.12s ease-out backwards;
+  }
+
+  @keyframes mark-lands {
+    from {
+      scale: 0.6;
+    }
+  }
+
+  @keyframes mark-draws {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}
