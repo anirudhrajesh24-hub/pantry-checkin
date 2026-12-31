@@ -1,5 +1,7 @@
+/* The first number can be wider than its bar, and may stick out a little. */
 .chart svg {
   display: block;
+  overflow: visible;
   width: 100%;
 }
 
