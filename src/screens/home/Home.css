@@ -1,0 +1,89 @@
+.home {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(12rem, 22rem) minmax(0, 28rem);
+  place-content: center;
+  align-items: center;
+  gap: 1.4rem 3rem;
+  padding: 1.4rem;
+}
+
+.grocery-bag {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+}
+
+.home-ways,
+.home-ways ul {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-ways > .button {
+  justify-self: start;
+}
+
+.home-way {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 4.4rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--green);
+  border-bottom-width: 7px;
+  border-radius: 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-way strong {
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  word-spacing: 0.12em;
+}
+
+.home-way .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--green);
+}
+
+/* What nearly everyone is here for. */
+.home-ways li:first-child .home-way {
+  min-height: 6.6rem;
+  border-color: var(--green-pressed);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.home-ways li:first-child .icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  color: inherit;
+}
+
+.home-ways li:first-child strong {
+  font-size: 1.9rem;
+}
+
+@media (orientation: portrait) {
+  .home {
+    grid-template-columns: minmax(0, 30rem);
+    justify-items: center;
+  }
+
+  .grocery-bag {
+    max-height: 24dvh;
+  }
+
+  .home-ways {
+    width: 100%;
+  }
+}

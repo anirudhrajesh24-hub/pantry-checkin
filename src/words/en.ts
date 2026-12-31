@@ -49,7 +49,6 @@ export const en = {
 
   checkIn: {
     today: 'Today',
-    coordinator: 'Coordinator',
     prompt: "Type the family's number",
     cameToday: 'Already came today',
     alreadyCame: (limit: VisitLimit, day: string) =>
@@ -223,6 +222,20 @@ export const en = {
     noNames: 'Totals only. This page does not name any family.',
   },
 
+  home: {
+    open: 'Home',
+    title: 'What do you need?',
+    checkIn: 'Check families in',
+    checkInAbout: 'Type the number on their card',
+    add: 'Add a family',
+    addAbout: 'For someone who has never been here',
+    help: 'Get help',
+    helpAbout: 'Short steps, with pictures',
+    coordinator: 'Coordinator',
+    coordinatorAbout: 'Add families and see reports',
+    leavePractice: 'Leave practice',
+  },
+
   welcome: {
     title: 'Check families in, and count visits',
     about:
@@ -249,7 +262,7 @@ export const en = {
     goBack: 'No, go back',
     leave: 'Leave practice',
     tryReport: (pin: string) =>
-      `Press Coordinator and type the practice PIN, ${pin}. Then open Reports and print this month's report.`,
+      `Press Home, then Coordinator, and type the practice PIN, ${pin}. Then open Reports and print this month's report.`,
     bandLabel: 'About practice',
   },
 
@@ -490,7 +503,6 @@ export const en = {
   },
 
   help: {
-    open: 'Help',
     title: 'How to',
     allTopics: 'More help',
     topics: [
@@ -509,7 +521,7 @@ export const en = {
         key: 'add',
         title: 'Add a family',
         steps: [
-          'Press Coordinator and type the PIN.',
+          'Press Home, then Coordinator, and type the PIN.',
           'Press "Add a family".',
           'Type the name, and press the plus buttons for adults, children and seniors. The rest can wait.',
           'Press "Save this family". They get their number right away.',
@@ -520,7 +532,7 @@ export const en = {
         key: 'reports',
         title: 'Make a report',
         steps: [
-          'Press Coordinator, type the PIN, and press Reports. This month is already filled in.',
+          'Press Home, then Coordinator. Type the PIN, and press Reports. This month is already filled in.',
           'For another time, press "Last month" or "Choose dates".',
           'Press "Print this report" for one page with totals and no family names, ready for a food bank.',
           'Press "Save as Excel" if you want the list of visits too. That file has family names in it, so keep it safe.',
@@ -530,7 +542,7 @@ export const en = {
         key: 'copies',
         title: 'Save a copy, in case this device is lost',
         steps: [
-          'Press Coordinator, type the PIN, and press Settings. Open "Saved copies".',
+          'Press Home, then Coordinator. Type the PIN, and press Settings. Open "Saved copies".',
           'Press "Save a copy". Do this once a week.',
           'Move the file off this device, such as onto a USB stick.',
           'To get everything back on a new device, set up the pantry there. Then open "Saved copies" and press "Choose a saved copy".',
