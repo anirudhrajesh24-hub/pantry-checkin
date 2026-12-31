@@ -1,7 +1,9 @@
 .tabs {
   display: flex;
   flex-wrap: wrap;
+  flex: 1 1 auto;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
 }
 
@@ -18,4 +20,16 @@
 
 .tab[aria-current] {
   border-bottom-color: var(--green);
+}
+
+/* When the tabs drop to their own line, they start on the left like the name above. */
+@media (max-width: 850px) {
+  .tabs {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .tabs .button {
+    margin-left: auto;
+  }
 }
