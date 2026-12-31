@@ -7,6 +7,9 @@ import { useWords } from '../../words/index.ts';
 import { PinEntry } from './PinEntry.tsx';
 import { PRACTICE_PIN } from '../../demo/practice.ts';
 import { wrongMessage } from './wrongMessage.ts';
+import { useIdle } from './useIdle.ts';
+
+const LOCK_AFTER_MINUTES = 10;
 
 /**
  * Asks for the PIN before showing what is inside. It forgets the PIN as soon as someone
@@ -17,6 +20,8 @@ export function Coordinator({ children }: { children: ReactNode }) {
   const pantry = usePantry();
   const [open, setOpen] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+
+  useIdle(LOCK_AFTER_MINUTES, () => go(''));
 
   if (open) return children;
 
